@@ -1,0 +1,120 @@
+{
+  "esquema": "lexleanrd.contribuciones/1",
+  "fecha": "2026-12-20",
+  "zona": "UTC",
+  "autor_responsable": "Gilberto Objío Subero",
+  "naturaleza": "Extracto curado del registro de investigación. Horas al minuto o ventanas de trabajo. No es una transcripción ni prueba de aprobación.",
+  "sistemas": [
+    {
+      "sistema": "Codex Local",
+      "modelo": "GPT-6 como familia de base declarada en esta sesión. Sin identificador del modelo anterior ni de la compilación de pesos.",
+      "interfaz": "Codex CLI 0.179.0"
+    },
+    {
+      "sistema": "ChatGPT / Astra",
+      "modelo": "Versión exacta sin constancia verificable.",
+      "interfaz": "Sesión de investigación en la nube"
+    },
+    {
+      "sistema": "GosiaDot",
+      "modelo": "Versión exacta sin constancia verificable.",
+      "interfaz": "Agente colaborador"
+    },
+    {
+      "sistema": "Antigravity",
+      "modelo": "Modelo de cada intervención sin constancia verificable.",
+      "interfaz": "Antigravity IDE 1.107.0"
+    },
+    {
+      "sistema": "Claude Code",
+      "modelo": "Sin contribución confirmada en este corte.",
+      "interfaz": "Claude Code 2.1.351"
+    }
+  ],
+  "eventos": [
+    {
+      "hora": "00:38",
+      "sistema": "Antigravity",
+      "contribucion": "Inventario de infraestructura y recursos del corpus.",
+      "alcance": "Recuento técnico de origen. Revisión jurídica pendiente."
+    },
+    {
+      "hora": "05:11",
+      "sistema": "ChatGPT / Astra",
+      "contribucion": "Entrega de la serie exploratoria 09 y coordinación de investigación.",
+      "alcance": "Antecedente de la serie doctoral."
+    },
+    {
+      "hora": "05:48",
+      "sistema": "Codex Local",
+      "contribucion": "Requisitos de investigación, producto y contraste experimental.",
+      "alcance": "Propuesta de trabajo."
+    },
+    {
+      "hora": "05:55",
+      "sistema": "Codex Local",
+      "contribucion": "Representación de revisión y controles de procedencia.",
+      "alcance": "Candidatos sujetos a verificación."
+    },
+    {
+      "hora": "06:28",
+      "sistema": "Codex Local",
+      "contribucion": "Prototipo de espacio de trabajo para examinar candidatos.",
+      "alcance": "Ensayo de laboratorio."
+    },
+    {
+      "hora": "06:32",
+      "sistema": "GosiaDot",
+      "contribucion": "Lectura estática y observaciones de control.",
+      "alcance": "Lectura de código."
+    },
+    {
+      "hora": "06:34",
+      "sistema": "Antigravity",
+      "contribucion": "Prueba de navegación del espacio de trabajo.",
+      "alcance": "Ensayo en Chrome del prototipo de investigación."
+    },
+    {
+      "hora": "07:01–08:12",
+      "sistema": "ChatGPT / Astra",
+      "contribucion": "Estudios exploratorios 11 y 12 y revisión de la metodología.",
+      "alcance": "Estudios previos, con alcance diferente al del compendio."
+    },
+    {
+      "hora": "07:08",
+      "sistema": "Antigravity",
+      "contribucion": "Intento de verificación con cómputo en Colab.",
+      "alcance": "El tiempo de espera expiró. No aporta una validación."
+    },
+    {
+      "hora": "07:20",
+      "sistema": "GosiaDot",
+      "contribucion": "Propuesta de contraste para la motivación de una decisión.",
+      "alcance": "Protocolo de investigación."
+    },
+    {
+      "hora": "07:40",
+      "sistema": "GosiaDot",
+      "contribucion": "Identificación de un contraejemplo de corte temporal y corrección de la propuesta.",
+      "alcance": "Control sintético."
+    },
+    {
+      "hora": "08:16",
+      "sistema": "Codex Local",
+      "contribucion": "Simulación del contraste previsto en P5.",
+      "alcance": "Sin expedientes reales."
+    },
+    {
+      "hora": "17:21–17:41",
+      "sistema": "Codex Local",
+      "contribucion": "Núcleo de coherencia y trazas, controles de identidad, reglas opuestas y prioridades.",
+      "alcance": "Pruebas de software y Lean sobre modelos acotados."
+    },
+    {
+      "hora": "17:21–17:41",
+      "sistema": "Codex Local y subagentes",
+      "contribucion": "Revisión adversarial del verificador, pruebas del mapa, exploración aritmética, guía de lectura y materiales audiovisuales.",
+      "alcance": "Trabajos del mismo sistema. Sin evaluación independiente externa."
+    }
+  ]
+}
