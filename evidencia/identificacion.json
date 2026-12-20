@@ -1,0 +1,76 @@
+{
+  "protocolo": "lexleanrd.identificacion/1",
+  "plan_sha256": "b9b6122b15242a89a1ac3386a04c69ea023fa3c00a90edbddc32e77e813954c2",
+  "recuentos": [
+    {
+      "n": 0,
+      "filas": 1,
+      "pares": 4,
+      "tablas_con_prioridad": 3,
+      "tablas_sin_prioridad": 4,
+      "multiplicidades": {
+        "1": 2,
+        "2": 1
+      },
+      "pares_indistinguibles": 1
+    },
+    {
+      "n": 1,
+      "filas": 2,
+      "pares": 16,
+      "tablas_con_prioridad": 9,
+      "tablas_sin_prioridad": 16,
+      "multiplicidades": {
+        "1": 4,
+        "2": 4,
+        "4": 1
+      },
+      "pares_indistinguibles": 10
+    },
+    {
+      "n": 2,
+      "filas": 4,
+      "pares": 256,
+      "tablas_con_prioridad": 81,
+      "tablas_sin_prioridad": 256,
+      "multiplicidades": {
+        "1": 16,
+        "2": 32,
+        "4": 24,
+        "8": 8,
+        "16": 1
+      },
+      "pares_indistinguibles": 520
+    },
+    {
+      "n": 3,
+      "filas": 8,
+      "pares": 65536,
+      "tablas_con_prioridad": 6561,
+      "tablas_sin_prioridad": 65536,
+      "multiplicidades": {
+        "1": 256,
+        "2": 1024,
+        "4": 1792,
+        "8": 1792,
+        "16": 1120,
+        "32": 448,
+        "64": 112,
+        "128": 16,
+        "256": 1
+      },
+      "pares_indistinguibles": 807040
+    }
+  ],
+  "solicitudes": {
+    "con_prioridad": [
+      "bc32a22f559c66859ffac0994f493de8c19c100fe4fdb5b9f8cd31efb317d7b5",
+      "9e67d84ed46eff5eec8fad52756d2b01700ce30d415fac939ced7a44edda2666"
+    ],
+    "sin_prioridad": [
+      "4b415db01946f3d4d3b843b8267cdf03390d29801f567331087c3da65e967912",
+      "c8a4da769d20799af82ead3b4d3d84750d070eaf402aa046afb543a10873a546"
+    ]
+  },
+  "alcance": "Funciones de activación binarias sin restricción sintáctica. Ensayo sintético sin estimaciones poblacionales."
+}
