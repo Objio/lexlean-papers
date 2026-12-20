@@ -21,7 +21,8 @@ ARCHIVOS = {
     "B2": ["formal/Activacion.lean", "pruebas/activacion.py", "formal/Diagnostico.lean",
            "formal/ReviewIR.lean", "formal/Quorum.lean", "pruebas/diagnostico.py",
            "demo/demo_publica.py", "demo/test_demo.py"],
-    "B3": ["docs/puente.mjs", "docs/anclas.mjs", "contratos/review.schema.json", "pruebas/puente.test.mjs"],
+    "B3": ["docs/puente.mjs", "docs/anclas.mjs", "contratos/review.schema.json", "pruebas/puente.test.mjs",
+           "docs/tiempo.mjs", "pruebas/tiempo.test.mjs"],
     "B4": ["docs/casos.mjs", "pruebas/casos.test.mjs"],
     "B5": ["docs/mapa.mjs", "pruebas/mapa.test.mjs"],
     "B6": ["conjeturas/conjeturas.py", "conjeturas/test_conjeturas.py", "conjeturas/resultado.json",
@@ -30,6 +31,7 @@ ARCHIVOS = {
            "docs/pdfjs/pdf.min.mjs", "docs/pdfjs/pdf.worker.min.mjs", "docs/pdfjs/LICENSE",
            "pruebas/lector.test.mjs"],
     "B8": ["docs/index.html", "docs/estilo.css", "docs/app.mjs", "docs/expediente.mjs", "docs/signo.svg",
+           "docs/casos.css", "docs/recorrido.mjs", "docs/recorrido.css",
            "pruebas/navegador.py"],
 }
 
@@ -128,7 +130,7 @@ def mandatos(lean):
         "B1": [PY+["pruebas/nucleo.py", lean]],
         "B2": [PY+["pruebas/activacion.py", lean], PY+["pruebas/diagnostico.py", lean],
                PY+["-m", "unittest", "discover", "-s", "demo"]],
-        "B3": [node_test("puente")],
+        "B3": [node_test("puente"),node_test("tiempo")],
         "B4": [node_test("casos")],
         "B5": [node_test("mapa")],
         "B6": [PY+["-m","unittest","discover","-s","conjeturas"], PY+["pruebas/recuento.py"]],
@@ -156,6 +158,11 @@ def comprobar_orden(orden):
     return n
 
 
+def fila_etapa(paso, faltan):
+    return {**paso, "estado":"bloqueado", "bloqueada_por":faltan,
+            "sha256":None, "controles":0}
+
+
 def verificar(plan, opciones):
     validar(plan)
     comandos = mandatos(opciones.lean)
@@ -176,8 +183,7 @@ def verificar(plan, opciones):
         if codigo not in objetivo:
             continue
         faltan = impedimentos(plan, codigo, estados)
-        f = {"id":codigo, "estado":"bloqueado", "bloqueada_por":faltan,
-             "sha256":None, "controles":0}
+        f = fila_etapa(t,faltan)
         if not faltan:
             try:
                 nombres = entradas(codigo)

@@ -95,6 +95,19 @@ class Controles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.version_lean(cadena)
 
+    def test_nuevas_entradas_y_explicacion(self):
+        self.assertIn("docs/tiempo.mjs",v.ARCHIVOS["B3"])
+        self.assertIn("pruebas/tiempo.test.mjs",v.ARCHIVOS["B3"])
+        self.assertIn("docs/casos.css",v.ARCHIVOS["B8"])
+        self.assertIn("docs/recorrido.mjs",v.ARCHIVOS["B8"])
+        self.assertIn("docs/recorrido.css",v.ARCHIVOS["B8"])
+        for paso in self.plan["etapas"]:
+            fila=v.fila_etapa(paso,[])
+            self.assertTrue(set(paso).issubset(fila))
+            self.assertEqual(fila["requiere"],paso["requiere"])
+            self.assertEqual(fila["estado"],"bloqueado")
+            self.assertIsNone(fila["sha256"])
+
     def test_validacion_del_json_duplicado(self):
         with self.assertRaises(ValueError):
             v.sin_duplicados([("estado","rojo"), ("estado","verde")])
