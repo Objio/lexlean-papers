@@ -42,6 +42,7 @@ function vista(id){
     b.setAttribute('aria-pressed',String(activa));
     ver(b.dataset.vista,activa);
   }
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   if(id==='recorrido')recorrido.mostrar();
   if(id!=='recorrido')recorrido.pausar();
   window.scrollTo({top:0,behavior:'instant'});
@@ -63,7 +64,7 @@ function soltar(){
   const canvas=$('folio');
   canvas.width=canvas.height=0;
   delete canvas.dataset.pagina;
-  for(const id of ['lista','origen','sha','archivo-nombre','documento-estado','advertencia','json','ref',
+  for(const id of ['tramos-sueltos','tramos-titulo','lista','origen','sha','archivo-nombre','documento-estado','advertencia','json','ref',
     'estado','razon','extracto','atributos','aviso','sin-folio','mensaje-progreso','pagina','cuenta']){
     $(id).replaceChildren();
   }
@@ -131,7 +132,7 @@ function mostrar(s){
   const explicacion=candidato?
     ('Pasaje cotejado en el artículo '+r.locator.article+', p. '+r.locator.page+' de la edición de referencia. '+(r.rule?.reading||'')):
     (razones[r?.reason]||'Sin recibo del compilador para este tramo.');
-  texto('razon',[explicacion,...s.avisos].join(' '));
+  texto('razon',[explicacion,s.borrador.notaModalidad,...s.avisos].filter(Boolean).join(' '));
   texto('extracto',f.texto);
   lista($('atributos'),[
     ['En este archivo',s.pagina===s.fin?'Página '+s.pagina:'Páginas '+s.pagina+' a '+s.fin],
@@ -208,6 +209,25 @@ async function abrir(file,ejemplo=false){
     if(resultado.identificacion.clase==='extracto')avisos.push('Este extracto ocupa una página. El artículo original está en la página 24 de la Constitución de 2024.');
     if(resultado.identificacion.clase==='desconocida')avisos.push('PDF fuera del catálogo. Puedes revisar y exportar borradores. La procedencia y la vigencia siguen pendientes.');
     if(resultado.sin_texto.length)avisos.push('Páginas sin texto extraíble que requieren revisión u OCR — '+resultado.sin_texto.join(', ')+'.');
+    const sueltos=resultado.sin_clasificar;
+    ver('sin-clasificar',sueltos.length>0);
+    texto('tramos-titulo',sueltos.length+' tramos fuera de los artículos · ver texto y página');
+    const selector=$('tramos-sueltos');
+    function tramos(inicio){
+      for(const {pagina:p,desde,hasta,texto:t} of sueltos.slice(inicio,inicio+40)){
+        const linea=crear('article');
+        const boton=crear('button','Página '+p+' · líneas '+desde+'–'+hasta,'texto');
+        boton.onclick=()=>dibujar(p);
+        linea.append(boton,crear('p',t));
+        selector.append(linea);
+      }
+      if(inicio+40<sueltos.length){
+        const mas=crear('button','Ver más tramos','linea');
+        mas.onclick=()=>{mas.remove();tramos(inicio+40)};
+        selector.append(mas);
+      }
+    }
+    if(sueltos.length)tramos(0);
     entradas=resultado.segmentos.map(s=>({s,indice:normal(s.fragment.localizador+' '+s.fragment.texto)}));
     const ambiguos=entradas.filter(x=>x.s.avisos.length).length;
     if(ambiguos)avisos.push(ambiguos+' pasajes tienen advertencias de lectura.');
@@ -294,3 +314,6 @@ $('unanimidad').onclick=()=>ejemploVoto(16,16);
 $('igualdad').onclick=()=>ejemploVoto(18,12);
 puntos($('mini-hemiciclo'),32,16,16);
 votacion();
+
+window.addEventListener('hashchange',()=>vista(location.hash.slice(1)));
+vista(location.hash.slice(1));

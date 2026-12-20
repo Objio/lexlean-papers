@@ -2,13 +2,24 @@
 // Los números en superíndice son llamadas de nota y no cifras del identificador.
 const encabezado = /^(?:art[ií]culo|art\.)\s*(\d{1,6}(?:[-.]\d{1,3})?(?:\s+(?:bis|ter|qu[aá]ter)\b)?|[uú]nico)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?=[.\s,):º°\-–—]|$)/iu;
 const inciso = /^(\d{1,3})\s*\)\s*/;
-const titulo = /^(?:(?:T[IÍ]TULO|CAP[IÍ]TULO|SECCI[ÓO]N|SUBSECCI[ÓO]N)\s+(?:[IVXLCDM]+|\d+)\b|DISPOSICIONES (?:TRANSITORIAS|FINALES)|DADA? (?:en|el)\b)/u;
+// Una remisión que continúa la frase anterior (p. ej., «Capítulo II de la ley»)
+// debe seguir dentro del artículo. Una rúbrica tiene fin de línea o separador.
+const titulo = /^(?:(?:t[ií]tulo|cap[ií]tulo|secci[oó]n|subsecci[oó]n)\s+(?:[ivxlcdm]+|\d+)(?=$|[.:º°–—-]|\s+[.:–—-])|disposiciones (?:transitorias|finales)(?: y finales)?[.:]?$)/iu;
+const cierre = /^DADA? (?:en|el)\b/u;
 const limpiar = s => s.normalize('NFC').replace(/\s+/gu,' ').trim();
 
-export function segmentar(paginas) {
+export function segmentar(paginas, sinAsignar=[]) {
   if (!Array.isArray(paginas) || paginas.some(p => typeof p !== 'string')) throw Error('Se esperan páginas de texto.');
   const bloques = [];
   const padres = new Map();
+  if(!Array.isArray(sinAsignar) || sinAsignar.length)throw Error('Se espera un registro de tramos vacío.');
+  function conservar(pagina,linea,t) {
+    const ultimo=sinAsignar.at(-1);
+    if(ultimo && ultimo.pagina===pagina && ultimo.hasta+1===linea){
+      ultimo.hasta=linea;
+      ultimo.texto+='\n'+t;
+    }else sinAsignar.push({pagina,desde:linea,hasta:linea,texto:t});
+  }
   let art = null, n = null;
   function nuevo(ref,pagina,nota = false) {
     const bloque = { ref, pagina, fin:pagina, texto:'', nota, ambiguo:false };
@@ -19,10 +30,12 @@ export function segmentar(paginas) {
     if (b) { b.texto += (b.texto ? ' ' : '') + t; b.fin = p; }
   }
   for (let i=0; i<paginas.length; i++) {
+    let linea=0;
     for (const raw of paginas[i].split(/\r?\n/)) {
+      linea++;
       const t = limpiar(raw);
       if (!t || /^(?:[-–—]\s*\d{1,4}\s*[-–—]|(?:Pág(?:ina)?\.? )?\d{1,4}\s+de\s+\d{1,4})$/i.test(t)) continue;
-      if (titulo.test(t)) {art = n = null; continue;}
+      if (titulo.test(t) || cierre.test(t)) {art = n = null; conservar(i+1,linea,t); continue;}
       let a = encabezado.exec(t);
       if(a){
         const resto=t.slice(a[0].length).trim();
@@ -35,7 +48,7 @@ export function segmentar(paginas) {
         art = nuevo(a[1].toLowerCase(),i+1,!!a[2]);
         n = null;
       }
-      if (!art) continue;
+      if (!art) {conservar(i+1,linea,t);continue;}
       const sub = inciso.exec(t);
       if (sub) {
         n = nuevo(art.ref + '.' + sub[1], i+1,art.nota);
@@ -47,6 +60,7 @@ export function segmentar(paginas) {
     }
   }
   if (!bloques.length) {
+    sinAsignar.length=0; // en este caso el texto íntegro ya se conserva por página
     paginas.forEach((p,i)=>{
       const t=limpiar(p); if (t) agrega(nuevo('p.'+(i+1),i+1),t,i+1);
     });

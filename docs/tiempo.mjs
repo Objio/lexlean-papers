@@ -12,7 +12,7 @@ const huella=v=>typeof v==='string'&&/^[0-9a-f]{64}$/i.test(v);
 const orden=(a,b)=>a<b?-1:a>b?1:0;
 const base={vinculante:false,ejecutable:false};
 
-function fechaISO(v){
+export function fechaISO(v){
   if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
   const [a,m,d]=v.split('-').map(Number);
   const bisiesto=a%4===0&&(a%100!==0||a%400===0);

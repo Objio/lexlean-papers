@@ -6,6 +6,10 @@
     98
   ],
   "identificadores_de_articulo": 278,
+  "tramos_sin_clasificar": 103,
+  "paginas_con_tramos_sin_clasificar": 77,
+  "indice_sha256": "2db0c284d3b6d813e44cf17cfbb85ca97f01c439852ed1350305846602600fc5",
+  "tramos_sha256": "fe2c09620b08b619162c81578c5020e8dccc6d35791ee10f7b3d7e3028fc5f8e",
   "segmentos_superpuestos": 613,
   "candidatos_por_pagina": {
     "112": 35,

@@ -1,4 +1,6 @@
 /** Laboratorio didáctico: cotejo de supuestos y consecuencias condicionales. */
+import {fechaISO} from './tiempo.mjs';
+
 const SIGNOS = new Set(['apoya', 'refuta']);
 const ADMISIONES = new Set(['pendiente', 'admitida', 'excluida']);
 const VALORACIONES = new Set(['pendiente', 'probado', 'refutado', 'controvertido']);
@@ -72,16 +74,35 @@ function validar(caso) {
   for (const h of hechos.values()) {
     if (!vacio(h.valoracion) && !VALORACIONES.has(h.valoracion)) diagnosticos.push(`${h.id}: valoración inválida.`);
   }
+  const fechas = new Map();
   for (const r of reglas.values()) {
-    if (!Number.isInteger(r.rango) || r.rango < 1) diagnosticos.push(`${r.id}: rango debe ser entero positivo.`);
+    if (!Number.isSafeInteger(r.rango) || r.rango < 1) diagnosticos.push(`${r.id}: rango debe ser entero positivo.`);
     if (!EFECTOS.has(r.efecto)) diagnosticos.push(`${r.id}: efecto ausente o inválido.`);
     if (!texto(r.acto)) diagnosticos.push(`${r.id}: acto ausente, imposible cotejar oposición.`);
     if (!vacio(r.revisada) && typeof r.revisada !== 'boolean') diagnosticos.push(`${r.id}: revisión requiere booleano explícito.`);
+    if (Object.hasOwn(r,'fechaAplicacion') && !fechaISO(r.fechaAplicacion))
+      diagnosticos.push(`${r.id}: fecha de aplicación inválida.`);
+    // La fecha es común para el mismo sujeto y acto dentro de este expediente.
+    // Los perfiles sin fecha son solo ensayos abstractos, separados de los fechados.
+    if (texto(r.acto) && r.revisada === true) {
+      const clave=normalizarActo(r.acto);
+      const previa=fechas.get(clave);
+      if(previa && previa.fechaAplicacion!==r.fechaAplicacion)
+        diagnosticos.push(`${r.id} y ${previa.id}: las fechas de aplicación del mismo acto no coinciden. Separe los escenarios.`);
+      if(!previa)fechas.set(clave,r);
+    }
     revisarReferencias(r, 'requiere', hechos, diagnosticos);
     revisarReferencias(r, 'excepciones', hechos, diagnosticos);
     revisarReferencias(r, 'superiores', reglas, diagnosticos);
+    if(Array.isArray(r.requiere)&&Array.isArray(r.excepciones)){
+      const excepciones=new Set(r.excepciones);
+      for(const id of r.requiere)if(typeof id==='string'&&excepciones.has(id))
+        diagnosticos.push(`${r.id}: ${id} figura como requisito y como excepción. Su activación exigiría afirmarlo y negarlo a la vez.`);
+    }
     for (const id of Array.isArray(r.superiores) ? r.superiores : []) {
       const s = reglas.get(id);
+      if(s && texto(r.acto) && texto(s.acto) && normalizarActo(r.acto)!==normalizarActo(s.acto))
+        diagnosticos.push(`${r.id} y ${id}: el vínculo de prioridad exige el mismo acto y sujeto en todo el recorrido.`);
       if (s && !(s.rango < r.rango)) diagnosticos.push(`${r.id}: rango incompatible con superior ${id}.`);
     }
   }
@@ -113,7 +134,7 @@ function detallePrueba(p) {
   if (p.admision !== 'admitida') faltantes.push('admisión revisada');
   if (!texto(p.documento)) faltantes.push('documento');
   if (typeof p.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(p.sha256)) faltantes.push('SHA-256');
-  if (!Number.isInteger(p.pagina) || p.pagina < 1) faltantes.push('página');
+  if (!Number.isSafeInteger(p.pagina) || p.pagina < 1) faltantes.push('página');
   if (!texto(p.medio)) faltantes.push('medio');
   if (!texto(p.regla)) faltantes.push('fundamento probatorio');
   if (!SIGNOS.has(p.signo)) faltantes.push('signo');
@@ -266,7 +287,8 @@ function resolverConflictos(reglas, evaluadas, ancestros) {
       if (resultado.estado!=='aplicable_condicional') continue;
       for (const otra of indeterminadas) {
         if (!opuestos(r,otra)) continue;
-        if (ancestros.get(otra.id).has(r.id) && evaluadas.get(otra.id).jerarquiaVerificada) continue;
+        // La prioridad solo opera entre dos reglas activas. Una oposición pendiente
+        // suspende el resultado del acto aunque provenga de una regla inferior.
         const explicacion=`La posible oposición de ${otra.id} sigue pendiente de comprobación.`;
         agregar(resultado,'pendiente',explicacion);
         conflictos.push({reglas:[r.id,otra.id],acto,estado:'potencial',explicacion});

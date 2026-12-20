@@ -1,6 +1,7 @@
-import {casoEjemplo} from './casos.mjs';
+import {casoEjemplo,normalizarActo} from './casos.mjs';
 import {mapaActivacion,contrafactualesMinimos} from './mapa.mjs';
-import {archivoPDF} from './fuente.mjs';
+import {archivoPDF,efectoPropuesto} from './fuente.mjs';
+import {fechaISO} from './tiempo.mjs';
 
 const ids=['parte','prueba','hecho','fuente','regla','acto'];
 const nombres={parte:'Partes',prueba:'Pruebas',hecho:'Hechos',fuente:'Fuentes',regla:'Reglas',acto:'Actos'};
@@ -24,6 +25,11 @@ const proximo=(xs,prefijo)=>{
   return prefijo+i;
 };
 const representacion=c=>JSON.stringify(c);
+function ejercicioFechado(){
+  const c=casoEjemplo();
+  for(const r of c.reglas)r.fechaAplicacion='2024-06-30';
+  return c;
+}
 const fichaNueva=()=>({fundamento:'',fecha:'',version:'',origen:null});
 const modelo=()=>({caso:nuevoRegistro(),revisiones:new Map(),paginas:new Map()});
 
@@ -96,6 +102,11 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
   }
   function actualizar(){
     ultimaBusqueda=null;
+    for(const r of caso.reglas){
+      const fecha=sesion.revisiones.get(r.id)?.fecha;
+      if(fechaISO(fecha))r.fechaAplicacion=fecha;
+      else {delete r.fechaAplicacion; r.revisada=false;}
+    }
     perfil=mapaActivacion(caso);
     if(!$('resumen-caso'))return;
     const panel=$('resumen-caso'),e=perfil.evaluacion;
@@ -321,7 +332,7 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       editar();pintar();
       cuerpoNuevo().querySelector('details.pieza:last-of-type textarea')?.focus();
     },'btn','agregar-regla'));
-    cuerpo.append(bar,aviso('Un rango menor indica mayor jerarquía. Para preferir una regla hay que declarar también el vínculo, su fundamento y el ámbito compartido. Registra las excepciones como hechos y valora su presencia o refutación.'));
+    cuerpo.append(bar,aviso('Un rango menor indica mayor jerarquía. Para preferir una regla hay que declarar también el vínculo y su fundamento. Cada enlace de prioridad exige un mismo acto, sujeto, fecha de aplicación y ámbito. Registra las excepciones como hechos y valora su presencia o refutación.'));
     for(const [i,r] of caso.reglas.entries()){
       const d=fila(r.id+' · '+(r.acto||'Regla pendiente'),i===caso.reglas.length-1);
       d.dataset.regla=r.id;
@@ -344,7 +355,9 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       const rev=aviso('');
       function listo(){
         return [caso.marco,r.fuente,r.acto,f.version,f.fecha,f.fundamento].every(x=>typeof x==='string'&&x.trim())&&
-          Number.isInteger(r.rango)&&r.rango>0&&r.efecto&&r.requiere.length&&
+          fechaISO(f.fecha)&&Number.isSafeInteger(r.rango)&&r.rango>0&&r.efecto&&r.requiere.length&&
+          caso.reglas.every(otra=>otra===r||!otra.revisada||normalizarActo(otra.acto)!==normalizarActo(r.acto)||
+            sesion.revisiones.get(otra.id)?.fecha===f.fecha)&&
           requisitos.every(([k])=>f[k]===true)&&perfil?.estado!=='invalido';
       }
       function estadoRevision(){
@@ -471,7 +484,7 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
     seleccionar(nodos.has(nodoElegido)?nodoElegido:(disponible.find(n=>n.tipo==='regla')||perfil.nodos[0]).id);
     if(ejercicio){
       const e=caso.pruebas.find(p=>p.id==='E5'), h=caso.hechos.find(h=>h.id==='H_ENTREGA');
-      if(e&&h&&e.admision==='pendiente'&&representacion(caso)===representacion(casoEjemplo())){
+      if(e&&h&&e.admision==='pendiente'&&representacion(caso)===representacion(ejercicioFechado())){
         const especial=crear('div',undefined,'entrega');
         especial.append(crear('h3','La entrega aún no está probada'),
           crear('p','Ensaya una valoración alternativa. Admite E5, da por comprobadas su autenticidad y contradicción, y declara probado el hecho de entrega en el ejercicio.'),
@@ -588,6 +601,10 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       const f=datos.revisiones?.[r.id],limpia=fichaNueva();
       if(f&&typeof f==='object'){
         for(const k of ['fundamento','fecha','version'])if(typeof f[k]==='string')limpia[k]=f[k];
+        if(f.fecha!==undefined&&f.fecha!==''&&!fechaISO(f.fecha))
+          throw Error('Fecha inválida en la revisión de '+r.id+'. Usa una fecha de calendario en formato AAAA-MM-DD.');
+        if(r.fechaAplicacion!==undefined&&r.fechaAplicacion!==limpia.fecha)
+          throw Error('La fecha de la regla '+r.id+' no coincide con la de su revisión.');
         limpia.origen=origenSeguro(f.origen);
       }
       entorno.revisiones.set(r.id,limpia);
@@ -601,12 +618,13 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
   $('nuevo-caso').onclick=()=>{if(permiso())abrir(modelo(),'hechos')};
   $('caso-ejemplo').onclick=()=>{
     if(!permiso())return;
-    const m=modelo();m.caso=casoEjemplo();
+    const m=modelo();m.caso=ejercicioFechado();
     for(const r of m.caso.reglas){
-      m.revisiones.set(r.id,{...fichaNueva(),version:'Ejemplo 1',fundamento:'Premisas declaradas del ejercicio didáctico.',
+      m.revisiones.set(r.id,{...fichaNueva(),fecha:r.fechaAplicacion,version:'Ejemplo 1',fundamento:'Premisas declaradas del ejercicio didáctico.',
         ...Object.fromEntries(requisitos.map(([k])=>[k,true]))});
     }
     abrir(m,'mapa',true);
+    $('resumen-caso').scrollIntoView({block:'start'});
   };
   $('importar').onclick=()=>$('registro').click();
   $('registro').onchange=async()=>{
@@ -639,7 +657,7 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       });
       if(existente){tab='reglas';pintar();mensaje('El pasaje ya figura en la regla '+existente.id+'.');return true}
       r.fuente=s.fragment.norma+' · '+f.localizador+' · pág. '+f.inicio;
-      r.efecto=s.borrador.signo||({duty:'obliga',permission:'permite',prohibition:'prohibe'})[s.recibo?.rule?.operator]||'';
+      r.efecto=efectoPropuesto(s.recibo,s.borrador.signo);
       sesion.revisiones.set(r.id,{...fichaNueva(),origen:origenSeguro({...f,texto:s.fragment.texto,
         condiciones:s.propuesta.condiciones,excepciones:s.propuesta.excepciones})});
       caso.reglas.push(r);tab='reglas';cambios=true;mensaje();pintar();return true;

@@ -40,11 +40,15 @@ def recorrido(page,base,w):
             return ruta.continue_()
         red.append(pet.method)
         return ruta.abort()
+    page.on("dialog",lambda dialog:dialog.accept())
     page.on("pageerror",lambda e:errores.append(str(e)[:180]))
     page.route("**/*",soloLocal)
     page.set_default_timeout(12000)
-    res=page.goto(base,wait_until="load",timeout=40000)
+    res=page.goto(base+"#casos",wait_until="load",timeout=40000)
     assert res and res.ok
+    assert page.locator("#casos").is_visible(), "El enlace debe abrir la vista elegida"
+    page.locator("#abrir-pdf").click()
+    assert page.url.endswith("#pdf")
     assert page.locator("h1:visible").count()==1
     assert page.locator("#mini-hemiciclo > *").count()==32, errores
     revisar(page,w,"portada")
@@ -58,6 +62,8 @@ def recorrido(page,base,w):
     assert not datos["binding"] and datos["proof_ref"] is None
     items=datos["segmentos"]
     assert len(items)==2
+    assert isinstance(datos["sin_clasificar"],list)
+    assert page.locator("#sin-clasificar").is_visible()==bool(datos["sin_clasificar"])
     sub=next(s for s in items if s["fragment"]["localizador"]=="69.10")
     assert sub["pagina"]==1 and sub["recibo"]["locator"]["page"]==24
     assert sub["recibo"]["status"]=="candidate" and not sub["borrador"]["aplicable"]
@@ -79,6 +85,7 @@ def recorrido(page,base,w):
     assert len(antes["caso"]["partes"])==3 and len(antes["mapa"]["nodos"])==19
     assert antes["binding"] is False and antes["proof_ref"] is None
     assert len(antes["mapa"]["aristas"])==22
+    assert all(antes["revisiones"][r["id"]]["fecha"]==r["fechaAplicacion"] for r in antes["caso"]["reglas"])
     assert page.locator("#grafo [data-nodo]").count()==19
     page.locator("#grafo [data-nodo='regla:N_SUP']").click()
     assert "N_SUP" in page.locator("#seleccion").inner_text()
@@ -100,6 +107,19 @@ def recorrido(page,base,w):
     page.locator("#registro").set_input_files({"name":"p.json","mimeType":"application/json","buffer":b'{"caso":{}}'})
     page.wait_for_selector("#error-caso:not([hidden])")
     assert descargar(page,"#descargar-caso")["caso"]==despues["caso"]
+    for fecha in ("fecha-invalida","2025-02-29"):
+        alterado=json.loads(json.dumps(antes))
+        alterado["revisiones"]["N_SUP"]["fecha"]=fecha
+        page.locator("#registro").set_input_files({"name":"invalido.json","mimeType":"application/json",
+            "buffer":json.dumps(alterado).encode("utf8")})
+        page.wait_for_function("() => document.querySelector('#error-caso').textContent.toLowerCase().includes('fecha')")
+        assert descargar(page,"#descargar-caso")["caso"]==despues["caso"]
+    page.locator("#registro").set_input_files({"name":"recuperado.json","mimeType":"application/json",
+        "buffer":json.dumps(antes).encode("utf8")})
+    page.locator("#tab-reglas[aria-pressed=true]").wait_for()
+    revisable=descargar(page,"#descargar-caso")
+    assert not revisable["evaluacion"]["consecuencias"] and not any(t["revisada"] for t in revisable["caso"]["reglas"])
+    assert page.locator("[data-regla=N_SUP] input[type=date]").input_value()==antes["revisiones"]["N_SUP"]["fecha"]
     page.locator("#abrir-recorrido").click()
     assert page.locator("#demostracion-coherencia").is_visible()
     page.locator("#soporte-v").check()

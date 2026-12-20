@@ -259,3 +259,77 @@ test('enumeración exhaustiva: 2187 configuraciones, sin efectos incompatibles n
 });
 
 }
+
+test('una relación de prioridad queda limitada al sujeto y acto comunes, incluso en el paso intermedio',()=>{
+  const a=casoEjemplo();
+  const base={...a.reglas[1],acto:'Acto sintético'};
+  a.reglas=[
+    {...base,id:'R0',rango:1,efecto:'prohibe',superiores:[]},
+    {...base,id:'R1',rango:2,superiores:['R0']},
+    {...base,id:'R2',rango:3,superiores:['R1']},
+  ];
+  a.reglas[1].acto='Otro acto sin relación';
+  const r=evaluarCaso(a);
+  assert.equal(r.estado,'invalido');
+  assert.deepEqual(r.consecuencias,[]);
+  assert.ok(r.diagnosticos.some(x=>x.includes('R1') && x.includes('R0') && /acto/i.test(x)));
+  a.reglas[1].acto='  ACTO  SINTÉTICO ';
+  assert.deepEqual(evaluarCaso(a).consecuencias.map(c=>c.regla),['R0']);
+});
+
+test('una comparación requiere la misma fecha de aplicación cuando el asunto está fechado',()=>{
+  const a=casoEjemplo();
+  for(const r of a.reglas)r.fechaAplicacion='2024-02-29';
+  assert.deepEqual(evaluarCaso(a).consecuencias.map(x=>x.regla),['N_SUP']);
+  for(const fecha of ['2025-02-28','2025-02-29','2024-2-29','',undefined,7]){
+    a.reglas[1].fechaAplicacion=fecha;
+    const r=evaluarCaso(a);assert.equal(r.estado,'invalido',String(fecha));
+    assert.deepEqual(r.consecuencias,[]);
+    assert.ok(r.diagnosticos.some(x=>/fecha/i.test(x)));
+  }
+  delete a.reglas[1].fechaAplicacion;
+  assert.deepEqual(evaluarCaso(a).consecuencias,[]);
+  a.reglas[1].fechaAplicacion='2024-02-29';
+  a.reglas[2].fechaAplicacion='2024-06-30';
+  assert.deepEqual(evaluarCaso(a).consecuencias.map(x=>x.regla),['N_SUP']);
+});
+
+test('diagnosticar expresamente una condición y su negación dentro de la misma regla',()=>{
+  const a=casoEjemplo();
+  a.reglas[0].excepciones.push('H_AVISO');
+  const r=evaluarCaso(a);
+  assert.equal(r.estado,'invalido');
+  assert.deepEqual(r.consecuencias,[]);
+  assert.ok(r.diagnosticos.some(x=>x.includes('H_AVISO')&&x.includes('N_SUP')&&/excep/i.test(x)));
+});
+
+test('no inferir una prelación numérica ni página a partir de enteros sin precisión',()=>{
+  const a=casoEjemplo();a.reglas[0].rango=2**53;a.reglas[1].rango=2**54;
+  assert.equal(evaluarCaso(a).estado,'invalido');
+  const b=casoEjemplo();b.pruebas[3].pagina=2**53;
+  assert.deepEqual(evaluarCaso(b).consecuencias,[]);
+});
+
+// Tabla de «resolver» en formal/Activacion.lean para premisas sin controversia.
+test('las 27 combinaciones de dos reglas y tres prioridades suspenden incluso una oposición subordinada pendiente',()=>{
+  const estados=['probado','refutado','pendiente'];
+  let n=0;
+  for(const a of estados)for(const b of estados)for(const prioridad of [0,1,2]){
+    const caso=casoEjemplo();
+    const regla=(id,i,efecto)=>({
+      id,fuente:'Supuesto didáctico '+id,rango:prioridad===i?1:2,revisada:true,
+      superiores:prioridad && prioridad!==i?['R'+prioridad]:[],requiere:['H'+i],excepciones:[],
+      efecto,acto:'Autorizar el acto de la parte A',
+    });
+    caso.reglas=[regla('R1',1,'permite'),regla('R2',2,'prohibe')];
+    caso.hechos=[a,b].map((v,i)=>({id:'H'+(i+1),descripcion:'H'+(i+1),valoracion:v,
+      estandar:'Supuesto',motivo:'Conforme a E'+(i+1)+' en el escenario.'}));
+    caso.pruebas=caso.pruebas.slice(0,2).map((p,i)=>({...p,hecho:'H'+(i+1),signo:[a,b][i]==='refutado'?'refuta':'apoya'}));
+    const r=evaluarCaso(caso);
+    assert.notEqual(r.estado,'invalido');
+    const activa=a==='pendiente'||b==='pendiente'?0:a===b?(a==='probado'?prioridad:0):a==='probado'?1:2;
+    assert.deepEqual(r.consecuencias.map(x=>x.regla),activa?['R'+activa]:[],[a,b,prioridad].join('/'));
+    n++;
+  }
+  assert.equal(n,27);
+});

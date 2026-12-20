@@ -48,8 +48,8 @@
       "criterio": "Reconocer exclusivamente anclas contrastadas. Aislar ediciones discordantes, texto truncado y localizadores ambiguos.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "6828cb51c1723af830e70258e1733df414f16077f08929ce491721d22450dee4",
-      "controles": 17
+      "sha256": "9681e40d5ddd2d82fcb3e74b2f6381b46d9e0cb928804d704f444f4c44500132",
+      "controles": 18
     },
     {
       "id": "B4",
@@ -61,8 +61,8 @@
       "criterio": "Distinguir aportación, admisibilidad, valoración y consecuencia. Conservar quién aportó la prueba y por qué se activa la regla.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "45ee6a58ae5a996c0ba8f8ffcbe2fd07df3379a4478638bacef2c9a6352acc78",
-      "controles": 16
+      "sha256": "1c1b7157927f07ea8145b560b2228983783f09f4d6d12b09968e44ed39612efe",
+      "controles": 21
     },
     {
       "id": "B5",
@@ -73,7 +73,7 @@
       "criterio": "Exhibir razones y buscar por cardinalidad con hipótesis explícitas. Detenerse ante agotamiento sin anunciar falsos mínimos.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "63977fd47865472f8799266372c76c0159a46e4f2876059d31e33cef5f17fa0f",
+      "sha256": "1fb26354a97f14f6d16346bc5dac7b24537247ebe80cada27c6781666a590573",
       "controles": 7
     },
     {
@@ -97,8 +97,8 @@
       "criterio": "Segmentar páginas, distinguir una propuesta de una prueba y preservar procedencia en el intercambio.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "923a17a9854153b38f44f5ccdbe0d1d767e2e62aae5d900fae1fda0b1d8a93e6",
-      "controles": 13
+      "sha256": "9632c831fe0f21153c0ec98c86080f8b507f53522e979ccf0a9bd540d8f4c138",
+      "controles": 16
     },
     {
       "id": "B8",
@@ -111,7 +111,7 @@
       "criterio": "Ejecutar el lector y los expedientes en un navegador real. Rechazar fugas de red, vistas obsoletas, errores de entrada e inconsistencias de exportación.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "5c4fde275be65a6f3ab18391853a7b1874a80f556fb89e9807783717c80d6d58",
+      "sha256": "a49b77b5613ccd9dba93f9070b68c9032ff719077676bdff7f8c7c709fce6712",
       "controles": 1
     }
   ]

@@ -135,3 +135,9 @@ test('la traza distingue dato malformado de final abierto expreso y conserva la 
   assert.deepEqual(r.pasajes[1].clavePasaje,[...r.pasajes[1].claveExpresion,'Pasaje 1','Sujeto A','Acto X','Cuestión 1']);
   assert.equal(evaluarTiempo(consulta('2025-01-05',[{...E2,evidencia:{...E2.evidencia,sha256:'incompleta'}}])).estado,'applicability_unknown');
 });
+
+test('el control de fecha civil se comparte entre el editor y el verificador',async()=>{
+  const {fechaISO}=await import('../docs/tiempo.mjs');
+  for (const fecha of ['2024-02-29','2000-02-29','0001-01-01'])assert.equal(fechaISO(fecha),true);
+  for (const fecha of ['1900-02-29','2023-02-29','2024-06-31','0000-12-12','2024-01-01T00:00Z','basura','',null])assert.equal(fechaISO(fecha),false);
+});

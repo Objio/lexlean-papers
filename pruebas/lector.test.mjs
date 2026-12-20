@@ -101,3 +101,42 @@ test('la página física y el número impreso tienen procedencias diferentes',()
   assert.equal(fuente.folioImpreso('26) Norma nueva.'),null);
   assert.equal(fuente.folioImpreso('  \n — 15 — \nTexto corriente'),15);
 });
+
+test('un título en mayúsculas o capitalización ordinaria no modifica el artículo anterior',()=>{
+  for (const titulo of ['Capítulo II','CAPITULO II','Sección 3. Las excepciones','Título III — Alcance','Disposiciones finales']){
+    const resultado=segmentar(['Artículo 1. Texto inicial.\n'+titulo+'\nRequisitos generales\nArtículo 2. Texto final.']);
+    assert.equal(resultado[0].texto,'Artículo 1. Texto inicial.',titulo);
+    assert.equal(resultado[1].ref,'2');
+  }
+  for (const linea of ['Capítulo II de la ley anterior, según su ámbito.','sección 3 del reglamento aplicable.', 'Dada en garantía la cosa queda vinculada.']){
+    const r=segmentar(['Artículo 1. Regla que remite al\n'+linea]);
+    assert.ok(r[0].texto.endsWith(linea),linea);
+  }
+});
+
+test('se preservan por página el prólogo, los títulos y el texto sin anclar en documentos mixtos',()=>{
+  const tramos=[];
+  const s=segmentar(['  Antecedente sintético.\nDato previo obligatorio.', 'Artículo 1. A.\nCapítulo II\nRequisitos generales\nArtículo 2. B.\nTítulo III','- 7 -\nSobre la jurisdicción\nArtículo 3. C.'],tramos);
+  assert.deepEqual(s.map(x=>x.ref),['1','2','3']);
+  assert.deepEqual(tramos,[
+    {pagina:1,desde:1,hasta:2,texto:'Antecedente sintético.\nDato previo obligatorio.'},
+    {pagina:2,desde:2,hasta:3,texto:'Capítulo II\nRequisitos generales'},
+    {pagina:2,desde:5,hasta:5,texto:'Título III'},
+    {pagina:3,desde:2,hasta:2,texto:'Sobre la jurisdicción'},
+  ]);
+  const sinAnclas=[];
+  assert.equal(segmentar(['Anexo sin identificar.'],sinAnclas)[0].ref,'p.1');
+  assert.deepEqual(sinAnclas,[]);
+});
+
+test('la modalidad cotejada prevalece sobre una señal lingüística y no amplía una competencia',()=>{
+  const efecto=fuente.efectoPropuesto;
+  const candidato=operator=>({status:'candidate',rule:{operator}});
+  assert.equal(efecto(candidato('ban'),'permite'),'prohibe');
+  assert.equal(efecto(candidato('duty'),null),'obliga');
+  assert.equal(efecto(candidato('power'),'permite'),'');
+  assert.equal(efecto(candidato('constitutive'),'permite'),'');
+  assert.equal(efecto(candidato('inesperada'),'obliga'),'');
+  assert.equal(efecto({status:'abstain'},'obliga'),'obliga');
+  assert.equal(efecto(null,'desconocido'),'');
+});

@@ -59,6 +59,16 @@ export function procedencia(sha) {
   return {clase:'edicion_conocida',completa:true,paginaReferencia:null};
 }
 
+// La descripción editorial de una competencia o de una definición no equivale
+// a un permiso. Se exige escoger a mano una traducción si no hay correspondencia.
+export function efectoPropuesto(recibo,senal) {
+  if(recibo?.status==='candidate'){
+    const operadores=new Map([['ban','prohibe'],['duty','obliga'],['permission','permite'],['prohibition','prohibe']]);
+    return operadores.get(recibo.rule?.operator)??'';
+  }
+  return ['obliga','permite','prohibe'].includes(senal)?senal:'';
+}
+
 export async function preparar(t,sha,numero) {
   const lecturaRef=procedencia(sha).clase!=='desconocida' && !t.ambiguo && !t.nota;
   const norma=lecturaRef?'CONSTITUCION-2024':'PDF-'+sha;
@@ -71,11 +81,14 @@ export async function preparar(t,sha,numero) {
   if(extenso)avisos.push('Supera el máximo del compilador. Se conserva el texto sin truncar y queda pendiente dividirlo.');
   const recibo=extenso?null:await compilar(fragment);
   const propuesta=lectura(t.texto);
-  const signo=({'prohibición':'prohibe','obligación':'obliga','facultad':'permite'})[propuesta.modalidad]??null;
+  const senal=({'prohibición':'prohibe','obligación':'obliga','facultad':'permite'})[propuesta.modalidad];
+  const signo=efectoPropuesto(recibo,senal)||null;
+  const notaModalidad=recibo?.status==='candidate' && !signo?
+    'La modalidad de la fuente requiere una traducción expresa antes de atribuirle un efecto.':null;
   const borrador={
     schema:'lexleanrd.propuesta/1',
     fuente:{sha256:sha,localizador:t.ref,inicio:t.pagina,fin:t.fin},
-    signo, sujeto:null, acto:null, vigencia:'desconocida',
+    signo, notaModalidad, sujeto:null, acto:null, vigencia:'desconocida',
     condiciones:propuesta.condiciones,excepciones:propuesta.excepciones,
     remisiones:propuesta.remisiones,
     pendientes:['identidad y edición','competencia','vigencia','ámbito','sujeto','acto',
@@ -106,10 +119,11 @@ export async function convertir(pdf,sha,notificar,cancelada) {
     page.cleanup();
     notificar('Leyendo página '+n+' de '+pdf.numPages);
   }
-  const trozos=segmentar(paginas);
+  const sin_clasificar=[];
+  const trozos=segmentar(paginas,sin_clasificar);
   if(trozos.length>10000)throw Error('Se superó el límite de segmentos. Selecciona una parte del documento.');
   const salida={
-    schema:'lexleanrd.documento/1',sha256:sha, paginas:pdf.numPages, sin_texto:vacias,
+    schema:'lexleanrd.documento/1',sha256:sha, paginas:pdf.numPages, sin_texto:vacias, sin_clasificar,
     folios_impresos:paginas.map(folioImpreso),
     identificacion:procedencia(sha),
     origen:ORIGENES.get(sha)||'Documento local sin identificar',estado:'revisión',binding:false,admitted:false,proof_ref:null,

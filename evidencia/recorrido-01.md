@@ -15,7 +15,7 @@ La búsqueda cuenta cambios dentro del conjunto elegido de hechos. Preserva las 
 | Cambiar una entrada mientras se calcula su recibo | Una modificación podía afectar la salida. | [Pruebas del intercambio](../pruebas/puente.test.mjs) |
 | Partir una remisión al cambiar de línea | Cinco falsas cabeceras elevaron de 613 a 618 el número de segmentos. | [Comprobar referencias internas y folios](../pruebas/lector.test.mjs) |
 
-El [recibo de la ejecución](../docs/evidencia.json) identifica el plan, el estado, los controles y las huellas de cada una de las nueve etapas técnicas. Lea el [protocolo para repetirlo](../PROGRAMA.md). Cada control puede agrupar muchas comprobaciones. La prueba del navegador se ejecuta a 1.366, 390 y 320 píxeles de ancho. El semáforo de la interfaz separa el recibo publicado de cualquier ensayo local de un fallo.
+Una descarga anónima de la [primera edición](https://github.com/Objio/lexlean-papers/tree/5a0abce263422dc3658c438346a0ab759541d494) reprodujo las nueve etapas con Lean 4.24.0 en el entorno del equipo. El [recibo de la edición actual](../docs/evidencia.json) identifica el plan, el estado, los controles y las huellas de cada una de las nueve etapas técnicas. Lea el [protocolo para repetirlo](../PROGRAMA.md). Cada control puede agrupar muchas comprobaciones. La prueba del navegador se ejecuta a 1.366, 390 y 320 píxeles de ancho. El semáforo de la interfaz separa el recibo publicado de cualquier ensayo local de un fallo.
 
 ## Repetición opcional con la Constitución dominicana de 2024
 
@@ -30,7 +30,17 @@ python -B pruebas/mutaciones_constitucion.py constitucion-2024.pdf salida.json
 
 [Resultado de referencia](constitucion-2024.json) · 96 páginas físicas y folios impresos del 3 al 98. Se localizaron los 278 identificadores de artículo y 335 subdivisiones. Los pasajes se superponen. Nueve tienen una correspondencia candidata, 578 carecen de correspondencia, 25 tienen ancla sin tipo y uno quedó en cuarentena. La referencia 69.10 está en la página 24 del archivo, folio impreso 26.
 
-El segundo control exige el rechazo de siete alteraciones concretas en el texto, el localizador de página, el folio, la unicidad, la norma, la admisión y la huella del PDF. El ensayo se refiere a esta exportación y a estos defectos. La preservación completa del sentido del documento, su vigencia y la aplicación de la norma a un caso requieren otra evaluación. No se emplean expedientes privados.
+Tras la revisión se conservaron también 103 tramos de 77 páginas, incluido el preámbulo, fuera de los artículos. El índice de 613 pasajes, sus recibos y sus páginas mantiene la huella de la primera edición. La comparación del contenido sin clasificar tiene su propia huella. Para evitar confundir competencia y permiso, seis candidatos que representan reglas constitutivas o de competencia quedan sin un efecto deóntico propuesto.
+
+El segundo control exige rechazar 16 alteraciones. A los siete ensayos de texto, página, folio, unicidad, norma, admisión y huella del PDF se añadieron pérdida del preámbulo, cambio de página de una rúbrica, sustitución del operador, inferencia injustificada, pérdida del programa, carácter vinculante, huella del pasaje, identificador de ejecución y clasificación de la edición. El ensayo se refiere a esta exportación y a estos defectos. La preservación completa del sentido del documento, su vigencia y la aplicación de la norma a un caso requieren otra evaluación. No se emplean expedientes privados.
+
+## Comprobaciones adicionales del expediente
+
+El caso de prioridad transitiva tiene dos reglas sobre el mismo acto y una regla intermedia sobre un acto diferente. El recorrido por el acto ajeno producía un desplazamiento indebido. Ahora se rechaza el vínculo. En un mismo marco, la comparación requiere el mismo texto normalizado del acto y el sujeto declarado, así como fechas de aplicación compatibles. Los perfiles abstractos sin fechas se mantienen separados de los fechados. El alcance material continúa dependiendo de la revisión humana.
+
+Si un mismo hecho se exige como condición y se introduce como excepción en una regla, el diagnóstico identifica la regla y el hecho. Una fecha imposible impide importar esa revisión. Las pruebas vuelven a abrir el expediente y comprueban que ninguna regla conserve una revisión anterior.
+
+El evaluador de expedientes dejaba pasar una regla superior activa si la regla opuesta subordinada estaba pendiente. En esas condiciones el modelo de Lean exigía abstenerse. Se eliminó esa excepción y se incorporó una tabla de 27 ensayos en JavaScript con tres estados por regla y tres relaciones de prioridad. La tabla comprueba el resultado esperado en ese dominio finito. No constituye una prueba de equivalencia general de los dos programas.
 
 ## Lectura para agentes
 

@@ -6,7 +6,13 @@ Si una regla exige *al menos cinco votos*, una respuesta que exige *más de cinc
 
 Investigamos un compilador que reciba normas en PDF, conserve su edición y su página, y las transforme en reglas revisables en **LexLeanRD**. La meta es poder seguir una conclusión hasta los hechos y las normas de las que depende. Ante un conflicto, el sistema debe identificar las reglas afectadas y explicar qué impide seguir.
 
-[Seguir el programa de verificación y repetir las pruebas](PROGRAMA.md)
+**[Abrir el laboratorio en el navegador](https://objio.github.io/lexlean-papers/)** · [Protocolo y pruebas](PROGRAMA.md) · [Evidencia de la lectura de la Constitución](evidencia/recorrido-01.md)
+
+## Tres recorridos para empezar
+
+- [Probar un caso](https://objio.github.io/lexlean-papers/#casos). Abra el caso ficticio de tres partes. Elija una regla en el mapa para ver qué pruebas y excepciones la activan. Pulse **Buscar cambios mínimos** y compare las dos alternativas.
+- [Leer un PDF](https://objio.github.io/lexlean-papers/#pdf). Pruebe el extracto del artículo 69.10. Para repetir el control con el documento completo, siga los [pasos del ensayo](evidencia/recorrido-01.md). El análisis se realiza en el navegador. Trabaje con datos públicos o sintéticos. La exportación incluye los textos seleccionados.
+- [Examinar la cadena de pruebas](https://objio.github.io/lexlean-papers/#recorrido). Combine respaldo y refutación, compare las fechas y ensaye un fallo en una etapa. El ejercicio conserva el recibo publicado. [Explore también los contraejemplos del quórum](https://objio.github.io/lexlean-papers/#voto).
 
 ## Propuesta doctoral
 
