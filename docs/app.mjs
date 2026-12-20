@@ -64,20 +64,26 @@ for(const b of document.querySelectorAll('[data-vista],[data-cambiar]')){
   b.addEventListener('click',()=>vista(b.dataset.vista||b.dataset.cambiar));
 }
 
-let numero=0, pagina=1, documento=null, salida=null, segmento=null, tarea=null, dibujando=0;
-let entradas=[];
+let numero=0, pagina=1, paginaAncla=1, documento=null, salida=null, segmento=null, tarea=null, dibujando=0;
+let entradas=[],soloDisposiciones=false;
 function soltar(){
   const previo=documento;
   numero++;
   dibujando++;
   tarea?.cancel();
   documento=salida=segmento=tarea=null;
-  entradas=[];
+  paginaAncla=1;
+  entradas=[];soloDisposiciones=false;
+  $('ver-disposiciones').setAttribute('aria-pressed','false');
+  ver('ver-disposiciones',false);
+  texto('ver-disposiciones','');
+  $('volver-disposicion').onclick=null;
+  ver('volver-disposicion',false);
   if(previo)previo.destroy().catch(()=>{});
   const canvas=$('folio');
   canvas.width=canvas.height=0;
   delete canvas.dataset.pagina;
-  for(const id of ['tramos-sueltos','tramos-titulo','lista','origen','sha','archivo-nombre','documento-estado','advertencia','json','ref',
+  for(const id of ['enlaces-disposicion','volver-disposicion','tramos-sueltos','tramos-titulo','lista','origen','sha','archivo-nombre','documento-estado','advertencia','json','ref',
     'estado','razon','extracto','atributos','aviso','sin-folio','mensaje-progreso','pagina','cuenta']){
     $(id).replaceChildren();
   }
@@ -98,7 +104,7 @@ async function dibujar(n){
   const folio=salida?.folios_impresos[n-1];
   texto('pagina','Página '+pagina+' de '+documento.numPages+(folio?' · Folio '+folio:''));
   $('atras').disabled=n<=1; $('despues').disabled=n>=documento.numPages;
-  ver('volver-ancla',segmento && n!==segmento.pagina);
+  ver('volver-ancla',segmento && n!==paginaAncla);
   ver('sin-folio',false);
   $('folio').hidden=true;
   delete $('folio').dataset.pagina;
@@ -135,39 +141,80 @@ const razones={
   untyped_anchor:'El pasaje coincide y falta una lectura formal revisada.',
 };
 const muestra=t=>t.length?t.join('\n'):'Sin identificar';
-function mostrar(s){
+function mostrar(s,salto=null){
   segmento=s;
+  paginaAncla=salto?.link.pagina??s.pagina;
+  const enlaces=$('enlaces-disposicion'),regreso=$('volver-disposicion');
+  ver('volver-disposicion',!!salto);
+  enlaces.replaceChildren();
+  regreso.onclick=null;
+  regreso.textContent='';
+  for(const link of s.enlaces||[]){
+    const destino=salida.segmentos.find(x=>x.fragment.localizador===link.localizador);
+    const etiqueta='Art. '+link.localizador+(link.literal?' · literal '+link.literal+')':'');
+    const b=crear('button','Ver '+etiqueta+' · p. '+link.pagina+' →','linea');
+    b.addEventListener('click',()=>{
+      mostrar(destino,{origen:s,link,etiqueta});
+      regreso.focus({preventScroll:true});
+    });
+    enlaces.append(b);
+  }
+  if(salto){
+    regreso.textContent='← '+salto.origen.id+' · '+salto.etiqueta;
+    regreso.onclick=()=>{
+      mostrar(salto.origen);
+      enlaces.querySelector('button')?.focus({preventScroll:true});
+    };
+  }
+  $('trasladar').textContent=salto?.link.literal?'Revisar numeral completo en un expediente →':'Revisar en un expediente →';
+  $('descargar-uno').textContent=salto?.link.literal?'Descargar el numeral completo ↓':'Descargar fragmento para el compilador ↓';
   const r=s.recibo, a=s.propuesta, f=s.fragment, candidato=r?.status==='candidate';
   for(const b of $('lista').children)if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.id===s.id));
-  texto('ref',(f.localizador.startsWith('p.')?'Página '+s.pagina:'Artículo '+f.localizador));
-  texto('estado',candidato?'Candidato · pendiente de revisión':'Borrador · sin cotejo suficiente');
+  texto('ref',s.nombre?s.nombre+' · '+s.id:(f.localizador.startsWith('p.')?'Página '+s.pagina:'Artículo '+f.localizador));
+  texto('estado',salto?'Remisión cotejada · sin regla':s.nombre?'Sin regla · texto cotejado':candidato?'Candidato · pendiente de revisión':'Borrador · sin cotejo suficiente');
   $('estado').classList.toggle('reconocida',candidato);
-  const explicacion=candidato?
+  const explicacion=salto?(salto.link.literal?'Se resalta el literal citado. El registro y la descarga abarcan el numeral completo.':'El enlace identifica el pasaje citado. Su aplicación sigue en revisión.'):s.nombre?'El texto coincide con los límites y la huella de esta edición.':candidato?
     ('Pasaje cotejado en el artículo '+r.locator.article+', p. '+r.locator.page+' de la edición de referencia. '+(r.rule?.reading||'')):
     (razones[r?.reason]||'Sin recibo del compilador para este tramo.');
   texto('razon',[explicacion,s.borrador.notaModalidad,...s.avisos].filter(Boolean).join(' '));
-  texto('extracto',f.texto);
+  const intervalo=salto?.link.intervalo;
+  if(intervalo){
+    const {inicio,fin}=intervalo;
+    $('extracto').replaceChildren(document.createTextNode(f.texto.slice(0,inicio)),
+      crear('mark',f.texto.slice(inicio,fin)),document.createTextNode(f.texto.slice(fin)));
+  }else texto('extracto',f.texto);
+  $('extracto').scrollTop=0;
   lista($('atributos'),[
     ['En este archivo',s.pagina===s.fin?'Página '+s.pagina:'Páginas '+s.pagina+' a '+s.fin],
-    ['Modalidad',({garantia:'Garantía',prohibicion:'Prohibición',obligacion:'Obligación',competencia:'Competencia'})[r?.rule?.source_modality]||r?.rule?.source_modality||a.modalidad],
-    ['Folio impreso',salida.folios_impresos[s.pagina-1]],
+    [s.nombre?'Señal lingüística':'Modalidad',({garantia:'Garantía',prohibicion:'Prohibición',obligacion:'Obligación',competencia:'Competencia'})[r?.rule?.source_modality]||r?.rule?.source_modality||a.modalidad],
+    ['Folio impreso',salida.folios_impresos[(salto?.link.pagina??s.pagina)-1]],
+    ['Referencia temporal',s.marcas_temporales?.join('\n')],
+    ['En la extracción',s.ubicacion?'líneas '+s.ubicacion.desde+'–'+s.ubicacion.hasta:null],
     ['Quién',r?.rule?.actor],
     ['Acción',r?.rule ? [r.rule.action,r.rule.object].filter(Boolean).join(' ') : null],
-    ['Condiciones',r?.rule?.requires?.length?r.rule.requires.join(', ').replaceAll('_',' ').replaceAll('actuacion','actuación'):muestra(a.condiciones)],
+    [salto?.link.literal?'En el numeral':'Condiciones',r?.rule?.requires?.length?r.rule.requires.join(', ').replaceAll('_',' ').replaceAll('actuacion','actuación'):muestra(a.condiciones)],
     ['Excepciones',muestra(a.excepciones)],
-    ['Remisiones',muestra(a.remisiones)],
+    ['Remisiones',s.enlaces?.length?s.enlaces.map(l=>l.localizador+(l.literal?' · literal '+l.literal+')':'')).join(', '):muestra(a.remisiones)],
     ['Vigencia','Pendiente de acreditar'],
   ]);
   texto('json',JSON.stringify(s,null,2));
   $('descargar-uno').disabled=r===null;
   $('regla').querySelector('details').open=false;
   $('regla').scrollTop=0;
-  dibujar(s.pagina);
+  if(intervalo){
+    const caja=$('extracto');
+    const marca=caja.querySelector('mark');
+    caja.scrollTop=marca.getBoundingClientRect().top-caja.getBoundingClientRect().top-3;
+  }
+  dibujar(paginaAncla);
 }
 function filtrar(){
   const q=normal($('filtro').value);
-  const filtradas=entradas.filter(x=>!q||x.indice.includes(q));
-  if(q)filtradas.sort((a,b)=>Number(b.s.fragment.localizador===q)-Number(a.s.fragment.localizador===q));
+  const filtradas=entradas.filter(x=>(!soloDisposiciones||x.s.ubicacion)&&(!q||x.indice.includes(q)));
+  if(q) {
+    const peso=({s})=>normal(s.fragment.localizador)===q?2:(s.nombre&&normal(s.nombre).includes(q)?1:0);
+    filtradas.sort((a,b)=>peso(b)-peso(a));
+  }
   texto('cuenta',String(filtradas.length));
   const div=$('lista');div.replaceChildren();div.scrollTop=0;
   let offset=0;
@@ -176,7 +223,7 @@ function filtrar(){
       const b=crear('button'), ref=s.fragment.localizador;
       b.dataset.id=s.id;
       b.setAttribute('aria-pressed',String(segmento?.id===s.id));
-      b.append(crear('strong',ref.startsWith('p.')?'Página '+s.pagina:'Art. '+ref),
+      b.append(crear('strong',s.nombre?s.id+' · '+s.nombre:(ref.startsWith('p.')?'Página '+s.pagina:'Art. '+ref)),
         crear('small','p. '+s.pagina+(s.recibo?.status==='candidate'?' · Candidato':' · Revisión')));
       b.addEventListener('click',()=>{
         mostrar(s);
@@ -192,7 +239,17 @@ function filtrar(){
   }
   mas();
   if(!filtradas.length)div.append(crear('p','No hay pasajes que coincidan.'));
+  return filtradas;
 }
+$('ver-disposiciones').onclick=()=>{
+  if(!salida?.disposiciones?.length)return;
+  soloDisposiciones=!soloDisposiciones;
+  $('ver-disposiciones').setAttribute('aria-pressed',String(soloDisposiciones));
+  texto('ver-disposiciones',soloDisposiciones?'Ver todos los pasajes':'Disposiciones ('+salida.disposiciones.length+')');
+  $('filtro').value='';
+  const opciones=filtrar();
+  mostrar(opciones[0].s);
+};
 
 async function abrir(file,ejemplo=false){
   soltar();
@@ -214,7 +271,12 @@ async function abrir(file,ejemplo=false){
     },()=>turno!==numero);
     if(turno!==numero)return;
     salida=resultado;
-    const n=resultado.segmentos.length;
+    const adicionales=resultado.disposiciones||[];
+    const n=resultado.segmentos.length+adicionales.length;
+    if(adicionales.length){
+      ver('ver-disposiciones',true);
+      texto('ver-disposiciones','Disposiciones ('+adicionales.length+')');
+    }
     const cotejados=resultado.segmentos.filter(x=>x.recibo?.status==='candidate');
     texto('archivo-nombre',file.name);
     texto('documento-estado',[resultado.paginas+' pág.',n+' pasajes',cotejados.length+' candidatos'].join('  ·  '));
@@ -241,7 +303,7 @@ async function abrir(file,ejemplo=false){
       }
     }
     if(sueltos.length)tramos(0);
-    entradas=resultado.segmentos.map(s=>({s,indice:normal(s.fragment.localizador+' '+s.fragment.texto)}));
+    entradas=[...resultado.segmentos,...adicionales].map(s=>({s,indice:normal(s.fragment.localizador+' '+(s.nombre||'')+' '+s.fragment.texto)}));
     const ambiguos=entradas.filter(x=>x.s.avisos.length).length;
     if(ambiguos)avisos.push(ambiguos+' pasajes tienen advertencias de lectura.');
     texto('advertencia',avisos.join(' '));
@@ -261,7 +323,7 @@ async function abrir(file,ejemplo=false){
 }
 $('filtro').oninput=filtrar;
 $('atras').onclick=()=>dibujar(pagina-1); $('despues').onclick=()=>dibujar(pagina+1);
-$('volver-ancla').onclick=()=>{if(segmento)dibujar(segmento.pagina)};
+$('volver-ancla').onclick=()=>{if(segmento)dibujar(paginaAncla)};
 $('limpiar').onclick=$('cancelar-lectura').onclick=()=>{soltar();$('seleccionar').focus()};
 $('descargar').onclick=()=>{if(salida)descargar('lexleanrd-'+salida.sha256.slice(0,12)+'.json',salida)};
 $('descargar-uno').onclick=()=>{if(segmento?.recibo)descargar('lexleanrd-'+segmento.id+'.json',{fragment:segmento.fragment,facts:{}})};

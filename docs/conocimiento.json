@@ -367,12 +367,22 @@
         {
           "titulo": "Criterios de segmentación",
           "ruta": "docs/segmentos.mjs",
-          "sha256": "3a9b6af1f3ef8b7688cb5165314cbaecc440e46c64c2dccb5af95872e6d80148"
+          "sha256": "6287f8d4c7a90da26bd2c9e2f31d916d8564eaa17fc69472dc441d26067d7fd1"
         },
         {
           "titulo": "Comprobación de anclas",
           "ruta": "docs/anclas.mjs",
           "sha256": "9ed7d49646d0c0b6b1d93ecdeced9f01ffb9a8d3943f8e256f8ca261f30bed3d"
+        },
+        {
+          "titulo": "Diez transitorias y una disposición final",
+          "ruta": "metodo/disposiciones.md",
+          "sha256": "92251fec98dee5edf75bcad0d30b6798b82506963f52d887976c116fd323dbf0"
+        },
+        {
+          "titulo": "Cotejo geométrico de once pasajes",
+          "ruta": "evidencia/disposiciones.json",
+          "sha256": "0853b42cbfe288c97911f7dcf912478adc5c969b534ea5a21c3d793e26c60f9c"
         }
       ],
       "seguir": [
@@ -449,7 +459,12 @@
         {
           "titulo": "Alteraciones controladas del documento",
           "ruta": "pruebas/mutaciones_constitucion.py",
-          "sha256": "d007e1d4bfaf8e07350ca82840f39a4767da23d5be3ef14de75a458484ffbc46"
+          "sha256": "a00f5cf563498aaab631e4dfa5ab9c328f71ff53f5d499c9767a1355d7e2e8df"
+        },
+        {
+          "titulo": "Diez transitorias y una disposición final",
+          "ruta": "metodo/disposiciones.md",
+          "sha256": "92251fec98dee5edf75bcad0d30b6798b82506963f52d887976c116fd323dbf0"
         }
       ],
       "seguir": [
@@ -485,7 +500,7 @@
         {
           "titulo": "Alteraciones controladas del documento",
           "ruta": "pruebas/mutaciones_constitucion.py",
-          "sha256": "d007e1d4bfaf8e07350ca82840f39a4767da23d5be3ef14de75a458484ffbc46"
+          "sha256": "a00f5cf563498aaab631e4dfa5ab9c328f71ff53f5d499c9767a1355d7e2e8df"
         },
         {
           "titulo": "Alcance del material público",

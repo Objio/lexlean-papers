@@ -7,6 +7,11 @@ import sys
 import unicodedata
 from collections import Counter
 
+if __package__:
+    from .complemento import revisar_complemento
+else:
+    from complemento import revisar_complemento
+
 SHA = "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3"
 REFERENCIA = {"26.2":8, "69.6":23, "69.10":24, "74.3":25, "112":35, "113":35,
               "138.2":43, "185.2":56, "188":57}
@@ -73,7 +78,8 @@ def revisar(pdf, salida):
             motivos[recibo["reason"]]+=1
     assert tipados==REFERENCIA
     assert motivos=={"quarantine":1,"untyped_anchor":25,"unmapped":578}
-    return {"pdf_sha256":SHA,"paginas":96,"folios":[3,98],"identificadores_de_articulo":278,
+    complemento=revisar_complemento(salida)
+    return {"complemento":complemento,"pdf_sha256":SHA,"paginas":96,"folios":[3,98],"identificadores_de_articulo":278,
             "tramos_sin_clasificar":len(tramos),"paginas_con_tramos_sin_clasificar":77,
             "indice_sha256":INDICE,"tramos_sha256":TRAMOS,
             "segmentos_superpuestos":len(segmentos),"candidatos_por_pagina":tipados,"abstenciones":dict(motivos),

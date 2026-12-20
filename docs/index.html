@@ -48,15 +48,16 @@
     </div>
     <p class="precaucion" id="advertencia"></p>
     <details id="sin-clasificar" hidden><summary id="tramos-titulo"></summary>
-      <p>Preámbulos, títulos y otros textos conservados para revisión. Las líneas se cuentan en la extracción de cada página. Estos tramos quedan fuera de las reglas propuestas.</p>
+      <p>El archivo conserva estos tramos tal como se separaron de los artículos. Las líneas se cuentan en la extracción de cada página. El índice adicional identifica las disposiciones cotejadas.</p>
       <div id="tramos-sueltos"></div>
     </details>
     <p class="alerta" id="sin-folio" role="alert" hidden></p>
     <div class="lector">
       <aside class="lista">
         <label for="filtro">Pasajes <span id="cuenta"></span></label>
-        <input id="filtro" type="search" placeholder="Artículo o palabra" autocomplete="off">
-        <div id="lista" aria-label="Artículos y numerales"></div>
+        <input id="filtro" type="search" placeholder="Referencia o palabra" autocomplete="off">
+        <button type="button" id="ver-disposiciones" aria-controls="lista" aria-pressed="false" hidden></button>
+        <div id="lista" aria-label="Artículos, numerales y disposiciones"></div>
       </aside>
       <section class="original">
         <div class="paginacion"><button id="atras" aria-label="Página anterior">←</button><b id="pagina"></b><button id="despues" aria-label="Página siguiente">→</button></div>
@@ -64,8 +65,9 @@
         <button id="volver-ancla" class="texto">Volver al pasaje</button>
       </section>
       <article class="regla" id="regla"><div class="rotulo">Análisis del pasaje</div>
+        <button type="button" class="texto" id="volver-disposicion" hidden></button>
         <h2 id="ref"></h2><span id="estado" class="sello"></span>
-        <p id="razon"></p><blockquote id="extracto"></blockquote>
+        <p id="razon"></p><div id="enlaces-disposicion"></div><blockquote id="extracto"></blockquote>
         <dl id="atributos"></dl>
         <details><summary>Ver el registro LexLeanRD</summary><pre id="json"></pre></details>
         <button class="linea" id="trasladar">Revisar en un expediente →</button>

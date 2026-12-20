@@ -1,0 +1,85 @@
+{
+  "pdf_sha256": "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3",
+  "normalizacion": "NFC y espacios consecutivos reducidos con split/join",
+  "limites": "geometría y secuencia de marcadores, rúbrica final y cierre",
+  "control_mutacion": "detectada",
+  "disposiciones": [
+    {
+      "id": "DT01",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 309,
+      "sha256": "7516b0d8313c4866b075338fb744a2845919d9d84f2e4a0f64c45e05aeba7988"
+    },
+    {
+      "id": "DT02",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 285,
+      "sha256": "0afd433955902a451af0d3557a003a702573e48bd6bb34088590421d4e5b3f5f"
+    },
+    {
+      "id": "DT03",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 217,
+      "sha256": "7c0c80dcf9b7538f0dd7162b981f1461e378755698d054e669ea6fc050b4960a"
+    },
+    {
+      "id": "DT04",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 236,
+      "sha256": "80a08f03543c73c55890c31a2ac2c20cf4456581b1e29a03b5a3ca9cbeaef7f7"
+    },
+    {
+      "id": "DT05",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 263,
+      "sha256": "409c023ea1f944a0e76c89f0f73c4690c2e7358d09ee5a8fe6f5727f64b32080"
+    },
+    {
+      "id": "DT06",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 161,
+      "sha256": "9f06c5c07028769de3e30fdace3e104bdafc2361882786f9c9cfc26e70edacc9"
+    },
+    {
+      "id": "DT07",
+      "pagina_fisica": 76,
+      "folio_impreso": 78,
+      "longitud_caracteres": 205,
+      "sha256": "42b26f71fcc27c30c56eaaf19e3d748af13880ed2f5ebfc624b760a4a8d7d7ee"
+    },
+    {
+      "id": "DT08",
+      "pagina_fisica": 77,
+      "folio_impreso": 79,
+      "longitud_caracteres": 223,
+      "sha256": "8524133850c4d4f6d88e5798b13ef628e408bd04c2354dc76943eb0bb05df4f1"
+    },
+    {
+      "id": "DT09",
+      "pagina_fisica": 77,
+      "folio_impreso": 79,
+      "longitud_caracteres": 307,
+      "sha256": "7a4805df53a6da61942e24534932fa08cfb4824eb5f11ba260ea2f10ea9caa78"
+    },
+    {
+      "id": "DT10",
+      "pagina_fisica": 77,
+      "folio_impreso": 79,
+      "longitud_caracteres": 164,
+      "sha256": "9fd704963e0529ac66cd8abb45103ad4b6b0bb6251fa6032c8a7b75b9f251eb0"
+    },
+    {
+      "id": "DF",
+      "pagina_fisica": 77,
+      "folio_impreso": 79,
+      "longitud_caracteres": 158,
+      "sha256": "792aeac674877e5964e58a690f21abeec4052bc110b2cf82820a3594149a592e"
+    }
+  ]
+}

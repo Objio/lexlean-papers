@@ -15,6 +15,13 @@ class Controles(unittest.TestCase):
         self.plan = v.plan_esperado()
         self.ids = [s["id"] for s in self.plan["etapas"]]
 
+    def test_disposiciones_y_sus_criterios_estan_en_el_recibo(self):
+        self.assertTrue({"plan/disposiciones-v1.json","docs/disposiciones.mjs",
+                         "pruebas/disposiciones.test.mjs","pruebas/complemento.py",
+                         "pruebas/constitucion.py","pruebas/mutaciones_constitucion.py",
+                         "pruebas/extraer_disposiciones.py","metodo/disposiciones.md"} <= set(v.entradas("B7")))
+        self.assertTrue(any("pruebas/disposiciones.test.mjs" in c for c in v.mandatos("lean")["B7"]))
+
     def test_orden_cerrado_y_padres_anteriores(self):
         v.validar(self.plan)
         self.assertEqual(len(self.ids), len(set(self.ids)))

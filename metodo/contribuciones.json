@@ -157,6 +157,12 @@
       "sistema": "Codex Local y subagentes de formalización y revisión",
       "contribucion": "Prueba del recuento individual y de la caracterización en las dos direcciones de las fronteras de error y abstención. Contraste de las doce comparaciones ficticias, reproducción del diseño de 10.240 lecturas, cálculo de las nueve cotas y retención del resultado adverso en el artículo V. Revisión del índice interactivo y de la lectura sin red.",
       "alcance": "Ensayos internos con 60.000 experimentos emparejados en este último diseño. Los 180.000 análisis se correlacionan dentro de cada experimento. Ocho de nueve criterios satisfechos. Diseño descartado para reclutamiento."
+    },
+    {
+      "hora": "21:16–21:35",
+      "sistema": "Codex Local y subagente de contraste documental",
+      "contribucion": "Detección de las disposiciones fuera del índice de artículos. Segundo extractor por geometría sin consultar el JSON del primer recorrido. Once pasajes cotejados, cinco remisiones con retorno y corrección de la negación en DT10. Controles de alteración y navegación.",
+      "alcance": "Réplica interna en un PDF conocido. Criterios publicados después de detectar el problema. No equivale a otra edición ni a revisión jurídica independiente."
     }
   ]
 }

@@ -41,6 +41,8 @@ for f in secciones:
     assert f["estado"] in {"propuesta","resultado_finito","prueba_formal","protocolo","revision"}
     assert not re.search(r"(?:gs|file)://|github\.com/Objio/(?!lexlean-papers/)",json.dumps(f),re.I)
 por={f["id"]:f for f in secciones}
+assert {"metodo/disposiciones.md","evidencia/disposiciones.json"} <= {r["ruta"] for r in por["P2.3"]["materiales"]}
+assert "metodo/disposiciones.md" in {r["ruta"] for r in por["P2.5"]["materiales"]}
 assert "6.561" in por["P4.5"]["afirmacion"] and "65.536" in por["P4.5"]["afirmacion"]
 assert "evidencia/identificacion.json" in {r["ruta"] for r in por["P4.5"]["materiales"]}
 assert "280 errores" in por["P4.3"]["afirmacion"] and "560 reservas" in por["P4.3"]["afirmacion"]

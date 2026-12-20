@@ -25,7 +25,7 @@ Las cinco investigaciones se pueden recorrer por [pregunta, ejemplo, premisas y 
 ## Del documento a una conclusión
 
 - [Probar un caso](https://objio.github.io/lexlean-papers/#casos). Abra el caso ficticio de tres partes. Elija una regla en el mapa para ver qué pruebas y excepciones la activan. Pulse **Buscar cambios mínimos** y compare las dos alternativas. En **Preparar derivación en Lean** puede recorrer las cuatro filas, descargar el expediente de prueba y [comprobar el resultado](metodo/derivacion.md).
-- [Leer un PDF](https://objio.github.io/lexlean-papers/#pdf). Pruebe el extracto del artículo 69.10. Para repetir el control con el documento completo, siga los [pasos del ensayo](evidencia/recorrido-01.md). El análisis se realiza en el navegador. Trabaje con datos públicos o sintéticos. La exportación incluye los textos seleccionados.
+- [Leer un PDF](https://objio.github.io/lexlean-papers/#pdf). Pruebe el extracto del artículo 69.10. Para repetir el control con el documento completo, siga los [pasos del ensayo](evidencia/recorrido-01.md). En **Disposiciones**, abra DT02 y compruebe [qué pasa cuando tres numerales comparten el literal d)](metodo/disposiciones.md). El análisis se realiza en el navegador. Trabaje con datos públicos o sintéticos. La exportación incluye los textos seleccionados.
 - [Examinar la cadena de pruebas](https://objio.github.io/lexlean-papers/#recorrido). Combine respaldo y refutación, compare las fechas y ensaye un fallo en una etapa. El ejercicio conserva el recibo publicado. [Explore también los contraejemplos del quórum](https://objio.github.io/lexlean-papers/#voto).
 
 ## Propuesta doctoral

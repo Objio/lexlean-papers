@@ -78,7 +78,7 @@ export function lectura(texto) {
   // antes de buscar la modalidad positiva que pueda aparecer dentro de ella.
   const signos = new Set();
   const ambigua=/(?<!\p{L})no\s+(?:se proh[ií]be|tiene[n]? derecho|es obligatori[ao]|queda prohibid[ao]|se obliga)(?!\p{L})/iu.test(t);
-  const sinProhibiciones=t.replace(/(?<!\p{L})(?:se proh[ií]be|(?:no|nunca)\s+(?:podr[aá]n?|puede[n]?|se permite|debe[n]?|deber[aá]n?)|queda prohibid[ao])(?!\p{L})/giu,()=>{
+  const sinProhibiciones=t.replace(/(?<!\p{L})(?:se proh[ií]be|(?:no|nunca(?:\s+m[aá]s)?)\s+(?:podr[aá]n?|puede[n]?|se permite|debe[n]?|deber[aá]n?)|queda prohibid[ao])(?!\p{L})/giu,()=>{
     signos.add('prohibición');
     return ' ';
   });
@@ -90,13 +90,14 @@ export function lectura(texto) {
   for (const [nombre,rx] of modalidades) if(rx.test(sinProhibiciones))signos.add(nombre);
   const remisiones = [...new Set([...t.replace(encabezado,'').matchAll(/(?<!\p{L})(?:art[ií]culo|art\.)\s*(\d{1,6}(?:\.\d{1,3})*(?:-[\p{L}\d]{1,4})?(?:\s+(?:bis|ter|qu[aá]ter)(?!\p{L}))?)/giu)].map(m=>m[1]))];
   const condiciones=[], excepciones=[];
-  const marcas = [...t.matchAll(/(?<!\p{L})(siempre que|cuando|si|en caso de|salvo|excepto|a menos que|con excepción de)(?!\p{L})/giu)];
+  const marcas = [...t.matchAll(/(?<!\p{L})(siempre que|cuando|si|hasta tanto|en el caso de que|en caso de|salvo|excepto|a menos que|por excepción|con excepción de)(?!\p{L})/giu)];
   for(let i=0;i<marcas.length;i++){
     const actual=marcas[i];
     const tramo=t.slice(actual.index,marcas[i+1]?.index);
-    const fin=tramo.search(/;|\.(?!\d)/u);
+    const fin=/^(?:por excepción|hasta tanto|en el caso de que)$/iu.test(actual[1])?
+      tramo.search(/[,;]|\.(?!\d)/u):tramo.search(/;|\.(?!\d)/u);
     const cita=(fin<0?tramo:tramo.slice(0,fin)).replace(/[,\s]+$/u,'');
-    const destino=/^(?:salvo|excepto|a menos que|con excepción de)$/iu.test(actual[1])?excepciones:condiciones;
+    const destino=/^(?:salvo|excepto|a menos que|por excepción|con excepción de)$/iu.test(actual[1])?excepciones:condiciones;
     destino.push(cita);
   }
   return {

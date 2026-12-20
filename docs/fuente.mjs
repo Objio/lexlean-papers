@@ -1,3 +1,7 @@
+import {resolverReferencias} from './remisiones.mjs';
+export {referenciasExpresas,limitesLiteral} from './remisiones.mjs';
+import {cotejarComplemento} from './disposiciones.mjs';
+export {desglosar,selloDisposiciones} from './disposiciones.mjs';
 import { segmentar, lectura } from './segmentos.mjs';
 import { compilar } from './puente.mjs';
 
@@ -98,6 +102,30 @@ export async function preparar(t,sha,numero) {
   return {id:'S'+numero,pagina:t.pagina,fin:t.fin,fragment,propuesta,borrador,recibo,avisos};
 }
 
+export async function prepararDisposicion(t,sha,folio) {
+  const registro=await preparar(t,sha,0);
+  // El analizador léxico conserva sus señales, pero no fija el operador.
+  // Cualquier nuevo perfil formal requiere revisar este contrato.
+  if(registro.recibo?.status!=='abstain'||registro.recibo.reason!=='unmapped'||
+     registro.recibo.admitted!==false||registro.recibo.binding!==false||
+     registro.recibo.proof_ref!==null||registro.recibo.program.length||registro.recibo.rule!==null){
+    throw Error('La disposición tiene una lectura no prevista. Revisa el perfil del PDF.');
+  }
+  registro.id=t.ref;
+  registro.nombre=t.nombre;
+  registro.ubicacion={desde:t.desde,hasta:t.hasta,folio,pasaje_sha256:t.pasaje_sha256};
+  registro.borrador.signo=null;
+  registro.borrador.notaModalidad='La señal lingüística requiere interpretación. Falta revisar alcance temporal y efecto.';
+  return registro;
+}
+
+export async function complementar(tramos,sha,folios) {
+  const lectura=await cotejarComplemento(tramos,sha,folios);
+  if(!lectura)return null;
+  const disposiciones=await Promise.all(lectura.pasajes.map(t=>prepararDisposicion(t,sha,t.folio)));
+  return {disposiciones,desglose:{schema:'lexleanrd.disposiciones/1',lineas:lectura.lineas}};
+}
+
 export function folioImpreso(texto) {
   const inicial=texto.trimStart().split(/\r?\n/u,1)[0].trim();
   const coincidencia=/^[-–—]\s*([1-9]\d{0,3})\s*[-–—]$/u.exec(inicial);
@@ -134,6 +162,14 @@ export async function convertir(pdf,sha,notificar,cancelada) {
     if(cancelada())throw Error('Cancelado');
     salida.segmentos.push(await preparar(trozos[n],sha,n+1));
     if(n%40===0)notificar('Preparando pasaje '+(n+1)+' de '+trozos.length);
+  }
+  if(cancelada())throw Error('Cancelado');
+  const adicional=await complementar(sin_clasificar,sha,salida.folios_impresos);
+  if(cancelada())throw Error('Cancelado');
+  if(adicional){
+    await resolverReferencias(adicional.disposiciones,salida.segmentos,paginas);
+    if(cancelada())throw Error('Cancelado');
+    Object.assign(salida,adicional);
   }
   return salida;
 }

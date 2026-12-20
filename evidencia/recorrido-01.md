@@ -1,5 +1,7 @@
 # Primer recorrido verificable
 
+**Ampliación posterior.** El [control de las disposiciones](../metodo/disposiciones.md) conserva este índice y añade once localizadores con su propio cotejo. El programa actual comprueba también la ampliación. Para repetir exclusivamente este primer recorrido, use la [revisión histórica](https://github.com/Objio/lexlean-papers/tree/59f2909e09f780577b4f17bafe4b4291538b282b).
+
 **20 de diciembre de 2026 · Protocolo lexleanrd.laboratorio/1**
 
 ¿Y si la prueba que falta fuera justo la que cambia el sentido de la decisión? En el ejemplo de tres partes el mapa muestra la regla que prohíbe, la que permite y la razón por la que prevalece la primera. Una excepción probada activa el permiso. Refutar el aviso deja al modelo sin una conclusión sobre ese acto. En ambos escenarios cambia una sola valoración.
