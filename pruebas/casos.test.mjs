@@ -333,3 +333,19 @@ test('las 27 combinaciones de dos reglas y tres prioridades suspenden incluso un
   }
   assert.equal(n,27);
 });
+
+test('el punto final cierra una cita aislada y conserva los sufijos de identificador',()=>{
+  const c=casoEjemplo(),h=c.hechos[0];
+  h.valoracion='refutado';
+  for(const final of ['E3.', 'E3. Se examinaron ambas posiciones.', 'E3.\nMotivación explícita.']){
+    h.motivo='E2 prevalece sobre E1 y '+final;
+    assert.equal(evaluarCaso(c).hechos[0].estado,'refutado',final);
+  }
+  for(const sufijo of ['.2','.A','-1','_x','0.', '.-1']){
+    h.motivo='E2 prevalece sobre E1 y E3'+sufijo;
+    assert.equal(evaluarCaso(c).hechos[0].estado,'controvertido',sufijo);
+  }
+  c.pruebas.push({...c.pruebas[2],id:'E3.'});
+  h.motivo='E2 prevalece sobre E1 y E3.';
+  assert.equal(evaluarCaso(c).hechos[0].estado,'controvertido');
+});

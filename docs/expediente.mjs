@@ -1,3 +1,4 @@
+import {mostrarDerivacion} from './derivacion-ui.mjs';
 import {casoEjemplo,normalizarActo} from './casos.mjs';
 import {mapaActivacion,contrafactualesMinimos} from './mapa.mjs';
 import {archivoPDF,efectoPropuesto} from './fuente.mjs';
@@ -459,8 +460,10 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
         posiciones.set(n.id,{x,y:y+33});
         const b=boton('',()=>seleccionar(n.id),'nodo '+(n.activo?'activo':'inactivo'));
         b.dataset.nodo=n.id;
-        b.style.left=x+'px';b.style.top=y+'px';b.title=n.referencia+' · '+palabra(n.estado);
-        b.append(crear('b',n.referencia),crear('small',palabra(n.estado)));
+        b.style.left=x+'px';b.style.top=y+'px';
+        const rotulo=n.tipo==='fuente'&&n.fuente?n.fuente:n.referencia;
+        b.title=rotulo+' · '+palabra(n.estado);
+        b.append(crear('b',rotulo),crear('small',palabra(n.estado)));
         interior.append(b);botones.set(n.id,b);
       }
     }
@@ -472,11 +475,17 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       if(x.x===y.x){
         path.setAttribute('d','M '+origen+' '+x.y+' C '+(origen+40)+' '+x.y+' '+(origen+40)+' '+y.y+' '+origen+' '+y.y);
       }else{
-        const pasa=x.y===y.y && y.x-x.x>185;
-        const transito=pasa?x.y-42:0;
-        const via=pasa?' L '+(origen+18)+' '+transito+' L '+(y.x-16)+' '+transito+' ':
-          ' C '+(origen+26)+' '+x.y+' '+(y.x-22)+' '+y.y+' ';
-        path.setAttribute('d','M '+origen+' '+x.y+via+(pasa?' L ':'')+y.x+' '+y.y);
+        if(y.x-x.x>185){
+          // Los hechos llegan a las reglas por el espacio entre las fuentes.
+          const primera=posiciones.get('fuente:'+nodos.get(a.hasta).referencia);
+          const centro=primera?.y??y.y;
+          const carril=centro+(x.y>centro?43:-43)+(a.tipo==='excepcion'?3:-2);
+          const separacion=a.tipo==='excepcion'?12:23;
+          path.setAttribute('d','M '+origen+' '+x.y+' H '+(origen+separacion)+' V '+carril+
+            ' H '+(y.x-separacion)+' V '+y.y+' H '+y.x);
+        }else{
+          path.setAttribute('d','M '+origen+' '+x.y+' C '+(origen+26)+' '+x.y+' '+(y.x-22)+' '+y.y+' '+y.x+' '+y.y);
+        }
       }
       path.setAttribute('class',[a.activo?'activo':'inactivo',['oposicion','excepcion','refuta'].includes(a.tipo)?'objecion':''].join(' '));
       svg.append(path);relaciones.push([path,a]);
@@ -498,11 +507,13 @@ export function iniciarExpediente({$,crear,texto,ver,descargar}){
       }
     }
     contrafactual(cuerpo);
+    mostrarDerivacion(cuerpo,{crear,boton,campo,marcar,aviso,fila,descargar},sesion,
+      ejercicio&&representacion(caso)===representacion(ejercicioFechado()));
     const dl=fila('Registro del razonamiento y sus límites');
     const ol=crear('ol');
     for(const h of perfil.evaluacion.hechos)ol.append(crear('li',h.id+' · '+palabra(h.estado)+'. '+h.explicacion));
     for(const r of perfil.evaluacion.reglas)ol.append(crear('li',r.id+' · '+palabra(r.estado)+'. '+r.explicacion));
-    dl.append(ol,aviso('La explicación se genera de forma determinista a partir de las valoraciones. El expediente carece de una prueba formal individual y requiere revisión.'));
+    dl.append(ol,aviso('La explicación se genera de forma determinista a partir de las valoraciones. El expediente requiere revisión. El archivo Lean se comprueba por separado y solo cubre el par que selecciones.'));
     cuerpo.append(dl);
   }
   function contrafactual(cuerpo){

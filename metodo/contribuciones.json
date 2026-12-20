@@ -127,6 +127,12 @@
       "sistema": "Codex Local y subagentes de revisión",
       "contribucion": "Publicación, reproducción desde una descarga anónima, revisión de fechas y prelación, retención de textos sin artículo y contraste de 16 alteraciones en la exportación.",
       "alcance": "Comprobación interna. Las pruebas de reproducción se ejecutaron en el mismo entorno, con una copia limpia del código difundido."
+    },
+    {
+      "hora": "18:59–19:22",
+      "sistema": "Codex Local y subagentes de revisión",
+      "contribucion": "Generación de demostraciones por expediente, búsqueda de cambios mínimos, contraste de dos versiones de Lean, controles de alteraciones y lectura interactiva de las causas del resultado.",
+      "alcance": "Pruebas internas sobre expedientes ficticios. El segundo cálculo booleano se implementó por separado en el mismo proyecto. No equivale a réplica por un equipo externo."
     }
   ]
 }

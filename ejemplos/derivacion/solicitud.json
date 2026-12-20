@@ -1,0 +1,231 @@
+{
+  "schema": "lexleanrd.derivacion/1",
+  "caso": {
+    "marco": "Caso enteramente sintético. Las reglas y documentos son supuestos didácticos sin efectos jurídicos.",
+    "partes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "pruebas": [
+      {
+        "id": "E1",
+        "parte": "A",
+        "documento": "D1 Aviso sintetico",
+        "sha256": "365d68818b403d4bdf16726cde1c376ceaed70a02a57538f49881e4b0e449468",
+        "pagina": 1,
+        "medio": "Registro sintético",
+        "hecho": "H_AVISO",
+        "signo": "apoya",
+        "admision": "admitida",
+        "autentica": true,
+        "contradiccion": true,
+        "regla": "P1 · fundamento probatorio ficticio del taller"
+      },
+      {
+        "id": "E2",
+        "parte": "B",
+        "documento": "D2 Objecion sintetica",
+        "sha256": "eb6ebe68ddecf88e3b0c5b3a14313f9e081134e57024e072f9ed12bee0167f80",
+        "pagina": 1,
+        "medio": "Registro sintético",
+        "hecho": "H_AVISO",
+        "signo": "refuta",
+        "admision": "admitida",
+        "autentica": true,
+        "contradiccion": true,
+        "regla": "P1 · fundamento probatorio ficticio del taller"
+      },
+      {
+        "id": "E3",
+        "parte": "C",
+        "documento": "D3 Confirmacion sintetica",
+        "sha256": "606e483900c4196c21bcffe765677e093cb4df29393cad7e5dbdd183fb41010b",
+        "pagina": 1,
+        "medio": "Registro sintético",
+        "hecho": "H_AVISO",
+        "signo": "apoya",
+        "admision": "admitida",
+        "autentica": true,
+        "contradiccion": true,
+        "regla": "P1 · fundamento probatorio ficticio del taller"
+      },
+      {
+        "id": "E4",
+        "parte": "C",
+        "documento": "D4 Excepcion sintetica",
+        "sha256": "58b89be48f7f43a23590052bee97df5907a86215f859ab6519742d0bb80c4fec",
+        "pagina": 1,
+        "medio": "Registro sintético",
+        "hecho": "H_EXCEPCION",
+        "signo": "refuta",
+        "admision": "admitida",
+        "autentica": true,
+        "contradiccion": true,
+        "regla": "P1 · fundamento probatorio ficticio del taller"
+      },
+      {
+        "id": "E5",
+        "parte": "B",
+        "documento": "D5 Entrega sintetica",
+        "sha256": "a17e240398954dac5cbda0bf7aed1e997317dc9e3d811233d25e08e233f2c8cd",
+        "pagina": 1,
+        "medio": "Registro sintético",
+        "hecho": "H_ENTREGA",
+        "signo": "apoya",
+        "admision": "pendiente",
+        "autentica": false,
+        "contradiccion": false,
+        "regla": "P1 · fundamento probatorio ficticio del taller"
+      }
+    ],
+    "hechos": [
+      {
+        "id": "H_AVISO",
+        "descripcion": "El aviso hipotético fue registrado.",
+        "valoracion": "probado",
+        "estandar": "Estándar sintético de coherencia documental",
+        "motivo": "El juzgador sintético declara probado el supuesto al acoger E1 y E3; la objeción E2 fue examinada y rechazada en este ejercicio."
+      },
+      {
+        "id": "H_EXCEPCION",
+        "descripcion": "Se produjo la excepción expresa al aviso.",
+        "valoracion": "refutado",
+        "estandar": "Estándar sintético de coherencia documental",
+        "motivo": "El juzgador sintético adopta la refutación E4 para el ejercicio."
+      },
+      {
+        "id": "H_ENTREGA",
+        "descripcion": "Se efectuó la entrega simulada.",
+        "valoracion": "pendiente",
+        "estandar": "",
+        "motivo": ""
+      }
+    ],
+    "reglas": [
+      {
+        "id": "N_SUP",
+        "fuente": "S1 · fuente normativa sintética superior",
+        "rango": 1,
+        "requiere": [
+          "H_AVISO"
+        ],
+        "excepciones": [
+          "H_EXCEPCION"
+        ],
+        "efecto": "prohibe",
+        "acto": "activar envío hipotético",
+        "superiores": [],
+        "revisada": true,
+        "fechaAplicacion": "2024-06-30"
+      },
+      {
+        "id": "N_INF",
+        "fuente": "S2 · fuente normativa sintética subordinada",
+        "rango": 2,
+        "requiere": [
+          "H_AVISO"
+        ],
+        "excepciones": [],
+        "efecto": "permite",
+        "acto": "activar envío hipotético",
+        "superiores": [
+          "N_SUP"
+        ],
+        "revisada": true,
+        "fechaAplicacion": "2024-06-30"
+      },
+      {
+        "id": "N_ENTREGA",
+        "fuente": "S3 · fuente normativa sintética de registro",
+        "rango": 2,
+        "requiere": [
+          "H_ENTREGA"
+        ],
+        "excepciones": [],
+        "efecto": "obliga",
+        "acto": "registrar constancia hipotética",
+        "superiores": [],
+        "revisada": true,
+        "fechaAplicacion": "2024-06-30"
+      }
+    ]
+  },
+  "revisiones": {
+    "N_SUP": {
+      "fundamento": "Premisas declaradas del ejercicio didáctico.",
+      "fecha": "2024-06-30",
+      "version": "Ejemplo 1",
+      "origen": null,
+      "identidad": true,
+      "competencia": true,
+      "vigencia": true,
+      "alcance": true,
+      "supuesto": true,
+      "prioridad": true
+    },
+    "N_INF": {
+      "fundamento": "Premisas declaradas del ejercicio didáctico.",
+      "fecha": "2024-06-30",
+      "version": "Ejemplo 1",
+      "origen": null,
+      "identidad": true,
+      "competencia": true,
+      "vigencia": true,
+      "alcance": true,
+      "supuesto": true,
+      "prioridad": true
+    },
+    "N_ENTREGA": {
+      "fundamento": "Premisas declaradas del ejercicio didáctico.",
+      "fecha": "2024-06-30",
+      "version": "Ejemplo 1",
+      "origen": null,
+      "identidad": true,
+      "competencia": true,
+      "vigencia": true,
+      "alcance": true,
+      "supuesto": true,
+      "prioridad": true
+    }
+  },
+  "claves": {
+    "N_INF": {
+      "jurisdiccion": "Taller sintético",
+      "version": "Marco común 1",
+      "acto": "activar envío hipotético",
+      "sujeto": "Parte A",
+      "momento": "2024-06-30",
+      "proposicion": "Se permite activar el envío hipotético."
+    },
+    "N_SUP": {
+      "jurisdiccion": "Taller sintético",
+      "version": "Marco común 1",
+      "acto": "activar envío hipotético",
+      "sujeto": "Parte A",
+      "momento": "2024-06-30",
+      "proposicion": "Se permite activar el envío hipotético."
+    }
+  },
+  "oposicionConfirmada": true,
+  "vinculo": {
+    "primera": "N_INF",
+    "segunda": "N_SUP",
+    "clave": {
+      "jurisdiccion": "Taller sintético",
+      "version": "Marco común 1",
+      "acto": "activar envío hipotético",
+      "sujeto": "Parte A",
+      "momento": "2024-06-30",
+      "proposicion": "Se permite activar el envío hipotético."
+    },
+    "revisado": true,
+    "directa": "negada",
+    "inversa": "afirmada",
+    "fundamento": {
+      "documento": "Orden de prioridad del ejercicio",
+      "pagina": 1,
+      "localizador": "Párrafo 1"
+    }
+  }
+}

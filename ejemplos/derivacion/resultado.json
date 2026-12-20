@@ -1,0 +1,48 @@
+{
+  "protocolo": "lexleanrd.derivacion/1",
+  "huella": "bc32a22f559c66859ffac0994f493de8c19c100fe4fdb5b9f8cd31efb317d7b5",
+  "lean": "4.24.0",
+  "verificada": true,
+  "vinculante": false,
+  "validacion_juridica": "pendiente",
+  "alcance": "Implicación de las valoraciones y reglas declaradas para este par.",
+  "escenarios": 4,
+  "resultado": "negada",
+  "minimo": 1,
+  "minimos_por_estado": {
+    "afirmada": 1,
+    "negada": 0,
+    "sinDato": 1,
+    "conflicto": null
+  },
+  "teoremas": [
+    "resultadoInicial",
+    "tablaActivacion",
+    "prioridadDelPar",
+    "tablaCompleta",
+    "cota",
+    "todosLosMinimos",
+    "testigo",
+    "cotaPorObjetivo",
+    "fronteraExacta",
+    "objetivosImposibles",
+    "alcanza_afirmada",
+    "alcanza_negada",
+    "alcanza_sinDato"
+  ],
+  "axiomas": {
+    "resultadoInicial": [],
+    "tablaActivacion": [],
+    "prioridadDelPar": [],
+    "tablaCompleta": [],
+    "cota": [],
+    "todosLosMinimos": [],
+    "testigo": [],
+    "cotaPorObjetivo": [],
+    "fronteraExacta": [],
+    "objetivosImposibles": [],
+    "alcanza_afirmada": [],
+    "alcanza_negada": [],
+    "alcanza_sinDato": []
+  }
+}

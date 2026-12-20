@@ -62,6 +62,10 @@ El argumento opcional `--lean` del verificador selecciona un ejecutable local. P
 
 Cada ejecución recalcula las pruebas sin reutilizar el color de las anteriores. Se vinculan mediante SHA-256 los insumos de cada etapa y las huellas de sus antecesoras. El recibo sirve para repetir el ensayo en el mismo código. Un cambio de objetivo o criterio exige documentar la diferencia, versionar el plan con revisión y ejecutar de nuevo. El control de versiones permite comparar ambos resultados. La huella detecta cambios respecto al código publicado. Una persona con capacidad para cambiar el verificador también podría cambiar su criterio, de ahí la necesidad de revisión independiente.
 
+### 4.1. Comprobación por expediente
+
+El [protocolo de derivación](plan/derivacion-v1.json) conserva las nueve etapas. B8 comprueba también la [prueba por expediente](metodo/derivacion.md) con sus entradas, la exportación y la ejecución de Lean. Cualquier modificación de estos materiales invalida la huella afectada y exige una ejecución nueva. Una cita al final de una oración se reconoce sin confundir el identificador con sus extensiones. El control de regresión de este caso pertenece a B4.
+
 ## 5. Qué se necesita para avanzar en la investigación
 
 El resultado técnico y la aceptación jurídica se registran por separado. La segunda requiere verificar el corpus y la edición, validar la interpretación con juristas independientes, someter el protocolo a revisión ética cuando corresponda, registrar hipótesis y evaluar en una muestra reservada. El verificador carece de una opción para autorizar la práctica judicial. Los ejemplos públicos no contienen expedientes de personas reales.

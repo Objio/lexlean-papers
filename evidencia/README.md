@@ -22,3 +22,7 @@ lean formal/Quorum.lean
 ```
 
 El artículo III documenta el entorno Lean 4.24.0. El lector puede inspeccionar `stackLaw`, `preserve` y `informationLaw`. El artículo IV distingue la mayoría estricta de la inclusiva. Sus mínimos son funciones de la composición del órgano.
+
+## Repetir una conclusión completa del ejemplo
+
+El [expediente de tres partes](../metodo/derivacion.md) permite seguir la derivación desde las pruebas declaradas hasta las alternativas mínimas. La [entrada](../ejemplos/derivacion/solicitud.json), la [instancia Lean](../ejemplos/derivacion/instancia.lean) y el [resultado](../ejemplos/derivacion/resultado.json) se publican juntos. Los controles están en [la prueba de instancias](../pruebas/instancia.py) y [el contraste de las tablas](../pruebas/derivacion.test.mjs).

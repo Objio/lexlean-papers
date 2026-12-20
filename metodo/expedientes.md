@@ -13,6 +13,10 @@ El caso de ejemplo tiene tres partes. Su mapa inicial contiene 19 nodos y 22 rel
 
 Cada alternativa modifica un solo hecho. Un cambio de tamaño cero conserva la salida. Los dos ensayos agotan la lista de cambios permitidos de tamaño uno, por eso el resultado mínimo tiene dos soluciones. Esto se refiere a un modelo sintético. El programa no sugiere alterar una prueba y preserva por separado los hechos de partida.
 
+### Cómo examinar el caso en Lean
+
+El [método de derivación](derivacion.md) comprueba el par de permiso y prohibición. Distingue el menor cambio de efecto del menor cambio que lleva a un diagnóstico concreto. El aviso, aunque se utilice en ambas reglas, solo cuesta una unidad. La [solicitud](../ejemplos/derivacion/solicitud.json) conserva la tercera regla, que queda fuera de la conclusión sobre el envío.
+
 ## Integración desde la raíz del proyecto
 
 ```js

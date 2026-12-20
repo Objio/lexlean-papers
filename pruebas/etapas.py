@@ -108,6 +108,15 @@ class Controles(unittest.TestCase):
             self.assertEqual(fila["estado"],"bloqueado")
             self.assertIsNone(fila["sha256"])
 
+    def test_derivacion_ligada_a_b8(self):
+        self.assertTrue({"plan/derivacion-v1.json", "docs/derivacion.mjs", "docs/base-lean.txt",
+                         "pruebas/derivacion.test.mjs", "pruebas/instancia.py", "pruebas/generar_caso.mjs",
+                         "comprobar_caso.py", "docs/derivacion-ui.mjs", "docs/derivacion.css"} <= set(v.entradas("B8")))
+        pruebas=v.mandatos("lean")["B8"]
+        self.assertTrue(any("pruebas/instancia.py" in cmd for cmd in pruebas))
+        self.assertTrue(any("pruebas/derivacion.test.mjs" in cmd for cmd in pruebas))
+        self.assertTrue(any("pruebas/navegador.py" in cmd for cmd in pruebas))
+
     def test_validacion_del_json_duplicado(self):
         with self.assertRaises(ValueError):
             v.sin_duplicados([("estado","rojo"), ("estado","verde")])

@@ -32,7 +32,11 @@ ARCHIVOS = {
            "pruebas/lector.test.mjs"],
     "B8": ["docs/index.html", "docs/estilo.css", "docs/app.mjs", "docs/expediente.mjs", "docs/signo.svg",
            "docs/casos.css", "docs/recorrido.mjs", "docs/recorrido.css",
-           "pruebas/navegador.py"],
+           "pruebas/navegador.py", "plan/derivacion-v1.json", "docs/base-lean.txt", "docs/derivacion.mjs",
+           "pruebas/derivacion.test.mjs", "pruebas/instancia.py", "pruebas/generar_caso.mjs",
+           "comprobar_caso.py", "docs/derivacion-ui.mjs", "docs/derivacion.css",
+           "ejemplos/derivacion/solicitud.json", "ejemplos/derivacion/instancia.lean",
+           "ejemplos/derivacion/resultado.json"],
 }
 
 
@@ -135,7 +139,7 @@ def mandatos(lean):
         "B5": [node_test("mapa")],
         "B6": [PY+["-m","unittest","discover","-s","conjeturas"], PY+["pruebas/recuento.py"]],
         "B7": [node_test("segmentos"), node_test("lector")],
-        "B8": [PY+["pruebas/navegador.py"]],
+        "B8": [node_test("derivacion"), PY+["pruebas/instancia.py",lean], PY+["pruebas/navegador.py"]],
     }
 
 

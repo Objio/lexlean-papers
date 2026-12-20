@@ -144,12 +144,14 @@ function detallePrueba(p) {
 }
 
 /** Una mención de identificador debe estar delimitada: E10 no acredita E1. */
-function mencionaId(motivo, id) {
+function mencionaId(motivo, id, registrados) {
   const parteDeId = /[\p{L}\p{N}_.-]/u;
   for (let i = motivo.indexOf(id); i !== -1; i = motivo.indexOf(id, i+id.length)) {
     const antes = motivo[i-1] || '';
     const despues = motivo[i+id.length] || '';
-    if (!parteDeId.test(antes) && !parteDeId.test(despues)) return true;
+    const puntoFinal=despues==='.' && /^(?:\s|$)/.test(motivo.slice(i+id.length+1)) &&
+      !registrados.some(otro=>otro.startsWith(id+'.')&&motivo.startsWith(otro,i));
+    if (!parteDeId.test(antes) && (puntoFinal || !parteDeId.test(despues))) return true;
   }
   return false;
 }
@@ -183,8 +185,9 @@ function evaluarHecho(h, pruebas) {
   } else {
     const favorables = valoracion==='probado' ? soportes : refutaciones;
     const contrarias = valoracion==='probado' ? refutaciones : soportes;
-    const noMencionadas = contrarias.filter(id=>!mencionaId(h.motivo,id));
-    if (contrarias.length && (!favorables.some(id=>mencionaId(h.motivo,id)) || noMencionadas.length)) {
+    const registrados = pruebas.map(p=>p.id);
+    const noMencionadas = contrarias.filter(id=>!mencionaId(h.motivo,id,registrados));
+    if (contrarias.length && (!favorables.some(id=>mencionaId(h.motivo,id,registrados)) || noMencionadas.length)) {
       estado='controvertido';
       motivo=`Razón declarada: ${h.motivo}. La controversia permanece: identificar al menos un elemento favorable (${favorables.join(', ')}) y cada elemento contrario (${contrarias.join(', ')}).`;
     } else {

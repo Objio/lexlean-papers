@@ -10,7 +10,7 @@ Investigamos un compilador que reciba normas en PDF, conserve su edición y su p
 
 ## Tres recorridos para empezar
 
-- [Probar un caso](https://objio.github.io/lexlean-papers/#casos). Abra el caso ficticio de tres partes. Elija una regla en el mapa para ver qué pruebas y excepciones la activan. Pulse **Buscar cambios mínimos** y compare las dos alternativas.
+- [Probar un caso](https://objio.github.io/lexlean-papers/#casos). Abra el caso ficticio de tres partes. Elija una regla en el mapa para ver qué pruebas y excepciones la activan. Pulse **Buscar cambios mínimos** y compare las dos alternativas. En **Preparar derivación en Lean** puede recorrer las cuatro filas, descargar el expediente de prueba y [comprobar el resultado](metodo/derivacion.md).
 - [Leer un PDF](https://objio.github.io/lexlean-papers/#pdf). Pruebe el extracto del artículo 69.10. Para repetir el control con el documento completo, siga los [pasos del ensayo](evidencia/recorrido-01.md). El análisis se realiza en el navegador. Trabaje con datos públicos o sintéticos. La exportación incluye los textos seleccionados.
 - [Examinar la cadena de pruebas](https://objio.github.io/lexlean-papers/#recorrido). Combine respaldo y refutación, compare las fechas y ensaye un fallo en una etapa. El ejercicio conserva el recibo publicado. [Explore también los contraejemplos del quórum](https://objio.github.io/lexlean-papers/#voto).
 
@@ -36,7 +36,7 @@ Cada vídeo presenta una pregunta, un método y el límite de lo que se puede co
 
 ## Qué tendría que cambiar para llegar a otra conclusión
 
-El [ejercicio de tres partes](metodo/expedientes.md) empieza con una prohibición condicional. Refutar el aviso hace que el modelo se abstenga. Probar la excepción activa un permiso. Ambos cambios son mínimos, pero dejan resultados distintos. La [prueba temporal](metodo/tiempo.md) permite investigar si dos ediciones se contradicen o se suceden.
+El [ejercicio de tres partes](metodo/expedientes.md) empieza con una prohibición condicional. Refutar el aviso hace que el modelo se abstenga. Probar la excepción activa un permiso. Ambos cambios son mínimos, pero dejan resultados distintos. El [código generado](ejemplos/derivacion/instancia.lean) y el [recibo de sus trece proposiciones](ejemplos/derivacion/resultado.json) permiten comprobar el ejemplo. La [prueba temporal](metodo/tiempo.md) permite investigar si dos ediciones se contradicen o se suceden.
 
 ## La idea del «juez de IAs»
 

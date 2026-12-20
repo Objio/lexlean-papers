@@ -1,0 +1,28 @@
+{
+  "protocolo": "lexleanrd.derivacion/1",
+  "fecha": "2026-12-20",
+  "base": "6f15123b745a4424f7b6ec1656ff2459a333defc",
+  "dependeDe": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B7"
+  ],
+  "validacion": "B8",
+  "criterios": [
+    "Comparar un permiso y una prohibición expresos sobre la misma clave contextual completa. Exigir los seis controles de revisión por regla, una fecha de calendario y un fundamento por revisión.",
+    "Usar de uno a cuatro hechos distintos determinados. Contarlos una sola vez aunque activen ambas reglas. Separar la valoración humana de la prueba de la implicación.",
+    "Exigir prioridad directa e inversa explícitas, documento, página y localizador al desplazar una regla. Conservar conflicto cuando la preferencia no consta. Bloquear incoherencias.",
+    "Enumerar las 2^n inversiones. Contrastar todas las consecuencias por acto calculadas por JavaScript con la confrontación en Lean. Demostrar la cota y el conjunto completo de cambios mínimos o la ausencia de cambio.",
+    "Calcular la prosa, la entrada y el archivo Lean desde la misma instantánea. Excluir identificadores y texto libre del código. Regenerar antes de ejecutar, rechazar alteraciones y comprobar dependencias lógicas.",
+    "Mantener inalterados el plan de nueve etapas, las pruebas anteriores, la abstención y el estado de validación jurídica pendiente."
+  ],
+  "exclusiones": [
+    "Decidir la admisión o el peso de las pruebas",
+    "Determinar la autoridad o vigencia de la fuente",
+    "Atribuir a Lean la interpretación del texto",
+    "Generalizar a más de dos reglas opuestas o a ámbitos no especificados",
+    "Aceptar código externo para su ejecución"
+  ]
+}

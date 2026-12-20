@@ -87,14 +87,63 @@ def recorrido(page,base,w):
     assert len(antes["mapa"]["aristas"])==22
     assert all(antes["revisiones"][r["id"]]["fecha"]==r["fechaAplicacion"] for r in antes["caso"]["reglas"])
     assert page.locator("#grafo [data-nodo]").count()==19
+    cruces=page.locator("#grafo").evaluate("""root=>{
+        const nodos=[...root.querySelectorAll("[data-nodo]")].map(n=>[n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight,n.dataset.nodo]);
+        const mal=[];
+        for(const [i,p] of [...root.querySelectorAll("path")].entries()){
+            const largo=p.getTotalLength();
+            for(let j=1;j<largo;j+=2){
+                const {x,y}=p.getPointAtLength(j);
+                const n=nodos.find(([a,b,w,h])=>x>a+1&&x<a+w-1&&y>b+1&&y<b+h-1);
+                if(n){mal.push([i,n[4]]);break}
+            }
+        }
+        return mal
+    }""")
+    assert not cruces,cruces
+    assert page.locator("#grafo [data-nodo='fuente:N_SUP'] b").inner_text().startswith("S1")
     page.locator("#grafo [data-nodo='regla:N_SUP']").click()
     assert "N_SUP" in page.locator("#seleccion").inner_text()
     page.locator("#ver-minimos").click()
     assert page.locator("#alternativas li").count()==2
     assert "permite" in page.locator("#alternativas").inner_text().lower()
     assert (descargar(page,"#descargar-caso"))["caso"]==antes["caso"]
+    page.locator("#preparar-lean").click()
+    page.wait_for_selector("#guardar-lean")
+    assert "prohibición" in page.locator("#resultado-lean").inner_text().lower()
+    assert page.locator("#tabla-lean tbody tr").count()==4
+    assert page.locator("#objetivos-lean [data-objetivo]").count()==4
+    page.locator("#tabla-lean button[data-mascara='2']").click()
+    assert "exceptuada" in page.locator("#pasos-lean").inner_text().lower()
+    assert "permiso" in page.locator("#pasos-lean").inner_text().lower()
+    page.locator("#tabla-lean button[data-mascara='1']").click()
+    assert "sin efecto" in page.locator("#pasos-lean").inner_text().lower()
+    page.locator("#tabla-lean button[data-mascara='0']").click()
+    assert "desplazada" in page.locator("#pasos-lean").inner_text().lower()
+    assert page.locator("#tabla-lean button[aria-pressed=true]").count()==1
+    solicitud=descargar(page,"#guardar-solicitud")
+    assert solicitud["caso"]==antes["caso"] and solicitud["revisiones"]==antes["revisiones"]
+    assert solicitud["vinculo"]["inversa"]=="afirmada" and solicitud["oposicionConfirmada"] is True
+    with page.expect_download() as archivo:
+        page.locator("#guardar-lean").click()
+    codigo=Path(archivo.value.path()).read_text(encoding="utf8")
+    assert "theorem fronteraExacta" in codigo and "H_AVISO" not in codigo
+    assert codigo.startswith((www/"base-lean.txt").read_text(encoding="utf8"))
+    assert page.locator("#huella-lean").inner_text() in codigo
+    revisar(page,w,"expediente con derivación")
+    page.locator("#clave-lean").evaluate("e=>e.open=true")
+    page.locator("#oposicion-lean").uncheck()
+    assert not page.locator("#guardar-lean").count()
+    page.locator("#preparar-lean").click()
+    page.wait_for_selector("#rechazo-lean")
+    assert not page.locator("#guardar-solicitud").count()
+    page.locator("#oposicion-lean").check()
+    page.locator("#preparar-lean").click()
+    page.wait_for_selector("#guardar-lean")
+    assert (descargar(page,"#descargar-caso"))["caso"]==antes["caso"]
     revisar(page,w,"expediente")
     page.locator("#aplicar-entrega").click()
+    assert not page.locator("#guardar-lean").count()
     despues=descargar(page,"#descargar-caso")
     assert any(x["regla"]=="N_ENTREGA" for x in despues["evaluacion"]["consecuencias"])
     assert not page.locator("#alternativas li").count()
