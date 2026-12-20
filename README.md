@@ -16,15 +16,21 @@ La propuesta estudia cuánto cuesta producir una regla revisada y reutilizarla c
 
 ## Cinco artículos de trabajo
 
-| Estudio | Leer en el navegador |
-|---|---|
-| P1 | [¿Qué puede demostrar una máquina sobre el derecho?](papers/P1.md) |
-| P2 | [Del documento a una regla que pueda discutirse](papers/P2.md) |
-| P3 | [Qué conserva un compilador jurídico](papers/P3.md) |
-| P4 | [Qué se pierde al simplificar una regla jurídica](papers/P4.md) |
-| P5 | [Cómo comparar una motivación judicial con una derivación formal](papers/P5.md) |
+| Estudio | Leer en el navegador | PDF | Vídeo narrado | Texto |
+|---|---|---|---|---|
+| P1 | [¿Qué puede demostrar una máquina sobre el derecho?](papers/P1.md) | [PDF](papers/P1.pdf) | [50 s](docs/videos/P1.mp4) | [Guion](docs/videos/P1.md) |
+| P2 | [Del documento a una regla que pueda discutirse](papers/P2.md) | [PDF](papers/P2.pdf) | [50 s](docs/videos/P2.mp4) | [Guion](docs/videos/P2.md) |
+| P3 | [Qué conserva un compilador jurídico](papers/P3.md) | [PDF](papers/P3.pdf) | [50 s](docs/videos/P3.mp4) | [Guion](docs/videos/P3.md) |
+| P4 | [Qué se pierde al simplificar una regla jurídica](papers/P4.md) | [PDF](papers/P4.pdf) | [50 s](docs/videos/P4.mp4) | [Guion](docs/videos/P4.md) |
+| P5 | [Cómo comparar una motivación judicial con una derivación formal](papers/P5.md) | [PDF](papers/P5.pdf) | [50 s](docs/videos/P5.mp4) | [Guion](docs/videos/P5.md) |
+
+Cada vídeo presenta una pregunta, un método y el límite de lo que se puede concluir. Incluye voz sintética en español dominicano, música original y [subtítulos en formato VTT](docs/videos/).
 
 [Consultar la evidencia y repetir las pruebas en Lean](evidencia/README.md)
+
+## Qué tendría que cambiar para llegar a otra conclusión
+
+El [ejercicio de tres partes](metodo/expedientes.md) empieza con una prohibición condicional. Refutar el aviso hace que el modelo se abstenga. Probar la excepción activa un permiso. Ambos cambios son mínimos, pero dejan resultados distintos. La [prueba temporal](metodo/tiempo.md) permite investigar si dos ediciones se contradicen o se suceden.
 
 ## La idea del «juez de IAs»
 

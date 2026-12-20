@@ -57,6 +57,10 @@ El [registro estructurado](metodo/contribuciones.json) distingue resultado y lí
 | 17:21–17:41 | Codex Local | Núcleo de coherencia y trazas, controles de identidad, reglas opuestas y prioridades. | Pruebas de software y Lean sobre modelos acotados. |
 | 17:21–17:41 | Codex Local y subagentes | Revisión adversarial del verificador, pruebas del mapa, exploración aritmética, guía de lectura y materiales audiovisuales. | Trabajos del mismo sistema. Sin evaluación independiente externa. |
 
+## Producción audiovisual
+
+Las cinco piezas emplean composición tipográfica original, música sintetizada, guiones breves y narración generada con las voces en español dominicano Ramona y Emilio de Microsoft. Se usó Edge TTS para la locución y FFmpeg para integrar las pistas de voz y música. La mezcla y los subtítulos se comprobaron por escena. Las voces no representan al investigador ni a las personas que revisen el trabajo. P3 describe los tres valores del evaluador de su estudio. El núcleo experimental posterior distingue además el conflicto en la procedencia de las premisas.
+
 ## Uso y responsabilidad
 
 Los cinco manuscritos, la guía por sección y los vídeos comunican el método y sus límites. Las demostraciones de Lean son verificaciones de modelos. Los materiales se ofrecen para discusión y reproducción. La evaluación ética, la calibración empírica, las posibles revistas y la aceptación de la línea doctoral siguen abiertas.
