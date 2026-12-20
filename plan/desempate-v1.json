@@ -1,0 +1,68 @@
+{
+  "protocolo": "lexleanrd.desempate/1",
+  "origen": "Artículo IV, sección 3. Extensión del ejemplo de ocho miembros, sin predicción sobre la interpretación jurídica.",
+  "momento": "Este plan se fija después de conocer los perfiles, las clases de simetría y sus multiplicidades. Precede a la implementación del cálculo de la frontera de error y abstención. Análisis derivado, sin muestra ciega.",
+  "dominio": {
+    "convocatorias": [
+      1,
+      2
+    ],
+    "presidencia": [
+      "sí",
+      "no"
+    ],
+    "otros": {
+      "cantidad": 7,
+      "estados": [
+        "sí",
+        "no",
+        "ausente"
+      ]
+    },
+    "quorum": "Ocho presentes en la primera convocatoria y al menos seis en la segunda. La presidencia siempre participa.",
+    "perfiles": 8748,
+    "peso": "Una unidad por asignación nominal y convocatoria, sin estimación de frecuencias poblacionales."
+  },
+  "reglas": {
+    "umbral": "Quórum y al menos cinco votos favorables.",
+    "amplio": "Quórum y cinco votos favorables o más, o bien quórum y empate con voto presidencial favorable.",
+    "restringido": "La misma regla amplia, con los ocho integrantes presentes para activar el desempate."
+  },
+  "datos": {
+    "observacion": "Convocatoria, número de presentes y total de votos afirmativos. Las demás cantidades quedan determinadas.",
+    "variable_adicional": "Sentido del voto de la presidencia.",
+    "salida": [
+      "admitir",
+      "rechazar",
+      "abstenerse"
+    ],
+    "clase": "Cualquier función determinista de la observación, sin excepciones por identidad de perfil.",
+    "perdida": "Un error por decisión opuesta al predicado. Una abstención por perfil sin respuesta. Se cuentan por separado."
+  },
+  "conocido": {
+    "positivos": [
+      536,
+      816,
+      606
+    ],
+    "grupos_mixtos": [
+      0,
+      3,
+      2
+    ],
+    "mixtos": "Los grupos que requieren desempate tienen 35 frente a 35 asignaciones en cada convocatoria con ocho presentes. En segunda convocatoria y con seis presentes hay 210 frente a 210."
+  },
+  "predicciones": [
+    "Sin abstenciones, el mínimo exacto de errores por pérdida del voto de la presidencia es 0 para umbral, 280 para amplio y 70 para restringido. Se exige tanto cota como ejemplo que la alcance.",
+    "Para cualquier decisor por totales, dos veces el número de errores más las abstenciones es al menos 560 para amplio y 140 para restringido. La regla de umbral es un control de cota nula.",
+    "La frontera no dominada (abstenciones, errores) para amplio es (0,280), (70,245), (140,210), (420,70), (490,35) y (560,0). Para restringido son los tres presupuestos 0, 70 y 140 con errores 70, 35 y 0. Para umbral solo (0,0).",
+    "Al recuperar el sentido del voto de la presidencia, las tres fronteras se reducen a (0,0). No se necesita identificar por nombre a los demás participantes."
+  ],
+  "metodo": [
+    "Agrupar las 8.748 asignaciones por observación y resultado. Calcular la frontera por composición de las tres acciones y descarte de puntos dominados.",
+    "Contrastar mediante una enumeración por clases ponderadas y el examen directo de las acciones en los grupos mixtos. Verificar el peso de cada grupo. Conservar testigos de cada punto y repetir su evaluación sobre perfiles completos.",
+    "Demostrar en Lean las condiciones del desacuerdo y la cota de pérdida para un conjunto de pares que comparten observación y difieren en el resultado. Distinguir la demostración abstracta del enlace finito con la tabla.",
+    "Controles negativos. La lectura restringida con seis presentes no gana por empate. Agrupar sin el sentido presidencial no basta. Una decisión fija ante un par mixto no acierta ambos. Una sola inversión presidencial no mantiene los totales."
+  ],
+  "refutacion": "Una asignación válida que contradiga la caracterización, un predicado con menor pérdida bajo la misma observación, un testigo inválido o divergencia entre recuentos obliga a detener la conclusión y documentar el error. Excluir la regla controvertida por desavenencia interpretativa sería cambiar la pregunta."
+}
