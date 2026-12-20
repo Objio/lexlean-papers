@@ -1,0 +1,27 @@
+# LEXLEAN RD
+
+**¿Puede una máquina comprobar la conclusión jurídica que propone una IA?**
+
+Si una regla exige *al menos cinco votos*, una respuesta que exige *más de cinco* solo se delata cuando hay exactamente cinco. Citar el artículo correcto no basta para descubrir el error. Una representación formal permite buscar el caso que diferencia las dos lecturas.
+
+Investigamos un compilador que reciba normas en PDF, conserve su edición y su página, y las transforme en reglas revisables en **LexLeanRD**. La meta es poder seguir una conclusión hasta los hechos y las normas de las que depende. Ante un conflicto, el sistema debe identificar las reglas afectadas y explicar qué impide seguir.
+
+## Cinco artículos de trabajo
+
+| Estudio | Leer en el navegador |
+|---|---|
+| P1 | [¿Qué puede demostrar una máquina sobre el derecho?](papers/P1.md) |
+| P2 | [Del documento a una regla que pueda discutirse](papers/P2.md) |
+| P3 | [Qué conserva un compilador jurídico](papers/P3.md) |
+| P4 | [Qué se pierde al simplificar una regla jurídica](papers/P4.md) |
+| P5 | [Cómo comparar una motivación judicial con una derivación formal](papers/P5.md) |
+
+[Consultar la evidencia y repetir las pruebas en Lean](evidencia/README.md)
+
+## La idea del «juez de IAs»
+
+Una IA generativa con recuperación de documentos (RAG) puede localizar textos y proponer un argumento. Una segunda capa puede verificar si el argumento se sigue de las premisas que se admitieron. En matemáticas, [AlphaProof usó Lean](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/) para trabajar con enunciados formalizados. Aquí existe una dificultad adicional. La elección de edición, vigencia, significado y hechos también puede estar en disputa.
+
+Dos reglas bien formadas pueden dar respuestas incompatibles. El compilador debe distinguir el error de estructura, el conflicto entre efectos y la insuficiencia de datos. La hipótesis es que este control mejora la revisión jurídica. Sigue pendiente medirla con lectores independientes.
+
+**Estado de la serie** · Borradores científicos con asistencia de IA, sujetos a revisión humana y sin evaluación externa por pares. Los experimentos controlados no acreditan validez jurídica, superioridad frente a jueces ni autorización para decidir casos. Esta es la edición pública de investigación de LEXLEAN RD.

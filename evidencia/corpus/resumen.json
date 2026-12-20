@@ -1,0 +1,23 @@
+{
+  "catalog": {
+    "table_metadata_rows": 12,
+    "whitelisted_tables": 12
+  },
+  "dry_run": {
+    "cap_bytes": 104857600,
+    "max_observed_bytes": 37707805,
+    "query_count": 7,
+    "query_max_matches_summary": true,
+    "query_metadata_valid": true,
+    "within_cap": true
+  },
+  "summary": {
+    "a2_records": 22,
+    "admitted": 0,
+    "duplicate_rows": 0,
+    "homonym_records": 22,
+    "missing_objects": 1,
+    "sha256_missing": 21,
+    "unmatched_checks": 0
+  }
+}
