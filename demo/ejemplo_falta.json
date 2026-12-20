@@ -1,0 +1,5 @@
+{
+  "hechos": {"votos": {"tipo": "numero", "valor": null}},
+  "reglas": [{"id": "R-UMBRAL", "acto": "aprobar", "efecto": "permite", "condiciones": [{"hecho": "votos", "operador": ">=", "valor": 5}]}],
+  "conclusion": {"acto": "aprobar", "efecto": "permite", "soporte": ["R-UMBRAL"]}
+}

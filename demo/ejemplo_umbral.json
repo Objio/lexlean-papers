@@ -1,0 +1,8 @@
+{
+  "hechos": {"votos": {"tipo": "numero", "valor": 5}},
+  "reglas": [
+    {"id": "R-UMBRAL", "acto": "aprobar", "efecto": "permite", "condiciones": [{"hecho": "votos", "operador": ">=", "valor": 5}]},
+    {"id": "HIPOTESIS-IA", "acto": "aprobar", "efecto": "permite", "condiciones": [{"hecho": "votos", "operador": ">", "valor": 5}]}
+  ],
+  "conclusion": {"acto": "aprobar", "efecto": "permite", "soporte": ["HIPOTESIS-IA"]}
+}
