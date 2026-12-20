@@ -1,0 +1,79 @@
+{
+  "protocolo": "lexleanrd.laboratorio/1",
+  "alcance": "Prototipo académico. La evaluación jurídica externa requiere otro procedimiento.",
+  "etapas": [
+    {
+      "id": "B0",
+      "titulo": "Control de avance",
+      "requiere": [],
+      "criterio": "Rechazar etapas omitidas, ciclos, evidencias vacías, entradas alteradas y fallos heredados."
+    },
+    {
+      "id": "B1",
+      "titulo": "Coherencia",
+      "requiere": [
+        "B0"
+      ],
+      "criterio": "Distinguir ausencia, respaldo, refutación y conflicto por clave. Bloquear la doble certificación y comprobar 3 falsedades."
+    },
+    {
+      "id": "B2",
+      "titulo": "Activación y prelación",
+      "requiere": [
+        "B1"
+      ],
+      "criterio": "Exigir habilitación, vigencia, supuesto y excepciones resueltas. Exhibir conflictos y probar con Lean cuándo se desplaza una regla."
+    },
+    {
+      "id": "B3",
+      "titulo": "Documento y pasaje",
+      "requiere": [
+        "B1"
+      ],
+      "criterio": "Reconocer exclusivamente anclas contrastadas. Aislar ediciones discordantes, texto truncado y localizadores ambiguos."
+    },
+    {
+      "id": "B4",
+      "titulo": "Expedientes",
+      "requiere": [
+        "B2",
+        "B3"
+      ],
+      "criterio": "Distinguir aportación, admisibilidad, valoración y consecuencia. Conservar quién aportó la prueba y por qué se activa la regla."
+    },
+    {
+      "id": "B5",
+      "titulo": "Mapa y cambios mínimos",
+      "requiere": [
+        "B4"
+      ],
+      "criterio": "Exhibir razones y buscar por cardinalidad con hipótesis explícitas. Detenerse ante agotamiento sin anunciar falsos mínimos."
+    },
+    {
+      "id": "B6",
+      "titulo": "Conjeturas",
+      "requiere": [
+        "B2"
+      ],
+      "criterio": "Reproducir el recuento, sus fronteras y los controles negativos. Separar enumeración, extrapolación y demostración."
+    },
+    {
+      "id": "B7",
+      "titulo": "Lector en el navegador",
+      "requiere": [
+        "B3"
+      ],
+      "criterio": "Segmentar páginas, distinguir una propuesta de una prueba y preservar procedencia en el intercambio."
+    },
+    {
+      "id": "B8",
+      "titulo": "Recorrido completo",
+      "requiere": [
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "criterio": "Ejecutar el lector y los expedientes en un navegador real. Rechazar fugas de red, vistas obsoletas, errores de entrada e inconsistencias de exportación."
+    }
+  ]
+}

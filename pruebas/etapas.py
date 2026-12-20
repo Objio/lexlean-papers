@@ -1,0 +1,90 @@
+"""El verificador también tiene que demostrar que sabe detenerse."""
+import copy
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+import verificar as v
+
+
+class Controles(unittest.TestCase):
+    def setUp(self):
+        self.plan = v.plan_esperado()
+        self.ids = [s["id"] for s in self.plan["etapas"]]
+
+    def test_orden_cerrado_y_padres_anteriores(self):
+        v.validar(self.plan)
+        self.assertEqual(len(self.ids), len(set(self.ids)))
+        self.assertEqual(self.ids[0], "B0")
+        for i, t in enumerate(self.plan["etapas"][1:], 1):
+            self.assertTrue(t["requiere"] and set(t["requiere"]) <= set(self.ids[:i]))
+        self.assertGreaterEqual(len(self.ids), 7)
+
+    def test_alteraciones_de_contrato(self):
+        for clave, valor in [("id","B0"), ("requiere",[]), ("requiere",["B7"]),
+                             ("requiere",["X"]),("comando","echo verde"),("criterio","ya está")]:
+            with self.subTest(clave=clave, valor=valor):
+                corrupto = copy.deepcopy(self.plan)
+                corrupto["etapas"][1][clave] = valor
+                with self.assertRaises(ValueError):
+                    v.validar(corrupto)
+        for k in ("etapas", "protocolo"):
+            sin = copy.deepcopy(self.plan)
+            del sin[k]
+            with self.assertRaises(ValueError):
+                v.validar(sin)
+
+    def test_no_avanzar_tras_fallo(self):
+        estados = {}
+        for i in self.ids:
+            if i == "B0":
+                estados[i] = "rojo"
+                continue
+            self.assertTrue(v.impedimentos(self.plan, i, estados))
+            estados[i] = "bloqueado"
+        self.assertNotIn("verde", estados.values())
+
+    def test_ninguna_omision_o_atestacion_verbal_libera(self):
+        for marca in (None, "aprobado", "verde ", True, "bloqueado", "rojo"):
+            for t in self.plan["etapas"][1:]:
+                prev = {j: "verde" for j in t["requiere"]}
+                primero = t["requiere"][0]
+                self.assertFalse(v.impedimentos(self.plan, t["id"], prev))
+                if marca is None:
+                    del prev[primero]
+                else:
+                    prev[primero] = marca
+                self.assertEqual(v.impedimentos(self.plan, t["id"], prev), [primero])
+
+    def test_cambio_de_archivo_y_de_predecesor(self):
+        with tempfile.TemporaryDirectory() as base:
+            raiz = Path(base)
+            nombres = ["norma", "prueba"]
+            for n in nombres:
+                (raiz / n).write_bytes(b"v1")
+            inicial = v.huella(raiz, nombres, {"B1":"a"})
+            self.assertEqual(inicial, v.huella(raiz, nombres[::-1], {"B1":"a"}))
+            self.assertNotEqual(inicial, v.huella(raiz, nombres, {"B1":"b"}))
+            (raiz / "norma").write_bytes(b"v2")
+            self.assertNotEqual(inicial, v.huella(raiz, nombres, {"B1":"a"}))
+            for error in ([], ["ausente"], ["../invalido"], ["norma", "norma"]):
+                with self.assertRaises((OSError, ValueError)):
+                    v.huella(raiz,error,{})
+
+    def test_no_se_aprueba_con_reporte_vacio_o_falso(self):
+        self.assertFalse(v.completo(self.plan, []))
+        filas = [{"id":i, "estado":"verde", "sha256":None} for i in self.ids]
+        self.assertFalse(v.completo(self.plan,filas))
+        with self.assertRaises(ValueError):
+            v.impedimentos(self.plan, "X", {})
+
+    def test_validacion_del_json_duplicado(self):
+        with self.assertRaises(ValueError):
+            v.sin_duplicados([("estado","rojo"), ("estado","verde")])
+
+
+if __name__ == "__main__":
+    unittest.main()

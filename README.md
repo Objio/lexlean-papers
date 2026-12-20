@@ -6,6 +6,8 @@ Si una regla exige *al menos cinco votos*, una respuesta que exige *más de cinc
 
 Investigamos un compilador que reciba normas en PDF, conserve su edición y su página, y las transforme en reglas revisables en **LexLeanRD**. La meta es poder seguir una conclusión hasta los hechos y las normas de las que depende. Ante un conflicto, el sistema debe identificar las reglas afectadas y explicar qué impide seguir.
 
+[Seguir el programa de verificación y repetir las pruebas](PROGRAMA.md)
+
 ## Cinco artículos de trabajo
 
 | Estudio | Leer en el navegador |

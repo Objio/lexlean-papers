@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.mp4 binary
+*.pfb binary
+*.ttf binary
+*.bcmap binary
+*.wasm binary
+*.woff2 binary
+*.png binary
