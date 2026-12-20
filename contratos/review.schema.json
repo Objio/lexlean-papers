@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research candidate receipt v1",
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "atom": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "rd.review-ir/1"
+        },
+        "compiler": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "build_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "compile_run_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "binding": {
+          "const": false
+        },
+        "admitted": {
+          "const": false
+        },
+        "proof_ref": {
+          "type": "null"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "reason": {
+          "type": "null"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "$ref": "#/$defs/digest"
+            },
+            "type": {
+              "const": "constitucion"
+            },
+            "identifier": {
+              "const": "RD"
+            },
+            "authority": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "identity_date": {
+              "const": "2024"
+            },
+            "document_id": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "source_id",
+            "type",
+            "identifier",
+            "authority",
+            "identity_date",
+            "document_id"
+          ],
+          "additionalProperties": false
+        },
+        "edition": {
+          "type": "object",
+          "properties": {
+            "edition_id": {
+              "$ref": "#/$defs/digest"
+            },
+            "label": {
+              "const": "CONSTITUCION-2024"
+            },
+            "uri": {
+              "type": "string",
+              "pattern": "^https://[^\\\\\\s]+\\.pdf$"
+            },
+            "generation": {
+              "type": "null"
+            },
+            "binary_sha256": {
+              "type": "null"
+            },
+            "promulgated_on": {
+              "type": "null"
+            },
+            "published_on": {
+              "type": "null"
+            },
+            "effective_on": {
+              "type": "null"
+            },
+            "ends_on": {
+              "type": "null"
+            },
+            "integrity": {
+              "const": "passage_only"
+            }
+          },
+          "required": [
+            "edition_id",
+            "label",
+            "uri",
+            "generation",
+            "binary_sha256",
+            "promulgated_on",
+            "published_on",
+            "effective_on",
+            "ends_on",
+            "integrity"
+          ],
+          "additionalProperties": false
+        },
+        "locator": {
+          "type": "object",
+          "properties": {
+            "article": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,2}(\\.[0-9]{1,2})?$"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96
+            },
+            "passage_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "normalization": {
+              "const": "NFC+whitespace/1"
+            }
+          },
+          "required": [
+            "article",
+            "page",
+            "passage_sha256",
+            "normalization"
+          ],
+          "additionalProperties": false
+        },
+        "rule_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "rule": {
+          "type": "object",
+          "properties": {
+            "operator": {
+              "enum": [
+                "power",
+                "duty",
+                "ban",
+                "constitutive"
+              ]
+            },
+            "source_modality": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "scope": {
+              "type": "object",
+              "properties": {
+                "material": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "personal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "territorial": {
+                  "const": "RD"
+                }
+              },
+              "required": [
+                "material",
+                "personal",
+                "territorial"
+              ],
+              "additionalProperties": false
+            },
+            "requires": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "$ref": "#/$defs/atom"
+              },
+              "uniqueItems": true
+            },
+            "exceptions": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 24,
+              "items": {
+                "$ref": "#/$defs/atom"
+              },
+              "uniqueItems": true
+            },
+            "head": {
+              "$ref": "#/$defs/atom"
+            },
+            "reading": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "review_state": {
+              "const": "proposed"
+            },
+            "temporal_status": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "operator",
+            "source_modality",
+            "actor",
+            "action",
+            "object",
+            "scope",
+            "requires",
+            "exceptions",
+            "head",
+            "reading",
+            "review_state",
+            "temporal_status"
+          ],
+          "additionalProperties": false
+        },
+        "program": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "oneOf": [
+              {
+                "const": [
+                  "and"
+                ]
+              },
+              {
+                "const": [
+                  "or"
+                ]
+              },
+              {
+                "const": [
+                  "not"
+                ]
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "atom"
+                  },
+                  {
+                    "$ref": "#/$defs/atom"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "compiler",
+        "build_sha256",
+        "input_sha256",
+        "compile_run_id",
+        "binding",
+        "admitted",
+        "proof_ref",
+        "status",
+        "reason",
+        "source",
+        "edition",
+        "locator",
+        "rule_id",
+        "revision_id",
+        "rule",
+        "program"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "rd.review-ir/1"
+        },
+        "compiler": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "build_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "compile_run_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "binding": {
+          "const": false
+        },
+        "admitted": {
+          "const": false
+        },
+        "proof_ref": {
+          "type": "null"
+        },
+        "status": {
+          "const": "abstain"
+        },
+        "reason": {
+          "enum": [
+            "unmapped",
+            "quarantine",
+            "text_mismatch",
+            "ambiguous_anchor",
+            "untyped_anchor"
+          ]
+        },
+        "rule": {
+          "type": "null"
+        },
+        "source": {
+          "type": "null"
+        },
+        "edition": {
+          "type": "null"
+        },
+        "locator": {
+          "type": "null"
+        },
+        "rule_id": {
+          "type": "null"
+        },
+        "revision_id": {
+          "type": "null"
+        },
+        "program": {
+          "const": []
+        }
+      },
+      "required": [
+        "schema",
+        "compiler",
+        "build_sha256",
+        "input_sha256",
+        "compile_run_id",
+        "binding",
+        "admitted",
+        "proof_ref",
+        "status",
+        "reason",
+        "rule",
+        "source",
+        "edition",
+        "locator",
+        "rule_id",
+        "revision_id",
+        "program"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
