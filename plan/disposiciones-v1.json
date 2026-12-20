@@ -1,0 +1,125 @@
+{
+  "protocolo": "lexleanrd.disposiciones/1",
+  "estado": "Hallazgo retrospectivo e hipótesis de reparación, sin prerregistro independiente",
+  "origen": "https://tribunalsitestorage.blob.core.windows.net/media/60020/constitucion-de-la-republica-dominicana-2024.pdf#page=76",
+  "documento": "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3",
+  "base": "59f2909e09f780577b4f17bafe4b4291538b282b",
+  "objetivo": "Recuperar las diez transitorias y la disposición final, sin confundirlas con artículos, rúbricas, promulgación o firmas.",
+  "antes": {
+    "articulos": 278,
+    "segmentos": 613,
+    "tramos": 103,
+    "lineas": 712,
+    "indice": "2db0c284d3b6d813e44cf17cfbb85ca97f01c439852ed1350305846602600fc5",
+    "fuera_del_indice": "fe2c09620b08b619162c81578c5020e8dccc6d35791ee10f7b3d7e3028fc5f8e"
+  },
+  "limites": [
+    "Las dos huellas históricas permanecen idénticas.",
+    "Cotejo de las once huellas del texto normalizado NFC, espacios consecutivos reducidos a uno y marcadores incluidos, por dos extractores distintos.",
+    "Una coordenada o huella divergente impide afirmar el cotejo del complemento. Ediciones desconocidas no heredan referencias.",
+    "El índice adicional no asigna efecto, regla ni prueba. La unidad sigue en revisión aunque la huella coincida.",
+    "Conservar las dieciséis mutaciones previas. Rechazar alteraciones de localización, texto, lectura, trazabilidad o aprobación en el nuevo índice.",
+    "Ninguna llamada a servicios externos mientras se procesa el PDF."
+  ],
+  "unidades": [
+    {
+      "id": "DT01",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 13,
+      "hasta": 16,
+      "caracteres": 309,
+      "sha256": "7516b0d8313c4866b075338fb744a2845919d9d84f2e4a0f64c45e05aeba7988"
+    },
+    {
+      "id": "DT02",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 17,
+      "hasta": 20,
+      "caracteres": 285,
+      "sha256": "0afd433955902a451af0d3557a003a702573e48bd6bb34088590421d4e5b3f5f"
+    },
+    {
+      "id": "DT03",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 21,
+      "hasta": 23,
+      "caracteres": 217,
+      "sha256": "7c0c80dcf9b7538f0dd7162b981f1461e378755698d054e669ea6fc050b4960a"
+    },
+    {
+      "id": "DT04",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 24,
+      "hasta": 26,
+      "caracteres": 236,
+      "sha256": "80a08f03543c73c55890c31a2ac2c20cf4456581b1e29a03b5a3ca9cbeaef7f7"
+    },
+    {
+      "id": "DT05",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 27,
+      "hasta": 29,
+      "caracteres": 263,
+      "sha256": "409c023ea1f944a0e76c89f0f73c4690c2e7358d09ee5a8fe6f5727f64b32080"
+    },
+    {
+      "id": "DT06",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 30,
+      "hasta": 31,
+      "caracteres": 161,
+      "sha256": "9f06c5c07028769de3e30fdace3e104bdafc2361882786f9c9cfc26e70edacc9"
+    },
+    {
+      "id": "DT07",
+      "pagina": 76,
+      "folio": 78,
+      "desde": 32,
+      "hasta": 34,
+      "caracteres": 205,
+      "sha256": "42b26f71fcc27c30c56eaaf19e3d748af13880ed2f5ebfc624b760a4a8d7d7ee"
+    },
+    {
+      "id": "DT08",
+      "pagina": 77,
+      "folio": 79,
+      "desde": 2,
+      "hasta": 4,
+      "caracteres": 223,
+      "sha256": "8524133850c4d4f6d88e5798b13ef628e408bd04c2354dc76943eb0bb05df4f1"
+    },
+    {
+      "id": "DT09",
+      "pagina": 77,
+      "folio": 79,
+      "desde": 5,
+      "hasta": 8,
+      "caracteres": 307,
+      "sha256": "7a4805df53a6da61942e24534932fa08cfb4824eb5f11ba260ea2f10ea9caa78"
+    },
+    {
+      "id": "DT10",
+      "pagina": 77,
+      "folio": 79,
+      "desde": 9,
+      "hasta": 10,
+      "caracteres": 164,
+      "sha256": "9fd704963e0529ac66cd8abb45103ad4b6b0bb6251fa6032c8a7b75b9f251eb0"
+    },
+    {
+      "id": "DF",
+      "pagina": 77,
+      "folio": 79,
+      "desde": 12,
+      "hasta": 13,
+      "caracteres": 158,
+      "sha256": "792aeac674877e5964e58a690f21abeec4052bc110b2cf82820a3594149a592e"
+    }
+  ]
+}
