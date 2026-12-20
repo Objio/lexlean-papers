@@ -1,0 +1,1565 @@
+{
+  "edicion": 2,
+  "validacion_juridica": "pendiente",
+  "estudios": [
+    {
+      "paper": "P1",
+      "titulo": "¿Qué puede demostrar una máquina sobre el derecho?",
+      "archivos": {
+        "papers/P1.md": "56c0fde88fa74f36183dd76860343b2ebd820634a96bee812b5600f91aa7b772",
+        "papers/P1.pdf": "f805b77cd23d9c3fe9c1ddb768fee760ef3b8905e21fec24531c6c1ca3e746ae"
+      }
+    },
+    {
+      "paper": "P2",
+      "titulo": "Del documento a una regla que pueda discutirse",
+      "archivos": {
+        "papers/P2.md": "83b3ed0ccf7f9075b6cef82bc130dea796bb2671c277bc4dd202e2fa4f5eb70e",
+        "papers/P2.pdf": "05b19c4f3c0203dae7897ebe55b0a30f70391a70f70586d55abb51d6674beaf0"
+      }
+    },
+    {
+      "paper": "P3",
+      "titulo": "Qué conserva un compilador jurídico",
+      "archivos": {
+        "papers/P3.md": "f1edc0813d7b20f7f9aeec3059ece1494834254841ef5e97b39d3c9c311f9699",
+        "papers/P3.pdf": "081a949686705deb2673c9564468ac1090387f1a796a9fcce4c818f1854f693c"
+      }
+    },
+    {
+      "paper": "P4",
+      "titulo": "Qué se pierde al simplificar una regla jurídica",
+      "archivos": {
+        "papers/P4.md": "61b679b963c56fa90637d822b8185d6b6a53f03e38a1a8b3f9945b9a073a5d7e",
+        "papers/P4.pdf": "f46162b88d4d0c8034b5f923cb6f514d65d00d4aa4d2dfbbd06a39b8c076f10d"
+      }
+    },
+    {
+      "paper": "P5",
+      "titulo": "Cómo comparar una motivación judicial con una derivación formal",
+      "archivos": {
+        "papers/P5.md": "f2d349be706eb47b931ea348cb8abc8f7c219d4eb176d9bc58550ee44dfe30ef",
+        "papers/P5.pdf": "d122bad6b91e8157d9bff2303d2a5dfbef699befefb163eeb423936a9a79eb8b"
+      }
+    }
+  ],
+  "secciones": [
+    {
+      "id": "P1.1",
+      "paper": "P1",
+      "seccion": 1,
+      "titulo": "Un caso en el que todas las pruebas disponibles engañan",
+      "pregunta": "¿Puede una fórmula equivocada superar millones de pruebas?",
+      "ejemplo": "Una regla acepta al menos cinco votos y otra exige más de cinco. Ambas coinciden con cuatro y con seis, pero discrepan con cinco.",
+      "explicacion": "Si la prueba nunca incluye la frontera, aumentar la muestra no revela esa diferencia. Una demostración puede conservar con exactitud la fórmula equivocada.",
+      "premisas": [
+        "Se compara el mismo número entero de votos",
+        "La primera lectura se toma como referencia de trabajo"
+      ],
+      "afirmacion": "El caso de cinco votos distingue los predicados propuestos.",
+      "limite": "El ejemplo no determina el órgano, el acto ni la regla aplicable a un caso real.",
+      "evidencia": "papers/P1.md",
+      "estado": "resultado_finito",
+      "ancla": "1-un-caso-en-el-que-todas-las-pruebas-disponibles-engañan",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Caso de cinco votos",
+          "ruta": "demo/ejemplo_umbral.json",
+          "sha256": "93f614a511fae165ec1d9845177b5212ffa578cb6825f4d6f79dd97323f194d1"
+        },
+        {
+          "titulo": "Quórum en Lean",
+          "ruta": "formal/Quorum.lean",
+          "sha256": "dc4f51297acf5deb9117ef53a2e1b5bc69c9b102597935e8782c0d6ec1507ac7"
+        }
+      ],
+      "seguir": [
+        "P4.2",
+        "P3.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P1.2",
+      "paper": "P1",
+      "seccion": 2,
+      "titulo": "Pregunta, selección y método de lectura",
+      "pregunta": "¿Cómo comparar investigaciones que miden cosas diferentes?",
+      "ejemplo": "Una tasa de aciertos por celda fiscal y una comparación de penas por caso no comparten denominador.",
+      "explicacion": "La revisión examina catorce obras y compara qué evidencia aporta cada una. Las tasas de tareas distintas no se suman.",
+      "premisas": [
+        "La unidad bibliográfica es la obra",
+        "Las versiones de un mismo registro se agrupan"
+      ],
+      "afirmacion": "La selección combina diez trabajos iniciales con cuatro adiciones dirigidas.",
+      "limite": "La revisión es narrativa y no mide el sesgo de selección ni el desacuerdo entre lectores independientes.",
+      "evidencia": "papers/P1.md",
+      "estado": "revision",
+      "ancla": "2-pregunta-selección-y-método-de-lectura",
+      "etiqueta": "Revisión",
+      "materiales": [
+        {
+          "titulo": "Selección y exclusiones",
+          "ruta": "evidencia/literatura/alcance.md",
+          "sha256": "1a91a594d5587bc0d0fa091ceb619a98c880410c33b8f9ea79782c3f3fd57a69"
+        },
+        {
+          "titulo": "Fichas de las obras",
+          "ruta": "evidencia/literatura/fichas.csv",
+          "sha256": "296324e2b01583e68d55cab1d82464872cafdb8534b9976db44f580039fcadca"
+        }
+      ],
+      "seguir": [
+        "P1.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P1.3",
+      "paper": "P1",
+      "seccion": 3,
+      "titulo": "Evidencia por etapa",
+      "pregunta": "¿Qué cambia cuando se añade un comparador justo?",
+      "ejemplo": "En una fila tributaria del estudio citado, la traducción directa alcanza 95 % y dos métodos alternativos alcanzan 100 %.",
+      "explicacion": "El comparador con realimentación cambia lo que puede atribuirse a la reparación localizada. La revisión separa traducción, demostración y contraste judicial.",
+      "premisas": [
+        "Las cifras corresponden a la fila y versión identificadas por el artículo",
+        "Los resultados son comunicados por los autores del estudio citado"
+      ],
+      "afirmacion": "Esa comparación no permite atribuir una mejora marginal a la reparación localizada solo por el porcentaje final.",
+      "limite": "La observación no invalida otros análisis del estudio ni concilia sus unidades de formularios.",
+      "evidencia": "papers/P1.md",
+      "estado": "revision",
+      "ancla": "3-evidencia-por-etapa",
+      "etiqueta": "Revisión",
+      "materiales": [
+        {
+          "titulo": "Rúbrica de lectura",
+          "ruta": "evidencia/literatura/rubrica.md",
+          "sha256": "2b295c4b22d440f9f6b4e649e033efa08ed50cf843c428af501729504d33b98a"
+        },
+        {
+          "titulo": "Fichas de las obras",
+          "ruta": "evidencia/literatura/fichas.csv",
+          "sha256": "296324e2b01583e68d55cab1d82464872cafdb8534b9976db44f580039fcadca"
+        }
+      ],
+      "seguir": [
+        "P1.4"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P1.4",
+      "paper": "P1",
+      "seccion": 4,
+      "titulo": "Resultados de la clasificación",
+      "pregunta": "¿Cuántos trabajos reúnen las tres pruebas buscadas?",
+      "ejemplo": "Una obra aporta evidencia de preservación por compilador y otra comparación judicial directa en escenarios ficticios.",
+      "explicacion": "Las catorce obras se codifican en tres dimensiones. Las filas comparten obras y no representan 42 estudios independientes.",
+      "premisas": [
+        "Se aplica la rúbrica declarada a la selección de catorce obras",
+        "No observado indica ausencia en las secciones revisadas"
+      ],
+      "afirmacion": "En este conjunto no se localizó una obra con evidencia directa en las tres dimensiones.",
+      "limite": "La segunda codificación fue realizada por el mismo agente que reunió las fichas y otra obra elegible podría cambiar la observación.",
+      "evidencia": "papers/P1.md",
+      "estado": "revision",
+      "ancla": "4-resultados-de-la-clasificación",
+      "etiqueta": "Revisión",
+      "materiales": [
+        {
+          "titulo": "Clasificación por dimensiones",
+          "ruta": "evidencia/literatura/clasificacion.csv",
+          "sha256": "fa35271c02144f7059de300067c558ce22586a3a4ec2ee289b1383b99882ed9c"
+        },
+        {
+          "titulo": "Rúbrica de lectura",
+          "ruta": "evidencia/literatura/rubrica.md",
+          "sha256": "2b295c4b22d440f9f6b4e649e033efa08ed50cf843c428af501729504d33b98a"
+        }
+      ],
+      "seguir": [
+        "P1.5",
+        "P5.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P1.5",
+      "paper": "P1",
+      "seccion": 5,
+      "titulo": "Una hipótesis refutable de cobertura",
+      "pregunta": "¿Un motor más detallado cubre más cuestiones sin elevar el riesgo?",
+      "ejemplo": "Una nueva excepción puede desactivar una respuesta que antes parecía segura. Excluir esa cuestión difícil inflaría la cobertura.",
+      "explicacion": "La medida propuesta divide las derivaciones completas revisadas externamente entre todas las cuestiones de la muestra original. Las abstenciones permanecen en el denominador.",
+      "premisas": [
+        "La muestra de cuestiones se obtiene antes de conocer la capacidad del motor",
+        "La revisión externa y el límite de errores graves se acuerdan por adelantado"
+      ],
+      "afirmacion": "La hipótesis de mejora puede fallar por menor cobertura, errores graves o coste excesivo.",
+      "limite": "La proporción no se estima si la muestra está vacía y aquí no se presenta una evaluación externa realizada.",
+      "evidencia": "papers/P1.md",
+      "estado": "propuesta",
+      "ancla": "5-una-hipótesis-refutable-de-cobertura",
+      "etiqueta": "Propuesta",
+      "materiales": [
+        {
+          "titulo": "Rúbrica de lectura",
+          "ruta": "evidencia/literatura/rubrica.md",
+          "sha256": "2b295c4b22d440f9f6b4e649e033efa08ed50cf843c428af501729504d33b98a"
+        },
+        {
+          "titulo": "Alcance del material público",
+          "ruta": "evidencia/README.md",
+          "sha256": "0b9518fafaf76c6546486f0907cf6fdc9e95a6d13e24557d60b042a6d2f753e4"
+        }
+      ],
+      "seguir": [
+        "P5.1",
+        "P5.7"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P1.6",
+      "paper": "P1",
+      "seccion": 6,
+      "titulo": "Consecuencias para el diseño de la serie",
+      "pregunta": "¿Cómo se pone a prueba una promesa tan amplia como impedir un error?",
+      "ejemplo": "Una IA recupera el texto de un umbral y propone exigir seis votos donde bastan cinco. El caso con cinco es decisivo.",
+      "explicacion": "Se distinguen la recuperación de la fuente, el ajuste de la traducción y la implicación. Incluso el acuerdo en todos los resultados puede ocultar activaciones distintas.",
+      "premisas": [
+        "La excepción se ha identificado como control obligatorio",
+        "El contraejemplo se refiere a la propiedad formulada"
+      ],
+      "afirmacion": "Una admisión sin el respaldo exigido refutaría esa política concreta.",
+      "limite": "La verificación depende de la formulación y del expediente. Las dos fuentes adicionales de contexto quedan fuera del recuento original de catorce obras.",
+      "evidencia": "papers/P1.md",
+      "estado": "propuesta",
+      "ancla": "6-consecuencias-para-el-diseño-de-la-serie",
+      "etiqueta": "Propuesta",
+      "materiales": [
+        {
+          "titulo": "Dos fundamentos, un mismo fallo",
+          "ruta": "metodo/identificacion.md",
+          "sha256": "2bddd5070c05c0150df331af5e1eb0d81eda05f2084d3ec2adfa13ef7f8e5b63"
+        },
+        {
+          "titulo": "Plan de identificación",
+          "ruta": "plan/identificacion-v1.json",
+          "sha256": "b9b6122b15242a89a1ac3386a04c69ea023fa3c00a90edbddc32e77e813954c2"
+        },
+        {
+          "titulo": "Ocho teoremas de identificación",
+          "ruta": "formal/Identificacion.lean",
+          "sha256": "2836ab4830df92b1020916f9916e79ba0b4fbd03c0e043bd23bdc625987d9580"
+        }
+      ],
+      "seguir": [
+        "P3.5",
+        "P5.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P2.1",
+      "paper": "P2",
+      "seccion": 1,
+      "titulo": "Pregunta y objetivos de refutación",
+      "pregunta": "¿Qué información debe conservarse para discutir una regla?",
+      "ejemplo": "Dos documentos pueden compartir un número sin ser la misma norma. Una remisión tampoco convierte automáticamente su destino en premisa necesaria.",
+      "explicacion": "El artículo plantea controles contra cuatro simplificaciones de identidad y relaciones. Cada una puede fallar con un testigo concreto.",
+      "premisas": [
+        "Se distinguen identidad documental, remisión y dependencia lógica",
+        "Los ensayos se interpretan dentro de las fichas estudiadas"
+      ],
+      "afirmacion": "Las simplificaciones se pueden someter a refutación mediante pares, ternas y controles.",
+      "limite": "Las tasas exploratorias no estiman la frecuencia de errores en todo el ordenamiento.",
+      "evidencia": "papers/P2.md",
+      "estado": "propuesta",
+      "ancla": "1-pregunta-y-objetivos-de-refutación",
+      "etiqueta": "Propuesta",
+      "materiales": [
+        {
+          "titulo": "Identidad documental",
+          "ruta": "evidencia/corpus/resumen.json",
+          "sha256": "9af883bd173b450e09f50fb91b676e4c9de92f118fd3dc8597b5a7df5ac09b7a"
+        },
+        {
+          "titulo": "De la fuente a la regla",
+          "ruta": "metodo/puente.md",
+          "sha256": "4c8e051d0282c50e55e1285060d3e5cac65215827a7b3b0165937ab37b4b4dc8"
+        }
+      ],
+      "seguir": [
+        "P2.2",
+        "P2.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P2.2",
+      "paper": "P2",
+      "seccion": 2,
+      "titulo": "Materiales y procedencia",
+      "pregunta": "¿Basta el número para encontrar el documento correcto?",
+      "ejemplo": "La ley y el decreto con número 107-13 son identidades diferentes. La versión de la ley estaba identificada y el objeto del decreto no se localizó en la búsqueda descrita.",
+      "explicacion": "La muestra contiene 22 identidades en once grupos y 21 versiones de objeto fijadas. Ninguna de esas 21 filas aportaba huella binaria del PDF.",
+      "premisas": [
+        "La identidad distingue tipo, número e identificador",
+        "La generación y la huella binaria cumplen funciones distintas"
+      ],
+      "afirmacion": "La coincidencia numérica no permite sustituir un tipo documental por otro.",
+      "limite": "La ausencia en las claves examinadas no demuestra la inexistencia jurídica del decreto ni la integridad de los PDF.",
+      "evidencia": "papers/P2.md",
+      "estado": "resultado_finito",
+      "ancla": "2-materiales-y-procedencia",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Identidad documental",
+          "ruta": "evidencia/corpus/resumen.json",
+          "sha256": "9af883bd173b450e09f50fb91b676e4c9de92f118fd3dc8597b5a7df5ac09b7a"
+        },
+        {
+          "titulo": "Lectura del PDF constitucional",
+          "ruta": "evidencia/constitucion-2024.json",
+          "sha256": "6957f76de2bf80ddfe5f286fd1800020cfb99367f132c89e07f71ec782884423"
+        },
+        {
+          "titulo": "Vigencia y corte temporal",
+          "ruta": "metodo/tiempo.md",
+          "sha256": "18fa649b5c98a39af0ae8dd53743d507686e77a11a0606255ce61334a999005f"
+        }
+      ],
+      "seguir": [
+        "P2.3",
+        "P5.2"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P2.3",
+      "paper": "P2",
+      "seccion": 3,
+      "titulo": "Experimento con remisiones",
+      "pregunta": "¿Una cadena de remisiones convierte todos sus pasos en una sola regla?",
+      "ejemplo": "El recorrido 106 a 102 y luego a 101 enlaza disposiciones cuyas operaciones y plazos cumplen funciones distintas.",
+      "explicacion": "Entre 68 cadenas de dos pasos, 65 carecían de enlace directo en las fichas. Una remisión sirve para navegar y no acredita por sí sola una dependencia lógica.",
+      "premisas": [
+        "Los pares y ternas proceden de las 278 fichas inspeccionadas",
+        "Los recorridos distinguen fuente, edición y posición"
+      ],
+      "afirmacion": "Los testigos contradicen la regla de añadir un enlace directo por cada cadena observada.",
+      "limite": "Los dos cálculos comparten una fuente que puede contener omisiones del extractor.",
+      "evidencia": "papers/P2.md",
+      "estado": "resultado_finito",
+      "ancla": "3-experimento-con-remisiones",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Identidad documental",
+          "ruta": "evidencia/corpus/resumen.json",
+          "sha256": "9af883bd173b450e09f50fb91b676e4c9de92f118fd3dc8597b5a7df5ac09b7a"
+        },
+        {
+          "titulo": "Criterios de segmentación",
+          "ruta": "docs/segmentos.mjs",
+          "sha256": "3a9b6af1f3ef8b7688cb5165314cbaecc440e46c64c2dccb5af95872e6d80148"
+        },
+        {
+          "titulo": "Comprobación de anclas",
+          "ruta": "docs/anclas.mjs",
+          "sha256": "9ed7d49646d0c0b6b1d93ecdeced9f01ffb9a8d3943f8e256f8ca261f30bed3d"
+        }
+      ],
+      "seguir": [
+        "P2.4",
+        "P2.6"
+      ],
+      "nota_de_replica": "Se comparte el resumen de identidad y la lógica de lectura. Faltan los testigos originales de remisiones."
+    },
+    {
+      "id": "P2.4",
+      "paper": "P2",
+      "seccion": 4,
+      "titulo": "Anotar una interpretación discutible",
+      "pregunta": "¿Qué ocurre si no sabemos si existe una excepción legal?",
+      "ejemplo": "E1 y E3 apoyan el aviso. E2 lo impugna. La valoración ficticia examina la objeción y declara el aviso probado.",
+      "explicacion": "La autoridad de las normas procede del marco jurídico elegido. Se cotejan seis campos antes de hablar de oposición. El respaldo documental usa dos signos y permite conservar el conflicto.",
+      "premisas": [
+        "La jurisdicción, la edición del marco, el acto, el sujeto, la fecha y la proposición son comparables",
+        "Se distinguen admisibilidad, valoración y regla aplicable"
+      ],
+      "afirmacion": "Una controversia probatoria y una oposición entre normas son preguntas diferentes. El expediente conserva las piezas aunque una valoración favorezca una lectura.",
+      "limite": "Mencionar una objeción en la motivación no garantiza que se haya respondido de forma suficiente. La validez jurídica de cada lectura sigue en revisión.",
+      "evidencia": "papers/P2.md",
+      "estado": "propuesta",
+      "ancla": "4-anotar-una-interpretación-discutible",
+      "etiqueta": "Propuesta",
+      "materiales": [
+        {
+          "titulo": "Valoración de la prueba",
+          "ruta": "metodo/expedientes.md",
+          "sha256": "df61f77de1c54abad57fdd0d33738f84eca6a73fe79e6785a137117b08ec871c"
+        },
+        {
+          "titulo": "Expediente de tres partes",
+          "ruta": "metodo/derivacion.md",
+          "sha256": "2fb5f9af0499c44c977597caa5ba3affc51f91fe0b1e763f2722bbd58367f8b4"
+        },
+        {
+          "titulo": "Respaldo y contradicción en Lean",
+          "ruta": "formal/Nucleo.lean",
+          "sha256": "6c241db16219ec13bb08d273a51e86a4e41442292974bf9a14b682b722b37454"
+        }
+      ],
+      "seguir": [
+        "P3.2",
+        "P5.2"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P2.5",
+      "paper": "P2",
+      "seccion": 5,
+      "titulo": "Protocolo de revisión y criterios de fallo",
+      "pregunta": "¿Cómo detectar lo que un extractor nunca propuso?",
+      "ejemplo": "Dos anotadores revisan por separado un artículo sin remisiones detectadas y comparan sus lecturas.",
+      "explicacion": "El protocolo incluye unidades sin alertas y conserva desacuerdos antes de adjudicarlos. Así se puede investigar una omisión, no solo evaluar candidatos visibles.",
+      "premisas": [
+        "Los anotadores reciben el mismo bloque y la misma edición",
+        "La muestra incluye artículos sin remisiones detectadas"
+      ],
+      "afirmacion": "Una muestra limitada a propuestas del extractor no permite estimar su sensibilidad a omisiones.",
+      "limite": "El protocolo se propone para una revisión futura y no acredita que esta ya se haya realizado.",
+      "evidencia": "papers/P2.md",
+      "estado": "protocolo",
+      "ancla": "5-protocolo-de-revisión-y-criterios-de-fallo",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "De la fuente a la regla",
+          "ruta": "metodo/puente.md",
+          "sha256": "4c8e051d0282c50e55e1285060d3e5cac65215827a7b3b0165937ab37b4b4dc8"
+        },
+        {
+          "titulo": "Alteraciones controladas del documento",
+          "ruta": "pruebas/mutaciones_constitucion.py",
+          "sha256": "d007e1d4bfaf8e07350ca82840f39a4767da23d5be3ef14de75a458484ffbc46"
+        }
+      ],
+      "seguir": [
+        "P2.6",
+        "P5.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P2.6",
+      "paper": "P2",
+      "seccion": 6,
+      "titulo": "Límites y réplica",
+      "pregunta": "¿Una visualización bonita demuestra que el mapa jurídico es correcto?",
+      "ejemplo": "Un explorador puede mostrar caminos desde el artículo 106 aunque no certifique las relaciones que dibuja.",
+      "explicacion": "La réplica permite inspeccionar recorridos y sus condiciones temporales. El revisor debe poder señalar la fuente o premisa discutida y seguir sus efectos.",
+      "premisas": [
+        "Se reproduce la revisión y la consulta documentadas",
+        "La visualización utiliza el grafo disponible"
+      ],
+      "afirmacion": "Los controles permiten impugnar simplificaciones concretas de identidad y recorrido.",
+      "limite": "La muestra no estima la corrección del mapa en todo el ordenamiento y la interfaz no certifica el grafo.",
+      "evidencia": "papers/P2.md",
+      "estado": "resultado_finito",
+      "ancla": "6-límites-y-réplica",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Identidad documental",
+          "ruta": "evidencia/corpus/resumen.json",
+          "sha256": "9af883bd173b450e09f50fb91b676e4c9de92f118fd3dc8597b5a7df5ac09b7a"
+        },
+        {
+          "titulo": "Alteraciones controladas del documento",
+          "ruta": "pruebas/mutaciones_constitucion.py",
+          "sha256": "d007e1d4bfaf8e07350ca82840f39a4767da23d5be3ef14de75a458484ffbc46"
+        },
+        {
+          "titulo": "Alcance del material público",
+          "ruta": "evidencia/README.md",
+          "sha256": "0b9518fafaf76c6546486f0907cf6fdc9e95a6d13e24557d60b042a6d2f753e4"
+        }
+      ],
+      "seguir": [
+        "P3.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P3.1",
+      "paper": "P3",
+      "seccion": 1,
+      "titulo": "Objetos de la prueba",
+      "pregunta": "¿Demostrar el compilador demuestra también que la regla es correcta?",
+      "ejemplo": "Una regla sobre audiencia puede estar mal elegida aunque el programa conserve perfectamente su fórmula.",
+      "explicacion": "El artículo separa preservación formal, concordancia en casos enumerados y política de admisión. Cada afirmación tiene un dominio propio.",
+      "premisas": [
+        "La interpretación propuesta entra en la máquina antes de su evaluación",
+        "La prueba se refiere al lenguaje formal definido"
+      ],
+      "afirmacion": "La fidelidad de la lectura jurídica no se deduce de preservar su expresión formal.",
+      "limite": "La demostración no acredita la fuente, los hechos ni la exhaustividad de las condiciones.",
+      "evidencia": "papers/P3.md",
+      "estado": "prueba_formal",
+      "ancla": "1-objetos-de-la-prueba",
+      "etiqueta": "Prueba formal",
+      "materiales": [
+        {
+          "titulo": "Preservación en Lean",
+          "ruta": "formal/ReviewIR.lean",
+          "sha256": "9e319cf7cebd044a6e94091126ffcfde894ac4c88bef43430c937eddaf382879"
+        },
+        {
+          "titulo": "Esquema de revisión",
+          "ruta": "contratos/review.schema.json",
+          "sha256": "9cd83db1b10b3c35fb002eb5e60cfdd801ad42664171f5174bce3cfd5728768d"
+        }
+      ],
+      "seguir": [
+        "P3.3",
+        "P2.4"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P3.2",
+      "paper": "P3",
+      "seccion": 2,
+      "titulo": "Lenguaje y ejecución",
+      "pregunta": "¿Es lo mismo una premisa desconocida que un programa roto?",
+      "ejemplo": "Si una condición es afirmativa y su excepción desconocida, la conjunción queda desconocida. Una conjunción sin operandos produce un fallo de pila.",
+      "explicacion": "El lenguaje usa tres valores y el programa ejecuta instrucciones sobre una pila. Un resultado desconocido es distinto de la ausencia de resultado por error estructural.",
+      "premisas": [
+        "La expresión utiliza átomos, negación, conjunción o disyunción",
+        "La excepción desconocida se representa sin convertirla en falsa"
+      ],
+      "afirmacion": "El evaluador distingue información insuficiente de una ejecución mal formada.",
+      "limite": "La tabla lógica no decide si la relación entre condiciones refleja correctamente el derecho.",
+      "evidencia": "papers/P3.md",
+      "estado": "prueba_formal",
+      "ancla": "2-lenguaje-y-ejecución",
+      "etiqueta": "Prueba formal",
+      "materiales": [
+        {
+          "titulo": "Preservación en Lean",
+          "ruta": "formal/ReviewIR.lean",
+          "sha256": "9e319cf7cebd044a6e94091126ffcfde894ac4c88bef43430c937eddaf382879"
+        },
+        {
+          "titulo": "Caso de información insuficiente",
+          "ruta": "demo/ejemplo_falta.json",
+          "sha256": "bc4968fec4f1b87b5719bc24d732c3441b90384eca19be33524e3835ee24dedb"
+        },
+        {
+          "titulo": "Respaldo y contradicción en Lean",
+          "ruta": "formal/Nucleo.lean",
+          "sha256": "6c241db16219ec13bb08d273a51e86a4e41442292974bf9a14b682b722b37454"
+        }
+      ],
+      "seguir": [
+        "P3.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P3.3",
+      "paper": "P3",
+      "seccion": 3,
+      "titulo": "Demostración y frontera de confianza",
+      "pregunta": "¿Qué conserva exactamente la prueba de Lean?",
+      "ejemplo": "Al evaluar una expresión compilada, la pila recibe el mismo valor que produce la semántica declarativa. Esto vale incluso con una continuación arbitraria.",
+      "explicacion": "La propiedad se demuestra por inducción para los términos y valoraciones del modelo. Una política cerrada impide la elegibilidad cuando falta uno de sus seis controles.",
+      "premisas": [
+        "Se usa el lenguaje y la semántica definidos en Lean",
+        "Los controles pertenecen al conjunto cerrado seleccionado"
+      ],
+      "afirmacion": "La compilación preserva la evaluación del modelo y un control no acreditado bloquea la elegibilidad definida.",
+      "limite": "La prueba no garantiza que los seis controles sean exhaustivos ni que sus acreditaciones sean verdaderas.",
+      "evidencia": "papers/P3.md",
+      "estado": "prueba_formal",
+      "ancla": "3-demostración-y-frontera-de-confianza",
+      "etiqueta": "Prueba formal",
+      "materiales": [
+        {
+          "titulo": "Preservación en Lean",
+          "ruta": "formal/ReviewIR.lean",
+          "sha256": "9e319cf7cebd044a6e94091126ffcfde894ac4c88bef43430c937eddaf382879"
+        },
+        {
+          "titulo": "Activación y prevalencia",
+          "ruta": "formal/Activacion.lean",
+          "sha256": "8a8f4d4befb426c08ad83666fcfc092892e1e88485cf2f0b4a86165ee93306e3"
+        },
+        {
+          "titulo": "Conflictos en Lean",
+          "ruta": "formal/Diagnostico.lean",
+          "sha256": "645a3058bf6ba66cff7fb12d8c42303839f9f2d432ce84d91674883e08f711a5"
+        }
+      ],
+      "seguir": [
+        "P3.4",
+        "P3.5"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P3.4",
+      "paper": "P3",
+      "seccion": 4,
+      "titulo": "Contraste con la implementación ejecutable",
+      "pregunta": "¿Coinciden Python y Lean en los perfiles ensayados?",
+      "ejemplo": "Nueve perfiles generan 111 valoraciones trivalentes. Cada una tiene un objetivo para la expresión y otro para las instrucciones.",
+      "explicacion": "La enumeración registra nueve apoyos condicionales, 71 bloqueos y 31 resultados abiertos. Los controles negativos intentan romper propiedades concretas.",
+      "premisas": [
+        "Se usan los perfiles y el orden de premisas fijados en la revisión",
+        "Los objetivos pertenecen a las valoraciones enumeradas"
+      ],
+      "afirmacion": "Se comprobaron dos objetivos por cada una de las 111 valoraciones y se rechazaron seis objetivos falsos dirigidos.",
+      "limite": "Las 222 igualdades no son expedientes independientes ni una prueba universal del ejecutable Python.",
+      "evidencia": "papers/P3.md",
+      "estado": "resultado_finito",
+      "ancla": "4-contraste-con-la-implementación-ejecutable",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Preservación en Lean",
+          "ruta": "formal/ReviewIR.lean",
+          "sha256": "9e319cf7cebd044a6e94091126ffcfde894ac4c88bef43430c937eddaf382879"
+        },
+        {
+          "titulo": "Alcance del material público",
+          "ruta": "evidencia/README.md",
+          "sha256": "0b9518fafaf76c6546486f0907cf6fdc9e95a6d13e24557d60b042a6d2f753e4"
+        },
+        {
+          "titulo": "Controles por instancia",
+          "ruta": "pruebas/instancia.py",
+          "sha256": "23503290c03683e87575596f126effb901bf9791c915e8262396e87287aedc80"
+        }
+      ],
+      "seguir": [
+        "P3.5",
+        "P4.5"
+      ],
+      "nota_de_replica": "Los controles por instancia son complementarios. No reproducen el lote histórico de 111 valoraciones."
+    },
+    {
+      "id": "P3.5",
+      "paper": "P3",
+      "seccion": 5,
+      "titulo": "Un recibo, dos formas de lectura",
+      "pregunta": "¿Qué significa que un recibo dé apoyo a una garantía?",
+      "ejemplo": "Con aviso y excepción refutada, una lectura desplaza el permiso y otra nunca lo activa. Las dos acaban prohibiendo.",
+      "explicacion": "La API trivalente conserva objetivos pendientes. Una segunda vía comprueba por separado el par de reglas, las activaciones, la prioridad y las inversiones de hechos. Para la misma función de salida, las mismas intervenciones y el mismo coste, coinciden también los mínimos.",
+      "premisas": [
+        "Las dos fórmulas se refieren a la misma clave contextual",
+        "La prioridad de la prohibición está fijada para el ejemplo",
+        "Se admiten solamente hechos binarios determinados"
+      ],
+      "afirmacion": "La salida bajo prioridad fija identifica la prohibición y solo identifica el permiso allí donde la prohibición no opera. El ejemplo inicial tiene trece proposiciones de instancia verificadas.",
+      "limite": "La abstracción y la traducción necesitan cotejo. El verificador de instancias no sustituye la evaluación jurídica ni formaliza automáticamente toda la ley.",
+      "evidencia": "papers/P3.md",
+      "estado": "prueba_formal",
+      "ancla": "5-un-recibo-dos-formas-de-lectura",
+      "etiqueta": "Prueba formal",
+      "materiales": [
+        {
+          "titulo": "Ocho teoremas de identificación",
+          "ruta": "formal/Identificacion.lean",
+          "sha256": "2836ab4830df92b1020916f9916e79ba0b4fbd03c0e043bd23bdc625987d9580"
+        },
+        {
+          "titulo": "Dos fundamentos, un mismo fallo",
+          "ruta": "metodo/identificacion.md",
+          "sha256": "2bddd5070c05c0150df331af5e1eb0d81eda05f2084d3ec2adfa13ef7f8e5b63"
+        },
+        {
+          "titulo": "Expediente de tres partes",
+          "ruta": "metodo/derivacion.md",
+          "sha256": "2fb5f9af0499c44c977597caa5ba3affc51f91fe0b1e763f2722bbd58367f8b4"
+        },
+        {
+          "titulo": "Entrada de la instancia",
+          "ruta": "ejemplos/derivacion/solicitud.json",
+          "sha256": "5be6dc113a2a5b98337332f3712283d42ffd0a852e4a7aec8803c13e836cdc15"
+        },
+        {
+          "titulo": "Instancia en Lean",
+          "ruta": "ejemplos/derivacion/instancia.lean",
+          "sha256": "41002c08ee77378f490fad64a49124298f054317632f2ad53eed2e8f9a8caf56"
+        },
+        {
+          "titulo": "Resultados de la instancia",
+          "ruta": "ejemplos/derivacion/resultado.json",
+          "sha256": "957f530f4e30c49769847d073059c940b09ee8a8482ecbf6e28f055097ff950c"
+        }
+      ],
+      "seguir": [
+        "P4.5",
+        "P5.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P3.6",
+      "paper": "P3",
+      "seccion": 6,
+      "titulo": "Límites de la demostración y propuesta de réplica",
+      "pregunta": "¿Qué debe revisar otro equipo antes de confiar en el resultado?",
+      "ejemplo": "Una fecha que identifica una edición puede estar presente mientras su fecha de vigencia sigue sin determinarse.",
+      "explicacion": "La réplica fija una revisión, comprueba tipos y controles negativos, y altera premisas para observar el recibo. La interpretación y los hechos necesitan examen separado.",
+      "premisas": [
+        "Se fija la revisión y versión de Lean indicadas",
+        "Los controles y dependencias se inspeccionan junto con los resultados"
+      ],
+      "afirmacion": "Una desigualdad en el dominio enumerado obliga a investigar la máquina o el traductor.",
+      "limite": "La réplica propuesta no demuestra por sí sola fidelidad jurídica ni equivalencia universal del ejecutable.",
+      "evidencia": "papers/P3.md",
+      "estado": "protocolo",
+      "ancla": "6-límites-de-la-demostración-y-propuesta-de-réplica",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Controles por instancia",
+          "ruta": "pruebas/instancia.py",
+          "sha256": "23503290c03683e87575596f126effb901bf9791c915e8262396e87287aedc80"
+        },
+        {
+          "titulo": "Contraste de las valoraciones",
+          "ruta": "pruebas/derivacion.test.mjs",
+          "sha256": "8cc6fbcd93e57cb285c39ddf9b120a90c7273d78ecd9eebb380f486f7550504a"
+        },
+        {
+          "titulo": "Pruebas y controles negativos",
+          "ruta": "pruebas/identificacion.py",
+          "sha256": "0b06abf898b4e09b2c1a5438c07606d40be73ae96ec4051af9dad34970ff38e3"
+        }
+      ],
+      "seguir": [
+        "P4.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P4.1",
+      "paper": "P4",
+      "seccion": 1,
+      "titulo": "Diseño del contraste",
+      "pregunta": "¿Cómo saber si una simplificación cambia una decisión?",
+      "ejemplo": "Se comparan dos predicados sobre las mismas entradas y se busca una donde difieran.",
+      "explicacion": "Una discrepancia refuta su equivalencia dentro del dominio ensayado. Elegir la lectura jurídicamente pertinente exige evidencia adicional.",
+      "premisas": [
+        "Las funciones se evalúan sobre el mismo dominio finito",
+        "Las condiciones de cada predicado están explícitas"
+      ],
+      "afirmacion": "Un solo testigo válido basta para refutar la equivalencia universal dentro del dominio.",
+      "limite": "Los ensayos son réplicas internas o análisis secundarios y no se reservaron a ciegas.",
+      "evidencia": "papers/P4.md",
+      "estado": "resultado_finito",
+      "ancla": "1-diseño-del-contraste",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Plan de identificación",
+          "ruta": "plan/identificacion-v1.json",
+          "sha256": "b9b6122b15242a89a1ac3386a04c69ea023fa3c00a90edbddc32e77e813954c2"
+        },
+        {
+          "titulo": "Recorrido de verificación",
+          "ruta": "PROGRAMA.md",
+          "sha256": "025a396d578094470baf7f28821c8c841471a8cf605a575048e0963c6267764f"
+        }
+      ],
+      "seguir": [
+        "P4.2",
+        "P4.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P4.2",
+      "paper": "P4",
+      "seccion": 2,
+      "titulo": "Presencia, mayoría y fase de la votación",
+      "pregunta": "¿Una votación unánime siempre cumple el quórum?",
+      "ejemplo": "Con 32 miembros, 16 presentes y 16 votos favorables hay unanimidad entre presentes, pero no se cumple el quórum modelado.",
+      "explicacion": "El contraste separa presencia y umbral de votos. También distingue dos tercios exactos de una mayoría estrictamente superior.",
+      "premisas": [
+        "La base de miembros y la fase se fijan según el modelo",
+        "No se modelan controversias sobre vacantes o miembros hábiles"
+      ],
+      "afirmacion": "En el dominio enumerado, suprimir el quórum acepta 591 ternas adicionales bajo el umbral estricto.",
+      "limite": "El recuento no decide la versión parlamentaria aplicable a un acto concreto.",
+      "evidencia": "papers/P4.md",
+      "estado": "resultado_finito",
+      "ancla": "2-presencia-mayoría-y-fase-de-la-votación",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Recuento y testigos",
+          "ruta": "conjeturas/resultado.json",
+          "sha256": "f1b5f9f2cfb9e3335b5c653b615c13b7198e8bb713bf90574150dc43dbd5a65b"
+        },
+        {
+          "titulo": "Quórum en Lean",
+          "ruta": "formal/Quorum.lean",
+          "sha256": "dc4f51297acf5deb9117ef53a2e1b5bc69c9b102597935e8782c0d6ec1507ac7"
+        }
+      ],
+      "seguir": [
+        "P4.3",
+        "P1.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P4.3",
+      "paper": "P4",
+      "seccion": 3,
+      "titulo": "Una excepción cambia de alcance",
+      "pregunta": "¿Un desempate vale igual con seis que con ocho integrantes presentes?",
+      "ejemplo": "Dos actas registran un empate tres a tres. Si el voto de la presidencia cambia de signo a la vez que el de otra persona, los totales siguen iguales.",
+      "explicacion": "El modelo distingue 144 clases al observar el voto de quien preside y 88 al ocultarlo. Bajo la lectura amplia tres grupos de idéntica observación mezclan signos opuestos. Una decisión por grupo impone una pérdida mínima.",
+      "premisas": [
+        "La presidencia vota y los otros siete integrantes votan o faltan",
+        "Cada asignación y convocatoria pesan lo mismo",
+        "El programa responde solo a la convocatoria, la asistencia y el número de votos favorables"
+      ],
+      "afirmacion": "Dos predicados difieren en 210 perfiles. Con la lectura amplia y voto presidencial oculto hacen falta como mínimo 280 errores al responder siempre o 560 reservas para evitar todo error.",
+      "limite": "El ensayo mide la reproducción de reglas declaradas. Hay que identificar la designación concreta y justificar la lectura jurídica del desempate.",
+      "evidencia": "papers/P4.md",
+      "estado": "resultado_finito",
+      "ancla": "3-una-excepción-cambia-de-alcance",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "El dato que falta en un empate",
+          "ruta": "metodo/desempate.md",
+          "sha256": "0293d777674ba88bac0a1f95837890b9dfc49c5b4808e02316807402c2f9bd18"
+        },
+        {
+          "titulo": "Plan de contraste del desempate",
+          "ruta": "plan/desempate-v1.json",
+          "sha256": "109eb138d73beb496d5f195073076575ef1c413f5b1023583e7f59714193ded7"
+        },
+        {
+          "titulo": "Fronteras exactas en el universo completo",
+          "ruta": "formal/GlobalConsejo.lean",
+          "sha256": "82b30e114a91ea96c61f4ae454779c8c93101e11771b4ffd85386dfbec4702a0"
+        },
+        {
+          "titulo": "Recuento nominal en Lean",
+          "ruta": "formal/ConteoConsejo.lean",
+          "sha256": "3dad1c7443ad6a8e70d59d987b646747a628736eb76cd924a3011525e3417516"
+        },
+        {
+          "titulo": "Cotas y fronteras en Lean",
+          "ruta": "formal/CosteConsejo.lean",
+          "sha256": "37a55d4f1062e424b084693074df349317284c23289558206916b285a9ef1edf"
+        },
+        {
+          "titulo": "Perfiles y multiplicidades",
+          "ruta": "evidencia/consejo.json",
+          "sha256": "bdcbf135ae143c966af50bff546eed148f2f87550c96f800a78326c102e3ad9b"
+        },
+        {
+          "titulo": "Costes y acciones por grupo",
+          "ruta": "evidencia/coste-consejo.json",
+          "sha256": "cadc06f143df16e040dcac4ce5ba012e0b28e9a0a2c699c55cb7606b7f37cd7a"
+        }
+      ],
+      "seguir": [
+        "P4.4",
+        "P4.6"
+      ],
+      "nota_de_replica": "El navegador y los controles de Lean y Python estudian los modelos fijados. Interpretar el acto y la versión aplicables requiere revisión jurídica."
+    },
+    {
+      "id": "P4.4",
+      "paper": "P4",
+      "seccion": 4,
+      "titulo": "Dos vías administrativas y dos fechas",
+      "pregunta": "¿Qué se pierde al borrar una vía o adelantar una fecha?",
+      "ejemplo": "Una vía de actuación puede fallar por falta de notificación mientras otra se activa por un incumplimiento modelado.",
+      "explicacion": "En el modelo de competencia, añadir la segunda vía cambia 434 de 768 perfiles. Otro contraste distingue promulgación y eficacia del régimen estudiado.",
+      "premisas": [
+        "Se aceptan las hipótesis de titularidad, delegación y ámbito del modelo",
+        "La fecha y la etapa se mantienen separadas"
+      ],
+      "afirmacion": "La segunda vía cambia 434 de 768 perfiles de competencia. Cambiar la fecha altera cuatro de seis etapas en cada contraste. El cálculo separado no encontró discrepancias en los 648 perfiles temporales.",
+      "limite": "Un disparador modelado no valida el acto posterior ni determina el alcance de un precedente.",
+      "evidencia": "papers/P4.md",
+      "estado": "resultado_finito",
+      "ancla": "4-dos-vías-administrativas-y-dos-fechas",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Dos rutas y dos fechas",
+          "ruta": "metodo/administracion.md",
+          "sha256": "07a91b4727617b2000d274f3a3232469af99a164ee0c4f131b99f008f4e5a3c2"
+        },
+        {
+          "titulo": "Método de enumeración",
+          "ruta": "conjeturas/administracion.py",
+          "sha256": "4a6aab689a444e98a921183c93c96c13413a86934fa232149ec58af91af8ada0"
+        },
+        {
+          "titulo": "Perfiles administrativos",
+          "ruta": "evidencia/administracion.json",
+          "sha256": "c8725f702f9916295ea91282b6d2f2b2bdf92a2389fe6b244c23e4424fe6829e"
+        },
+        {
+          "titulo": "Vigencia y corte temporal",
+          "ruta": "metodo/tiempo.md",
+          "sha256": "18fa649b5c98a39af0ae8dd53743d507686e77a11a0606255ce61334a999005f"
+        }
+      ],
+      "seguir": [
+        "P4.5",
+        "P5.2"
+      ],
+      "nota_de_replica": "Se repiten las dos enumeraciones. Las 8.960 evaluaciones históricas del motor pertenecen a un ensayo distinto."
+    },
+    {
+      "id": "P4.5",
+      "paper": "P4",
+      "seccion": 5,
+      "titulo": "Repetibilidad y estrés del programa",
+      "pregunta": "¿Basta repetir un resultado para explicar qué lo produjo?",
+      "ejemplo": "Con tres hechos, ocho filas permiten contrastar 65.536 pares de funciones de activación. Las dos reglas del aviso son un ejemplo diferente con solo dos hechos.",
+      "explicacion": "El capítulo separa la repetición bajo carga del problema de identificación. Se agrupan las funciones por tablas de resultados y se contrasta la multiplicidad obtenida con una fórmula combinatoria.",
+      "premisas": [
+        "La prioridad fija favorece la prohibición",
+        "Para la identificación se consideran funciones binarias sin restricción sintáctica",
+        "El contraste por requisitos y excepciones usa un universo menor"
+      ],
+      "afirmacion": "La primera mejora de velocidad no se reprodujo. En el problema de identificación, 65.536 pares de funciones producen 6.561 tablas y 807.040 parejas indistinguibles por resultado. El contraste de requisitos abarca 7.212 valoraciones.",
+      "limite": "Son recuentos finitos de objetos matemáticos. No se estima exactitud judicial, causalidad ni velocidad de un servicio real.",
+      "evidencia": "papers/P4.md",
+      "estado": "resultado_finito",
+      "ancla": "5-repetibilidad-y-estrés-del-programa",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Histograma de identificación",
+          "ruta": "evidencia/identificacion.json",
+          "sha256": "e4f901b48ed9f33a42c6988f400795a63f183c506775031fd63ca22e15301625"
+        },
+        {
+          "titulo": "Enumeración de modelos",
+          "ruta": "conjeturas/identificacion.py",
+          "sha256": "7e18b15386ec44892d3fd98d41bad39e830fc782baac8ebd247a6ee08af6987b"
+        },
+        {
+          "titulo": "Pruebas y controles negativos",
+          "ruta": "pruebas/identificacion.py",
+          "sha256": "0b06abf898b4e09b2c1a5438c07606d40be73ae96ec4051af9dad34970ff38e3"
+        },
+        {
+          "titulo": "Contraste de las valoraciones",
+          "ruta": "pruebas/derivacion.test.mjs",
+          "sha256": "8cc6fbcd93e57cb285c39ddf9b120a90c7273d78ecd9eebb380f486f7550504a"
+        },
+        {
+          "titulo": "Dos fundamentos, un mismo fallo",
+          "ruta": "metodo/identificacion.md",
+          "sha256": "2bddd5070c05c0150df331af5e1eb0d81eda05f2084d3ec2adfa13ef7f8e5b63"
+        }
+      ],
+      "seguir": [
+        "P3.5",
+        "P5.3"
+      ],
+      "nota_de_replica": "Se pueden repetir la identificación y el contraste de valoraciones. Los tiempos históricos son descriptivos."
+    },
+    {
+      "id": "P4.6",
+      "paper": "P4",
+      "seccion": 6,
+      "titulo": "Discusión y criterio de refutación",
+      "pregunta": "¿Cómo puede otra persona impugnar un resultado?",
+      "ejemplo": "Un revisor puede enumerar otra vez las configuraciones de desempate o proponer una excepción jurídica omitida.",
+      "explicacion": "Una cuenta incompatible cuestiona la aritmética. Una interpretación institucional distinta cuestiona el modelo jurídico y exige conservar ambas lecturas.",
+      "premisas": [
+        "Se mantiene el dominio declarado para contrastar recuentos",
+        "Las tablas jurídicas se contrastan con sus fuentes"
+      ],
+      "afirmacion": "Los desacuerdos de implementación y de interpretación requieren pruebas diferentes.",
+      "limite": "Promediar salidas de programas no resuelve una controversia jurídica.",
+      "evidencia": "papers/P4.md",
+      "estado": "protocolo",
+      "ancla": "6-discusión-y-criterio-de-refutación",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Plan de identificación",
+          "ruta": "plan/identificacion-v1.json",
+          "sha256": "b9b6122b15242a89a1ac3386a04c69ea023fa3c00a90edbddc32e77e813954c2"
+        },
+        {
+          "titulo": "Recorrido de verificación",
+          "ruta": "PROGRAMA.md",
+          "sha256": "025a396d578094470baf7f28821c8c841471a8cf605a575048e0963c6267764f"
+        }
+      ],
+      "seguir": [
+        "P5.1"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P5.1",
+      "paper": "P5",
+      "seccion": 1,
+      "titulo": "Una hipótesis que se pueda perder",
+      "pregunta": "¿Una respuesta indistinguible de la humana es necesariamente mejor?",
+      "ejemplo": "Una motivación vaga puede ocultar su origen y dejar sin responder un agravio decisivo.",
+      "explicacion": "El protocolo separa calidad, cobertura, riesgo crítico e identificación del origen. Cada hipótesis puede fallar por una razón distinta.",
+      "premisas": [
+        "La población, las cuestiones y la fecha de corte se fijarán antes del estudio",
+        "La comparación igualará información admisible y presupuesto"
+      ],
+      "afirmacion": "La indistinguibilidad propuesta no equivale a superioridad de las razones.",
+      "limite": "No se presentan resultados de un estudio real con jueces o juristas participantes.",
+      "evidencia": "papers/P5.md",
+      "estado": "protocolo",
+      "ancla": "1-una-hipótesis-que-se-pueda-perder",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Alcance del material público",
+          "ruta": "evidencia/README.md",
+          "sha256": "0b9518fafaf76c6546486f0907cf6fdc9e95a6d13e24557d60b042a6d2f753e4"
+        },
+        {
+          "titulo": "Rúbrica de lectura",
+          "ruta": "evidencia/literatura/rubrica.md",
+          "sha256": "2b295c4b22d440f9f6b4e649e033efa08ed50cf843c428af501729504d33b98a"
+        }
+      ],
+      "seguir": [
+        "P5.2",
+        "P5.3"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P5.2",
+      "paper": "P5",
+      "seccion": 2,
+      "titulo": "Reconstruir el expediente a su tiempo",
+      "pregunta": "¿Cómo evitar que el sistema vea el futuro de un caso?",
+      "ejemplo": "Para una apelación se puede usar la decisión inferior disponible, pero se oculta el fallo de apelación que se pretende estudiar.",
+      "explicacion": "La propuesta separa familias completas y registra cuándo ocurrió, se produjo y estuvo disponible cada dato. Un custodio independiente mantendría ocultos los desenlaces.",
+      "premisas": [
+        "El marco muestral se fija antes de conocer la capacidad del motor",
+        "La disponibilidad histórica debe acreditarse por separado"
+      ],
+      "afirmacion": "Una fecha de consulta posterior no demuestra que la información estuviera disponible en el corte.",
+      "limite": "Los servicios públicos descritos no acreditan acceso a los escritos, pruebas o instantánea que tuvo el juez.",
+      "evidencia": "papers/P5.md",
+      "estado": "protocolo",
+      "ancla": "2-reconstruir-el-expediente-a-su-tiempo",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Vigencia y corte temporal",
+          "ruta": "metodo/tiempo.md",
+          "sha256": "18fa649b5c98a39af0ae8dd53743d507686e77a11a0606255ce61334a999005f"
+        },
+        {
+          "titulo": "Valoración de la prueba",
+          "ruta": "metodo/expedientes.md",
+          "sha256": "df61f77de1c54abad57fdd0d33738f84eca6a73fe79e6785a137117b08ec871c"
+        }
+      ],
+      "seguir": [
+        "P5.3",
+        "P2.4"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P5.3",
+      "paper": "P5",
+      "seccion": 3,
+      "titulo": "Qué recibe cada revisor",
+      "pregunta": "¿Quién revisa la prueba y quién juzga la calidad de las razones?",
+      "ejemplo": "El mismo envío se prohíbe por desplazamiento del permiso o porque nunca llegó a activarse. Una de las dos explicaciones puede atribuir al texto un requisito inexistente.",
+      "explicacion": "Los revisores examinarían una lectura por cuestión y distinguirían fallo, regla, premisa, respuesta a la objeción y suficiencia del razonamiento. Las etiquetas de autoría quedan ocultas.",
+      "premisas": [
+        "Las manipulaciones deben conservar el fallo y variar la razón prevista",
+        "La familia procesal agrupa las decisiones relacionadas",
+        "Los textos se asignarán antes de conocer la respuesta de los lectores"
+      ],
+      "afirmacion": "El protocolo propone detectar fundamentos incompatibles con el expediente, registrar falsas alarmas y contar las abstenciones aparte.",
+      "limite": "Control propuesto. No se reclutaron juristas ni se estimó rendimiento humano. Este control queda fuera de la simulación original.",
+      "evidencia": "papers/P5.md",
+      "estado": "protocolo",
+      "ancla": "3-qué-recibe-cada-revisor",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Dos fundamentos, un mismo fallo",
+          "ruta": "metodo/identificacion.md",
+          "sha256": "2bddd5070c05c0150df331af5e1eb0d81eda05f2084d3ec2adfa13ef7f8e5b63"
+        },
+        {
+          "titulo": "Entrada de la instancia",
+          "ruta": "ejemplos/derivacion/solicitud.json",
+          "sha256": "5be6dc113a2a5b98337332f3712283d42ffd0a852e4a7aec8803c13e836cdc15"
+        },
+        {
+          "titulo": "Resultados de la instancia",
+          "ruta": "ejemplos/derivacion/resultado.json",
+          "sha256": "957f530f4e30c49769847d073059c940b09ee8a8482ecbf6e28f055097ff950c"
+        }
+      ],
+      "seguir": [
+        "P5.4",
+        "P3.5"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P5.4",
+      "paper": "P5",
+      "seccion": 4,
+      "titulo": "Ensayo del flujo de evaluación",
+      "pregunta": "¿Por qué no se dividen todas las coincidencias entre las mismas respuestas?",
+      "ejemplo": "En dos controversias inventadas hubo 11 respuestas para 12 objetivos y diez coincidencias entre las respuestas.",
+      "explicacion": "La cobertura es 11 de 12 y la coincidencia entre respuestas es diez de once. Sobre el programa completo la coincidencia es diez de doce.",
+      "premisas": [
+        "El ejemplo tiene doce objetivos sintéticos",
+        "Una respuesta queda abierta por una premisa desconocida"
+      ],
+      "afirmacion": "Las tres fracciones distinguen cobertura (11/12), coincidencia cuando se responde (10/11) y coincidencia total (10/12).",
+      "limite": "Estas fracciones no estiman el desempeño del sistema en expedientes reales y la custodia independiente sigue pendiente.",
+      "evidencia": "papers/P5.md",
+      "estado": "resultado_finito",
+      "ancla": "4-ensayo-del-flujo-de-evaluación",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Las doce comparaciones",
+          "ruta": "metodo/ensayo.md",
+          "sha256": "1efc14ca1cb5a6266744472cd352f1afff2a71cf61cb361ad72ea2e725ba486f"
+        },
+        {
+          "titulo": "Dos cadenas sintéticas",
+          "ruta": "pruebas/ensayo/datos_sinteticos.json",
+          "sha256": "9f8d3c567f30eb484df1698e18992e8d04f4665db7698592cdb51267764ef490"
+        },
+        {
+          "titulo": "Reconstruir las tres fracciones",
+          "ruta": "pruebas/ensayo/control_ensayo.py",
+          "sha256": "a23e155eec7ecfa10c4459bf6f430e3eab6b3b75f0e6c8bdba9a3a206e8d5666"
+        }
+      ],
+      "seguir": [
+        "P5.5"
+      ],
+      "nota_de_replica": "Reconstrucción de magnitudes a partir de hechos y referencias ficticios. La separación lógica del cálculo deja pendiente demostrar la custodia y el cegamiento."
+    },
+    {
+      "id": "P5.5",
+      "paper": "P5",
+      "seccion": 5,
+      "titulo": "¿Podría identificarse el origen?",
+      "pregunta": "¿No detectar una diferencia demuestra que nadie reconoce al autor?",
+      "ejemplo": "Con acierto fijado en 0,50 y mayor variación entre lectores, solo 730 de 20.000 estudios simulados declaran equivalencia.",
+      "explicacion": "Se recuperaron los tres resultados del piloto. Después se repitieron 60.000 simulaciones de ajuste y 180.000 de validación. Las dos salidas coincidieron byte por byte. Se contrastaron seis cotas de error mediante un segundo cálculo.",
+      "premisas": [
+        "El margen y los escenarios son ilustrativos",
+        "La validación usa el crítico fijado antes de sus semillas"
+      ],
+      "afirmacion": "Las seis cotas superiores se mantienen bajo el 5 %. Las potencias de 27,15 %, 3,65 % y 27,25 % están lejos del objetivo del 90 %.",
+      "limite": "El cálculo usa un generador sintético. Reproducir los resultados no valida una hipótesis sobre personas ni demuestra equivalencia del sistema con jueces.",
+      "evidencia": "papers/P5.md",
+      "estado": "resultado_finito",
+      "ancla": "5-podría-identificarse-el-origen",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Réplica de la calibración",
+          "ruta": "metodo/calibracion.md",
+          "sha256": "4877a5a59fb143f749fbad05256cc2e94a43dae24c15be516465bf82ca2fbeb4"
+        },
+        {
+          "titulo": "Plan interno de calibración",
+          "ruta": "papers/serie/potencia/plan_calibracion_p5_v1.json",
+          "sha256": "cd0c1c6484e1ed9fb76eb3a0485cd75fb9910c02033e8abf7b5e882378314a90"
+        },
+        {
+          "titulo": "Resultados del piloto inicial",
+          "ruta": "papers/serie/potencia/curva.json",
+          "sha256": "588e05f56501a8d4e85d9d30a96b847f6a8ef1d31ff3c1fedc1ac41abbffc39d"
+        },
+        {
+          "titulo": "Estadísticas de ajuste",
+          "ruta": "papers/serie/potencia/training_p5.json",
+          "sha256": "f353c08b48ed42709c5f97db173bff43ab4ed81dbb94984e274cc97e8f10412d"
+        },
+        {
+          "titulo": "Resultados en las nueve celdas",
+          "ruta": "papers/serie/potencia/validation_p5.json",
+          "sha256": "b2c8f88d641cdfe7c9c070f5d63be0fe085c3f408e8acd2e780d8b0cfe2c340e"
+        },
+        {
+          "titulo": "Segundo cálculo de intervalos y potencia",
+          "ruta": "pruebas/estadistica/control_p5.py",
+          "sha256": "33f03a640da2c86fa45ca8773eb518230342c45104053e0132b7ceb705f5f62d"
+        },
+        {
+          "titulo": "Control y repetición de las simulaciones",
+          "ruta": "pruebas/calibracion.py",
+          "sha256": "f7941ede40543ce493f66e07f292cbbbbad1ce1537f01b8a6091529b4f93f37a"
+        }
+      ],
+      "seguir": [
+        "P5.6"
+      ],
+      "nota_de_replica": "Se repitieron el piloto y las 240.000 simulaciones del seguimiento en el proyecto. La réplica con custodia externa sigue pendiente."
+    },
+    {
+      "id": "P5.6",
+      "paper": "P5",
+      "seccion": 6,
+      "titulo": "Por qué añadir expedientes puede no bastar",
+      "pregunta": "¿Más familias compensan tener siempre los mismos pocos lectores?",
+      "ejemplo": "Con 64 lectores simulados, dos mecanismos pierden cerca del 10 % de las lecturas. Uno produce 481 declaraciones de equivalencia en la frontera inferior y el otro 1.047, entre 20.000 experimentos por mecanismo.",
+      "explicacion": "Primero se calcula el límite de la varianza al repetir lectores. Después, en un estudio con 10.240 lecturas potenciales por experimento, se cambia qué respuestas se omiten sin alterar las respuestas latentes del par.",
+      "premisas": [
+        "La aproximación analítica supone conocido el error estándar",
+        "El seguimiento usa una varianza estimada y compara pérdidas aleatorias con pérdidas dependientes de la familia",
+        "Las nueve condiciones deben cumplirse a la vez"
+      ],
+      "afirmacion": "Doce lectores dejan un componente de variación aunque aumenten las familias. En el seguimiento se cumplieron ocho de nueve condiciones. La cota superior de 5,648 % con pérdida selectiva excede el límite del 5 %.",
+      "limite": "Se rechazó la selección de ese diseño. Falta conocer la distribución real de los abandonos y la calidad de las razones jurídicas.",
+      "evidencia": "papers/P5.md",
+      "estado": "resultado_finito",
+      "ancla": "6-por-qué-añadir-expedientes-puede-no-bastar",
+      "etiqueta": "Resultado finito",
+      "materiales": [
+        {
+          "titulo": "Pérdida selectiva de respuestas",
+          "ruta": "metodo/seleccion.md",
+          "sha256": "0e9beccc1d223b70a9f28073f7c1a37f8119a29abc53f71b4d6c7ec31dd13060"
+        },
+        {
+          "titulo": "Plan de 10.240 lecturas",
+          "ruta": "papers/serie/potencia/plan_candidato.json",
+          "sha256": "9c7213579ba1fcd7ee3b00880cfa255c717a76a5a6e9f4232f6310ff3788174b"
+        },
+        {
+          "titulo": "Ocho condiciones de nueve",
+          "ruta": "papers/serie/potencia/resultado_candidato.json",
+          "sha256": "27c02a3236a7edf8e6b01b9ec9446d3a6a22c58507713b77f6868d522de51e98"
+        },
+        {
+          "titulo": "Cotejo de los nueve límites",
+          "ruta": "papers/serie/potencia/contraste_candidato.py",
+          "sha256": "c2fedbb2e90d263dd41125ea10608e01cd836268318212458b007668b3052b00"
+        },
+        {
+          "titulo": "Variación entre lectores",
+          "ruta": "evidencia/potencia/ejemplo_analitico.csv",
+          "sha256": "73048d059067c8769edd8739fb367bc1a371ec07ed20310c42a91f99cb7fe80b"
+        },
+        {
+          "titulo": "Segundo cálculo de intervalos y potencia",
+          "ruta": "pruebas/estadistica/control_p5.py",
+          "sha256": "33f03a640da2c86fa45ca8773eb518230342c45104053e0132b7ceb705f5f62d"
+        },
+        {
+          "titulo": "Réplica de la calibración",
+          "ruta": "metodo/calibracion.md",
+          "sha256": "4877a5a59fb143f749fbad05256cc2e94a43dae24c15be516465bf82ca2fbeb4"
+        }
+      ],
+      "seguir": [
+        "P5.7"
+      ],
+      "nota_de_replica": ""
+    },
+    {
+      "id": "P5.7",
+      "paper": "P5",
+      "seccion": 7,
+      "titulo": "Condiciones para una conclusión defendible",
+      "pregunta": "¿Qué falta antes de comparar el sistema con una motivación judicial?",
+      "ejemplo": "Una muestra autorizada debe permitir reconstruir qué información estaba disponible en cada actuación y quién custodió los desenlaces.",
+      "explicacion": "El siguiente paso propuesto incluye revisión jurídica independiente, tratamiento de pérdidas y un plan fijado antes de abrir la muestra confirmatoria.",
+      "premisas": [
+        "Se cuenta con autorización y reconstrucción temporal suficiente",
+        "Los márgenes y el tamaño se fijan antes del estudio confirmatorio"
+      ],
+      "afirmacion": "La superioridad frente a jueces y la indistinguibilidad siguen sin demostrarse.",
+      "limite": "El protocolo continúa en revisión y no hubo evaluación de personas ni intervención en procesos judiciales.",
+      "evidencia": "papers/P5.md",
+      "estado": "protocolo",
+      "ancla": "7-condiciones-para-una-conclusión-defendible",
+      "etiqueta": "Protocolo",
+      "materiales": [
+        {
+          "titulo": "Alcance del material público",
+          "ruta": "evidencia/README.md",
+          "sha256": "0b9518fafaf76c6546486f0907cf6fdc9e95a6d13e24557d60b042a6d2f753e4"
+        },
+        {
+          "titulo": "Recorrido de verificación",
+          "ruta": "PROGRAMA.md",
+          "sha256": "025a396d578094470baf7f28821c8c841471a8cf605a575048e0963c6267764f"
+        }
+      ],
+      "seguir": [
+        "P1.5",
+        "P4.6"
+      ],
+      "nota_de_replica": ""
+    }
+  ],
+  "contraste": {
+    "filas": 4,
+    "desacuerdos_sin_prioridad": 1,
+    "solicitudes": {
+      "con_prioridad": [
+        "bc32a22f559c66859ffac0994f493de8c19c100fe4fdb5b9f8cd31efb317d7b5",
+        "9e67d84ed46eff5eec8fad52756d2b01700ce30d415fac939ced7a44edda2666"
+      ],
+      "sin_prioridad": [
+        "4b415db01946f3d4d3b843b8267cdf03390d29801f567331087c3da65e967912",
+        "c8a4da769d20799af82ead3b4d3d84750d070eaf402aa046afb543a10873a546"
+      ]
+    },
+    "plan_sha256": "b9b6122b15242a89a1ac3386a04c69ea023fa3c00a90edbddc32e77e813954c2"
+  },
+  "desempate": {
+    "decisor": "Una acción determinista por observación",
+    "experimentos": [
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 0,
+        "mixtas": [],
+        "observaciones": 88,
+        "perfiles": 8748,
+        "predicado": "umbral",
+        "voto_presidencial_observado": false
+      },
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 0,
+        "mixtas": [],
+        "observaciones": 144,
+        "perfiles": 8748,
+        "predicado": "umbral",
+        "voto_presidencial_observado": true
+      },
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [
+              "rechazar",
+              "rechazar",
+              "rechazar"
+            ],
+            "errores": 280
+          },
+          {
+            "abstenciones": 70,
+            "acciones_mixtas": [
+              "rechazar",
+              "rechazar",
+              "abstenerse"
+            ],
+            "errores": 245
+          },
+          {
+            "abstenciones": 140,
+            "acciones_mixtas": [
+              "abstenerse",
+              "rechazar",
+              "abstenerse"
+            ],
+            "errores": 210
+          },
+          {
+            "abstenciones": 420,
+            "acciones_mixtas": [
+              "rechazar",
+              "abstenerse",
+              "rechazar"
+            ],
+            "errores": 70
+          },
+          {
+            "abstenciones": 490,
+            "acciones_mixtas": [
+              "rechazar",
+              "abstenerse",
+              "abstenerse"
+            ],
+            "errores": 35
+          },
+          {
+            "abstenciones": 560,
+            "acciones_mixtas": [
+              "abstenerse",
+              "abstenerse",
+              "abstenerse"
+            ],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 560,
+        "mixtas": [
+          {
+            "negativos": 35,
+            "observacion": [
+              1,
+              8,
+              4
+            ],
+            "positivos": 35
+          },
+          {
+            "negativos": 210,
+            "observacion": [
+              2,
+              6,
+              3
+            ],
+            "positivos": 210
+          },
+          {
+            "negativos": 35,
+            "observacion": [
+              2,
+              8,
+              4
+            ],
+            "positivos": 35
+          }
+        ],
+        "observaciones": 88,
+        "perfiles": 8748,
+        "predicado": "amplio",
+        "voto_presidencial_observado": false
+      },
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 0,
+        "mixtas": [],
+        "observaciones": 144,
+        "perfiles": 8748,
+        "predicado": "amplio",
+        "voto_presidencial_observado": true
+      },
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [
+              "rechazar",
+              "rechazar"
+            ],
+            "errores": 70
+          },
+          {
+            "abstenciones": 70,
+            "acciones_mixtas": [
+              "rechazar",
+              "abstenerse"
+            ],
+            "errores": 35
+          },
+          {
+            "abstenciones": 140,
+            "acciones_mixtas": [
+              "abstenerse",
+              "abstenerse"
+            ],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 140,
+        "mixtas": [
+          {
+            "negativos": 35,
+            "observacion": [
+              1,
+              8,
+              4
+            ],
+            "positivos": 35
+          },
+          {
+            "negativos": 35,
+            "observacion": [
+              2,
+              8,
+              4
+            ],
+            "positivos": 35
+          }
+        ],
+        "observaciones": 88,
+        "perfiles": 8748,
+        "predicado": "restringido",
+        "voto_presidencial_observado": false
+      },
+      {
+        "frontera": [
+          {
+            "abstenciones": 0,
+            "acciones_mixtas": [],
+            "errores": 0
+          }
+        ],
+        "minimo_doble_error_mas_abstenciones": 0,
+        "mixtas": [],
+        "observaciones": 144,
+        "perfiles": 8748,
+        "predicado": "restringido",
+        "voto_presidencial_observado": true
+      }
+    ],
+    "peso": "Una unidad por asignación individual y convocatoria",
+    "plan_sha256": "109eb138d73beb496d5f195073076575ef1c413f5b1023583e7f59714193ded7",
+    "protocolo": "lexleanrd.desempate/1",
+    "testigo": "En grupos puros se elige el resultado común. En los mixtos se usa la acción indicada.",
+    "unidad": "Perfil sintético"
+  }
+}

@@ -4,12 +4,8 @@ import {huella} from './fuente.mjs';
 import {casoEjemplo} from './casos.mjs';
 import {mapaActivacion,contrafactualesMinimos} from './mapa.mjs';
 
-const nombres=['¿Qué puede demostrar una máquina sobre el derecho?',
-  'Del documento a una regla que pueda discutirse',
-  'Qué conserva un compilador jurídico',
-  'Qué se pierde al simplificar una regla jurídica',
-  'Cómo comparar una motivación judicial con una derivación formal'];
-const repo='https://github.com/Objio/lexlean-papers/blob/publicacion/';
+import {iniciarSerie} from './indice.mjs';
+
 const estados=[
   ['Sin dato','Ninguna pieza sostiene una de las posiciones. Falta información para decidir.'],
   ['Afirmada · V','Solo hay respaldo a favor. La conclusión depende de la admisión de la pieza A.'],
@@ -51,11 +47,7 @@ function niveles(r){
 }
 export function iniciarRecorrido({$,crear,texto}){
   let cargado=false, revision=0;
-  function enlace(rotulo,ruta){
-    const a=crear('a',rotulo);
-    a.href=ruta;a.target='_blank';a.rel='noopener noreferrer';
-    return a;
-  }
+  const biblioteca=iniciarSerie({$,crear,texto});
   function logica(){
     const [a,b]=estado($('soporte-v').checked,$('soporte-f').checked);
     texto('estado-logico',a);texto('motivo-logico',b);
@@ -160,28 +152,7 @@ export function iniciarRecorrido({$,crear,texto}){
     }catch(e){texto('resultado-local','Se detuvo la comprobación local en '+e.message+'.')}
   }
   $('local-ver').onclick=controles;
-  function biblioteca(){
-    if($('papers').children.length)return;
-    for(const [i,t] of nombres.entries()){
-      const nombre='P'+(i+1);
-      const articulo=crear('article',undefined,'estudio');
-      const video=crear('video');
-      video.controls=true;video.preload='none';video.playsInline=true;
-      video.setAttribute('aria-label','Vídeo de 50 segundos sobre '+t);
-      const track=crear('track');track.kind='captions';track.srclang='es';track.label='Español';track.src='./videos/'+nombre+'.vtt';
-      video.src='./videos/'+nombre+'.mp4';
-      video.append(track);
-      video.addEventListener('play',()=>{for(const v of $('papers').querySelectorAll('video'))if(v!==video)v.pause()});
-      const info=crear('div'),acciones=crear('div',undefined,'acciones');
-      acciones.append(enlace('Leer',repo+'papers/'+nombre+'.md'),enlace('PDF',repo+'papers/'+nombre+'.pdf'),
-        enlace('Transcripción',repo+'docs/videos/'+nombre+'.md'));
-      info.append(crear('span',nombre+' · 50 s','rotulo'),crear('h3',t),acciones);
-      articulo.append(video,info);
-      $('papers').append(articulo);
-    }
-  }
   return {
-    mostrar(){tiempo();biblioteca();if(!cargado)evidencia()},
-    pausar(){for(const v of $('papers').querySelectorAll('video'))v.pause()},
+    mostrar(destino){tiempo();biblioteca(destino);if(!cargado)evidencia()},
   };
 }

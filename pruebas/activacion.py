@@ -15,7 +15,7 @@ assert not re.search(r"\b(sorry|admit|axiom|unsafe|partial|extern|native_decide|
 nucleo = (RAIZ / "formal/Nucleo.lean").read_text(encoding="utf8")
 assert origen.startswith("import Nucleo\n")
 base = nucleo + "\n" + origen.removeprefix("import Nucleo\n") + "\nopen LexLean.Nucleo LexLean.Activacion\n"
-nombres = ["activacionExacta","cambiosNecesarios","ceroSiActiva","sinPrelacion","vinculoInsuficiente",
+nombres = ["resolver", "activacionExacta","cambiosNecesarios","ceroSiActiva","sinPrelacion","vinculoInsuficiente",
            "ganaSoloActiva","pierdeSoloActiva","intercambiar","oposicionPendiente","soloMismaClave","prioridadVinculada","faltaVinculo","conflictoSinPreferencia"]
 ejemplos = ["#print axioms "+x for x in nombres]
 ejemplos.extend([
@@ -74,6 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
     out=positivo.stdout+positivo.stderr
     assert not positivo.returncode and "sorryAx" not in out and "warning:" not in out, out[:1800]
     assert out.count("depends on axioms:")+out.count("does not depend on any axioms")==len(nombres)
+    assert "'LexLean.Activacion.resolver' does not depend on any axioms" in out
     for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",out):
         assert {x.strip() for x in deps.split(",")} <= {"propext","Quot.sound","Classical.choice"}
     negativos = [

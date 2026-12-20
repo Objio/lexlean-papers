@@ -133,6 +133,30 @@
       "sistema": "Codex Local y subagentes de revisión",
       "contribucion": "Generación de demostraciones por expediente, búsqueda de cambios mínimos, contraste de dos versiones de Lean, controles de alteraciones y lectura interactiva de las causas del resultado.",
       "alcance": "Pruebas internas sobre expedientes ficticios. El segundo cálculo booleano se implementó por separado en el mismo proyecto. No equivale a réplica por un equipo externo."
+    },
+    {
+      "hora": "19:25–20:09",
+      "sistema": "Codex Local y subagentes de contraste",
+      "contribucion": "Revisión de cinco manuscritos e índice de 31 secciones. Contraste de dos fundamentos con resultados idénticos, recuento de funciones booleanas y control de las dependencias de ocho pruebas de identificación.",
+      "alcance": "Comparación interna de las dos versiones de Lean y de las salidas del compilador. Modelos binarios con prioridad declarada."
+    },
+    {
+      "hora": "20:09–20:36",
+      "sistema": "Codex Local y subagentes de formalización y estadística",
+      "contribucion": "Protocolo de desempate, perfiles de votación, cotas de pérdida, recuento formal por grupo y explorador interactivo. Repetición del ajuste y de la validación estadística de P5.",
+      "alcance": "Perfiles sintéticos y frecuencias del generador declarado. Las magnitudes del piloto eran conocidas. Sin registro independiente del protocolo."
+    },
+    {
+      "hora": "20:36–20:40",
+      "sistema": "Codex Local y subagentes de revisión",
+      "contribucion": "Reconstrucción de los dos ejemplos administrativos y del piloto estadístico. Cálculo separado de intervalos y tabla de potencia. La revisión encontró que se podía alterar la estrategia de decisión del ejemplo de desempate conservando las cifras. Se incorporaron controles negativos en el navegador.",
+      "alcance": "Verificación interna de modelos finitos, manuscritos y cálculos. Las pruebas en un mismo equipo no acreditan validez jurídica ni constituyen una réplica externa."
+    },
+    {
+      "hora": "20:41–20:59",
+      "sistema": "Codex Local y subagentes de formalización y revisión",
+      "contribucion": "Prueba del recuento individual y de la caracterización en las dos direcciones de las fronteras de error y abstención. Contraste de las doce comparaciones ficticias, reproducción del diseño de 10.240 lecturas, cálculo de las nueve cotas y retención del resultado adverso en el artículo V. Revisión del índice interactivo y de la lectura sin red.",
+      "alcance": "Ensayos internos con 60.000 experimentos emparejados en este último diseño. Los 180.000 análisis se correlacionan dentro de cada experimento. Ocho de nueve criterios satisfechos. Diseño descartado para reclutamiento."
     }
   ]
 }

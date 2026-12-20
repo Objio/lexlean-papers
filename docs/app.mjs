@@ -3,6 +3,8 @@ import {modeloVoto} from './segmentos.mjs';
 import {iniciarExpediente} from './expediente.mjs';
 import {iniciarRecorrido} from './recorrido.mjs';
 
+import {iniciarDesempate} from './desempate.mjs';
+
 const $=id=>document.getElementById(id);
 const crear=(nombre,texto,clase)=>{
   const n=document.createElement(nombre);
@@ -34,18 +36,29 @@ function descargar(nombre,datos){
 const comunes={$,crear,texto,ver,lista,descargar};
 const expediente=iniciarExpediente(comunes);
 const recorrido=iniciarRecorrido(comunes);
+const desempate=iniciarDesempate(comunes,async ()=>{
+  const r=await fetch('./conocimiento.json',{cache:'no-cache',credentials:'omit'});
+  if(!r.ok)throw Error('Falta el registro');
+  return (await r.json()).desempate;
+});
 
-function vista(id){
+function vista(destino){
+  const serie=destino==='biblioteca'||/^P[1-5]\.[1-7]$/.test(destino);
+  const consejo=destino==='desempate';
+  const id=serie?'recorrido':consejo?'voto':destino;
   if(!['pdf','voto','casos','recorrido'].includes(id))return;
   for(const b of document.querySelectorAll('[data-vista]')){
     const activa=b.dataset.vista===id;
     b.setAttribute('aria-pressed',String(activa));
     ver(b.dataset.vista,activa);
   }
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  if(id==='recorrido')recorrido.mostrar();
-  if(id!=='recorrido')recorrido.pausar();
-  window.scrollTo({top:0,behavior:'instant'});
+  if(location.hash!=='#'+destino)history.replaceState(null,'','#'+destino);
+  if(id==='recorrido')recorrido.mostrar(destino);
+  if(id==='voto')desempate().then(()=>{
+    if(location.hash==='#desempate'&&!$('voto').hidden)
+      $('desempate').scrollIntoView({block:'start',behavior:'instant'});
+  });
+  if(!serie&&!consejo)window.scrollTo({top:0,behavior:'instant'});
 }
 for(const b of document.querySelectorAll('[data-vista],[data-cambiar]')){
   b.addEventListener('click',()=>vista(b.dataset.vista||b.dataset.cambiar));

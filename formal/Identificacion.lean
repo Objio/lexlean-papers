@@ -31,7 +31,7 @@ theorem reconstruirConDobleLectura (a b c d : Bool) :
     a = c ∧ b = d := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-/-- Un mínimo incluye un testigo y una cota. Si la destino no se alcanza,
+/-- Un mínimo incluye un testigo y una cota. Si el destino no se alcanza,
     ningún número satisface el predicado. -/
 def esMinimo {X D : Type} (f : X → Estado) (cambiar : X → D → X)
     (coste : D → Nat) (x : X) (destino : Estado) (k : Nat) : Prop :=
@@ -43,7 +43,15 @@ def esMinimo {X D : Type} (f : X → Estado) (cambiar : X → D → X)
 theorem mismaDistancia {X D : Type} (f g : X → Estado) (igual : ∀ x, f x = g x)
     (cambiar : X → D → X) (coste : D → Nat) (x : X) (destino : Estado) (k : Nat) :
     esMinimo f cambiar coste x destino k ↔ esMinimo g cambiar coste x destino k := by
-  rw [funext igual]
+  constructor
+  · intro h
+    obtain ⟨⟨δ, lograda, valor⟩, cota⟩ := h
+    exact ⟨⟨δ, (igual _).symm.trans lograda, valor⟩,
+      fun d alcanza => cota d ((igual _).trans alcanza)⟩
+  · intro h
+    obtain ⟨⟨δ, lograda, valor⟩, cota⟩ := h
+    exact ⟨⟨δ, (igual _).trans lograda, valor⟩,
+      fun d alcanza => cota d ((igual _).symm.trans alcanza)⟩
 
 def permisoUno (a _x : Bool) : Bool := a
 def permisoDos (a x : Bool) : Bool := a && x

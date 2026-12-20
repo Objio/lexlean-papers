@@ -1,14 +1,28 @@
 # LEXLEAN RD
 
-**¿Puede una máquina comprobar la conclusión jurídica que propone una IA?**
+**Dos actas dicen «tres votos a favor y tres en contra». ¿Puede la misma regla dar dos respuestas distintas?**
 
-Si una regla exige *al menos cinco votos*, una respuesta que exige *más de cinco* solo se delata cuando hay exactamente cinco. Citar el artículo correcto no basta para descubrir el error. Una representación formal permite buscar el caso que diferencia las dos lecturas.
+Sí, si la regla usa el voto de quien preside para deshacer el empate. Intercambie ese voto con otro y observe qué ocurre. En el modelo de ocho integrantes del artículo IV, ocultar ese único dato obliga a cualquier programa determinista que responda siempre a cometer al menos **280 errores entre 8.748 perfiles** bajo la lectura amplia. La cuenta se puede reconstruir [a mano y con Lean](metodo/desempate.md).
 
-Investigamos un compilador que reciba normas en PDF, conserve su edición y su página, y las transforme en reglas revisables en **LexLeanRD**. La meta es poder seguir una conclusión hasta los hechos y las normas de las que depende. Ante un conflicto, el sistema debe identificar las reglas afectadas y explicar qué impide seguir.
+**[Experimentar con el empate](https://objio.github.io/lexlean-papers/#desempate)** · [Comparar dos razonamientos](https://objio.github.io/lexlean-papers/#biblioteca) · [Buscar en las 31 secciones](INDICE.md)
 
-**[Abrir el laboratorio en el navegador](https://objio.github.io/lexlean-papers/)** · [Protocolo y pruebas](PROGRAMA.md) · [Evidencia de la lectura de la Constitución](evidencia/recorrido-01.md)
+Investigamos cómo convertir normas en PDF y expedientes con pruebas de varias partes en reglas y premisas que un lector pueda revisar. El compilador debe conservar la edición y la página, exhibir las condiciones de activación y mostrar qué norma tiene prioridad en el supuesto modelado. Cuando falta un dato o hay conflicto, interesa identificar exactamente qué impide derivar la conclusión.
 
-## Tres recorridos para empezar
+## Cinco artículos de trabajo · Edición 2
+
+| Estudio | Leer | Descargar | Punto de partida |
+|---|---|---|---|
+| P1 | [¿Qué puede demostrar una máquina sobre el derecho?](papers/P1.md) | [PDF](papers/P1.pdf) | [Qué aportan los trabajos anteriores](evidencia/literatura/rubrica.md) |
+| P2 | [Del documento a una regla que pueda discutirse](papers/P2.md) | [PDF](papers/P2.pdf) | [Del PDF a la página citada](evidencia/recorrido-01.md) |
+| P3 | [Qué conserva un compilador jurídico](papers/P3.md) | [PDF](papers/P3.pdf) | [Dos reglas, el mismo fallo](metodo/identificacion.md) |
+| P4 | [Qué se pierde al simplificar una regla jurídica](papers/P4.md) | [PDF](papers/P4.pdf) | [El coste de un dato ausente](metodo/desempate.md) |
+| P5 | [Cómo comparar una motivación judicial con una derivación formal](papers/P5.md) | [PDF](papers/P5.pdf) | [Por qué rechazamos un diseño potente](metodo/seleccion.md) |
+
+**Un resultado que nos obligó a descartar un diseño.** Dos paneles simulados perdieron cerca del 10 % de sus lecturas. Cuando cambiamos qué respuestas se perdían, las declaraciones de equivalencia en una frontera pasaron de 481 a 1.047 sobre los mismos 20.000 experimentos. El [artículo V](papers/P5.md#6-por-qué-añadir-expedientes-puede-no-bastar) explica por qué una prueba potente aún puede inducir a error.
+
+Las cinco investigaciones se pueden recorrer por [pregunta, ejemplo, premisas y límite](https://objio.github.io/lexlean-papers/#biblioteca). El [índice en JSON](docs/conocimiento.json) conserva el camino hasta cada prueba y las huellas de los archivos para lectores automáticos. [Autoría y contribuciones](AUTORIA.md) · [Programa de verificación](PROGRAMA.md) · [Qué puede reproducirse](evidencia/README.md)
+
+## Del documento a una conclusión
 
 - [Probar un caso](https://objio.github.io/lexlean-papers/#casos). Abra el caso ficticio de tres partes. Elija una regla en el mapa para ver qué pruebas y excepciones la activan. Pulse **Buscar cambios mínimos** y compare las dos alternativas. En **Preparar derivación en Lean** puede recorrer las cuatro filas, descargar el expediente de prueba y [comprobar el resultado](metodo/derivacion.md).
 - [Leer un PDF](https://objio.github.io/lexlean-papers/#pdf). Pruebe el extracto del artículo 69.10. Para repetir el control con el documento completo, siga los [pasos del ensayo](evidencia/recorrido-01.md). El análisis se realiza en el navegador. Trabaje con datos públicos o sintéticos. La exportación incluye los textos seleccionados.
@@ -20,23 +34,9 @@ Investigamos un compilador que reciba normas en PDF, conserve su edición y su p
 
 La propuesta estudia cuánto cuesta producir una regla revisada y reutilizarla con seguridad. Plantea una evaluación ciega de errores, cobertura, tiempo y coste, y explica cómo se podrían agrupar los cinco manuscritos para un compendio de tres capítulos. Está pendiente de valoración académica.
 
-## Cinco artículos de trabajo
-
-| Estudio | Leer en el navegador | PDF | Vídeo narrado | Texto |
-|---|---|---|---|---|
-| P1 | [¿Qué puede demostrar una máquina sobre el derecho?](papers/P1.md) | [PDF](papers/P1.pdf) | [50 s](docs/videos/P1.mp4) | [Guion](docs/videos/P1.md) |
-| P2 | [Del documento a una regla que pueda discutirse](papers/P2.md) | [PDF](papers/P2.pdf) | [50 s](docs/videos/P2.mp4) | [Guion](docs/videos/P2.md) |
-| P3 | [Qué conserva un compilador jurídico](papers/P3.md) | [PDF](papers/P3.pdf) | [50 s](docs/videos/P3.mp4) | [Guion](docs/videos/P3.md) |
-| P4 | [Qué se pierde al simplificar una regla jurídica](papers/P4.md) | [PDF](papers/P4.pdf) | [50 s](docs/videos/P4.mp4) | [Guion](docs/videos/P4.md) |
-| P5 | [Cómo comparar una motivación judicial con una derivación formal](papers/P5.md) | [PDF](papers/P5.pdf) | [50 s](docs/videos/P5.mp4) | [Guion](docs/videos/P5.md) |
-
-Cada vídeo presenta una pregunta, un método y el límite de lo que se puede concluir. Incluye voz sintética en español dominicano, música original y [subtítulos en formato VTT](docs/videos/).
-
-[Consultar la evidencia y repetir las pruebas en Lean](evidencia/README.md)
-
 ## Qué tendría que cambiar para llegar a otra conclusión
 
-El [ejercicio de tres partes](metodo/expedientes.md) empieza con una prohibición condicional. Refutar el aviso hace que el modelo se abstenga. Probar la excepción activa un permiso. Ambos cambios son mínimos, pero dejan resultados distintos. El [código generado](ejemplos/derivacion/instancia.lean) y el [recibo de sus trece proposiciones](ejemplos/derivacion/resultado.json) permiten comprobar el ejemplo. La [prueba temporal](metodo/tiempo.md) permite investigar si dos ediciones se contradicen o se suceden.
+El [ejercicio de tres partes](metodo/expedientes.md) empieza con una prohibición condicional. Refutar el aviso deja el caso sin efecto derivado. Probar la excepción activa un permiso. Ambos cambios son mínimos, pero dejan resultados distintos. El [código generado](ejemplos/derivacion/instancia.lean) y el [recibo de sus trece proposiciones](ejemplos/derivacion/resultado.json) permiten comprobar el ejemplo. La [prueba temporal](metodo/tiempo.md) permite investigar si dos ediciones se contradicen o se suceden.
 
 ## La idea del «juez de IAs»
 

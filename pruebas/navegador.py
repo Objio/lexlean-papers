@@ -170,6 +170,44 @@ def recorrido(page,base,w):
     assert not revisable["evaluacion"]["consecuencias"] and not any(t["revisada"] for t in revisable["caso"]["reglas"])
     assert page.locator("[data-regla=N_SUP] input[type=date]").input_value()==antes["revisiones"]["N_SUP"]["fecha"]
     page.locator("#abrir-recorrido").click()
+    page.wait_for_selector("#resultados-serie [data-seccion]")
+    assert page.locator("#resultados-serie [data-seccion]").count()==31
+    assert page.locator("#biblioteca video").count()==0
+    assert page.locator("#biblioteca a[href*='.pdf']").count()>=5
+    assert page.locator("#biblioteca a[href*='conocimiento.json']").count()==1
+    assert "desplazada" in page.locator("#modelos-identicos [data-fila='0']").inner_text().lower()
+    assert "inactiv" in page.locator("#modelos-identicos [data-fila='0']").inner_text().lower()
+    page.locator("#indice-articulo").select_option("P4")
+    assert page.locator("#resultados-serie [data-seccion]").count()==6
+    page.locator("#indice-buscar").fill("identificacion")
+    assert page.locator("#resultados-serie [data-seccion='P4.5']").count()==1
+    page.locator("#resultados-serie [data-seccion='P4.5'] summary").click()
+    assert "6.561" in page.locator("[data-seccion='P4.5']").inner_text()
+    assert page.locator("[data-seccion='P4.5'] a[href*='identificacion.json']").count()==1
+    page.locator("#indice-buscar").fill("noexistezz999")
+    assert page.locator("#resultados-serie [data-seccion]").count()==0
+    assert "Sin coincidencias" in page.locator("#cuenta-serie").inner_text()
+    page.locator("#indice-reset").click()
+    assert page.locator("#resultados-serie [data-seccion]").count()==31
+    page.locator("#indice-estado").select_option("protocolo")
+    assert page.locator("#resultados-serie [data-seccion='P5.3']").count()==1
+    page.locator("#indice-reset").click()
+    assert page.locator("#modelos-identicos tr[data-fila]").count()==4
+    assert page.locator("#modelos-identicos tr[data-distinto=true]").count()==0
+    page.locator("#cambiar-preferencia").click()
+    assert page.locator("#modelos-identicos tr[data-distinto=true]").count()==1
+    assert "conflicto" in page.locator("#modelos-identicos tr[data-distinto=true]").inner_text().lower()
+    page.locator("#cambiar-preferencia").click()
+    assert page.locator("#modelos-identicos tr[data-distinto=true]").count()==0
+    page.locator("#indice-buscar").fill("quórum")
+    assert 0<page.locator("#resultados-serie [data-seccion]").count()<31
+    page.locator("#indice-reset").click()
+    page.locator("[data-seccion='P3.5'] summary").click()
+    page.locator("[data-seccion='P3.5'] [data-ir='P4.5']").click()
+    assert page.locator("details[data-seccion='P4.5'][open]").count()==1
+    assert page.url.endswith("#P4.5")
+    page.locator("#indice-reset").click()
+    revisar(page,w,"índice de la serie")
     assert page.locator("#demostracion-coherencia").is_visible()
     page.locator("#soporte-v").check()
     page.locator("#soporte-f").check()
@@ -216,6 +254,54 @@ def recorrido(page,base,w):
         page.locator("#tab-pruebas").click()
         page.locator("[data-prueba] input[type=number]").fill("2")
         assert descargar(page,"#descargar-caso")["caso"]["pruebas"][0]["pagina"] is None
+    page.goto(base+"#desempate",wait_until="load")
+    page.locator("#coste-puntos tr[data-punto]").first.wait_for()
+    assert page.locator("#voto").is_visible()
+    assert page.locator("#votos-consejo [data-voto]").count()==8
+    assert page.locator("#coste-puntos tr[data-punto]").count()==6
+    assert "280" in page.locator("#coste-resumen").inner_text() and "560" in page.locator("#coste-resumen").inner_text()
+    assert "abstenerse" in page.locator("#fallo-consejo").inner_text().lower()
+    totales=page.locator("#totales-consejo").inner_text()
+    page.locator("#mostrar-presidencia").check()
+    assert page.locator("#coste-puntos tr[data-punto]").count()==1
+    assert "admitir" in page.locator("#fallo-consejo").inner_text().lower()
+    page.locator("#intercambiar-voto").click()
+    assert "rechazar" in page.locator("#fallo-consejo").inner_text().lower()
+    assert totales==page.locator("#totales-consejo").inner_text()
+    page.locator("#intercambiar-voto").click()
+    page.locator("#regla-consejo").select_option("restringido")
+    assert "rechazar" in page.locator("#fallo-consejo").inner_text().lower()
+    page.locator("#mostrar-presidencia").uncheck()
+    assert "rechazar" in page.locator("#fallo-consejo").inner_text().lower()
+    assert page.locator("#coste-puntos tr[data-punto]").count()==3
+    page.locator("#empate-consejo").select_option("8")
+    assert "abstenerse" in page.locator("#fallo-consejo").inner_text().lower()
+    page.locator("#regla-consejo").select_option("umbral")
+    assert page.locator("#coste-puntos tr[data-punto]").count()==1
+    revisar(page,w,"desempate")
+    page.locator("#regla-consejo").select_option("amplio")
+    page.locator("#empate-consejo").select_option("6")
+    page.locator("#convocatoria-consejo").select_option("1")
+    assert "rechazar" in page.locator("#fallo-consejo").inner_text().lower()
+    revisar(page,w,"control de quórum")
+    page.goto(base+"#biblioteca",wait_until="load")
+    page.locator("#modelos-identicos [data-fila='0']").wait_for()
+    assert page.locator("#recorrido").is_visible()
+    assert page.locator("#resultados-serie [data-seccion]").count()==31
+    revisar(page,w,"enlace público de biblioteca")
+    if w==1366:
+        page.goto(base+"#P5.3",wait_until="load")
+        page.locator("[data-seccion='P5.3'][open]").wait_for()
+        def cambiar(ruta):
+            cat=json.loads((www/"conocimiento.json").read_text(encoding="utf8"))
+            cat["contraste"]["solicitudes"]["con_prioridad"][1]="0"*64
+            ruta.fulfill(status=200,json=cat)
+        page.route("**/conocimiento.json",cambiar)
+        page.goto(base+"?invalido#biblioteca",wait_until="load")
+        page.locator("#fallo-contraste:not([hidden])").wait_for()
+        assert not page.locator("#modelos-identicos [data-fila]").count()
+        assert page.locator("#resultados-serie [data-seccion]").count()==31
+        assert page.locator("#cambiar-preferencia").is_disabled()
     assert not errores and not red,(errores,red)
     print(w, "lector, expediente, mapa, cambios, voto y coherencia verificados", flush=True)
 

@@ -1,0 +1,128 @@
+{
+  "protocol_id": "p5-calibracion-tost-v1",
+  "status": "fijado_antes_del_entrenamiento_y_la_validacion_sinteticos",
+  "created_utc": "2026-12-20T07:12:58Z",
+  "simulator_path_in_repo": "papers/serie/potencia/simulador.py",
+  "simulator_sha256": "7dfec5f7ebb7004252a5fa8f9d81cd9c28f330bf35826a945ddeb0d4ec69ea62",
+  "calibrator_sha256": "b85ec8d70c35ec13b9aacc9dd17c057c3408b5bec907b93606a7f1f89b096dd7",
+  "test_sha256": "799537d8d57c4e152be6c362c830bfe2aaace295a80692b7b59967fce75a67e9",
+  "runtime": {
+    "python_version_tested": "3.13.11",
+    "python_version_required": "3.13.11",
+    "numpy_version_required": "2.2.6",
+    "rng": "numpy.random.Generator(PCG64)",
+    "compute": "CPU local, sequential batches, no cloud"
+  },
+  "config": {
+    "familias": 40,
+    "cuestiones": 2,
+    "lectores": 12,
+    "margen_inferior": 0.4,
+    "margen_superior": 0.6,
+    "alpha": 0.05,
+    "tasa_objetivo_entrenamiento": 0.035,
+    "entrenamiento_por_celda": 10000,
+    "validacion_por_celda": 20000,
+    "alpha_familiar": 0.05,
+    "celdas_limite_familiar": 6,
+    "lote": 64,
+    "escenarios": [
+      [
+        "base",
+        0.1,
+        0.1,
+        0.05
+      ],
+      [
+        "reader_rho_020",
+        0.1,
+        0.2,
+        0.05
+      ],
+      [
+        "loss_010",
+        0.1,
+        0.1,
+        0.1
+      ]
+    ],
+    "semilla_entrenamiento_base": 8102026,
+    "semilla_validacion_base": 9102026
+  },
+  "hypothesis_and_estimator": {
+    "estimand": "marginal binary response probability p under the declared synthetic DGP",
+    "equivalence_interval": [
+      0.4,
+      0.6
+    ],
+    "alpha_tost": 0.05,
+    "interval_original_nominal": [
+      0.9,
+      0.95
+    ],
+    "design": {
+      "families": 40,
+      "questions_per_family": 2,
+      "readers": 12
+    },
+    "estimator": "binary sample mean; two-way family/reader sandwich with family-reader intersection and separate G/(G-1) corrections; same as simulator SHA above",
+    "dgp": "crossed Gaussian family and reader random intercepts plus independent Gaussian residual; probit threshold sets marginal p; independent observation-level MCAR loss",
+    "inconclusive_handling": "retain every planned repetition in binomial denominators; for validation size gate count an inconclusive as a false-equivalence failure"
+  },
+  "calibration_rule": {
+    "training_repetitions_per_cell": 10000,
+    "training_target_tail_rate": 0.035,
+    "tail_cells": "p=.40 lower T=(p_hat-.40)/SE; p=.60 upper T=(.60-p_hat)/SE, separately in each scenario",
+    "common_critical": "maximum across all six cell order statistics at rank min(N, ceil((1-.035)*(N+1))); decision requires both TOST sides strictly greater than this common value",
+    "tie_rule": "strict greater-than; equality does not pass",
+    "no_reuse": "training outputs choose the critical; independent validation seeds assess it",
+    "training_rank_base": "N = number of valid statistics per training cell; refuse an empty cell"
+  },
+  "scenarios": [
+    {
+      "name": "base",
+      "rho_family": 0.1,
+      "rho_reader": 0.1,
+      "loss_mcar": 0.05
+    },
+    {
+      "name": "reader_rho_020",
+      "rho_family": 0.1,
+      "rho_reader": 0.2,
+      "loss_mcar": 0.05
+    },
+    {
+      "name": "loss_010",
+      "rho_family": 0.1,
+      "rho_reader": 0.1,
+      "loss_mcar": 0.1
+    }
+  ],
+  "validation_rule": {
+    "repetitions_per_scenario_probability_cell": 20000,
+    "probabilities_per_scenario": [
+      0.4,
+      0.6,
+      0.5
+    ],
+    "boundary_cells": 6,
+    "familywise_confidence": 0.95,
+    "simultaneous_method": "one-sided exact Clopper-Pearson upper limits with alpha_cell=.05/6; all six limits must be <=.05",
+    "power_reference": "report calibrated equivalence acceptance rate at p=.50; no power threshold is a pass gate",
+    "interval_reporting": "report observed inclusion frequencies and Monte Carlo uncertainty for original z 90%/95% intervals and calibrated-quantile interval; do not label calibrated interval as guaranteed confidence coverage",
+    "additional_descriptive_measure": "also report original z90 false equivalence on the identical draws used by the calibrated method at each boundary, without changing the single pass rule",
+    "integrity": "verify external plan and training SHA-256 in separate chronological commits, training cells, seed schedule, code and simulator before validation"
+  },
+  "seeds": {
+    "training_base": 8102026,
+    "validation_base": 9102026,
+    "cell_seed_formula": "phase_base + 1000*scenario_index + 10*p_index; scenario indices follow listed order; training p indices .40=0,.60=1; validation .40=0,.60=1,.50=2",
+    "separation": "all training and validation seeds differ and are independent of pilot seed 2026"
+  },
+  "resource_limits": {
+    "batch_repetitions_max": 64,
+    "batch_repetitions_code_limit": 256,
+    "persisted_data": "only aggregate counts, critical statistics, rates and interval summaries; no simulated row-level data"
+  },
+  "scope": "Exploratory follow-up after an adverse pilot; synthetic design only. No real cases, production use or independent human preregistration."
+}

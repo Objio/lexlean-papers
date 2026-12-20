@@ -66,6 +66,15 @@ Cada ejecución recalcula las pruebas sin reutilizar el color de las anteriores.
 
 El [protocolo de derivación](plan/derivacion-v1.json) conserva las nueve etapas. B8 comprueba también la [prueba por expediente](metodo/derivacion.md) con sus entradas, la exportación y la ejecución de Lean. Cualquier modificación de estos materiales invalida la huella afectada y exige una ejecución nueva. Una cita al final de una oración se reconoce sin confundir el identificador con sus extensiones. El control de regresión de este caso pertenece a B4.
 
+### 4.2. Contrastes incorporados a la edición 2
+
+Se mantiene la misma secuencia de nueve etapas y la misma separación entre la verificación técnica y el juicio jurídico.
+
+- **B6** repite los ejemplos de [activación administrativa y fecha](metodo/administracion.md) y el [desempate](metodo/desempate.md). El estudio de pérdida contrasta tres predicados y dos niveles de información. Se examinan los pesos de cada clase en Lean, se demuestra la frontera completa sobre perfiles individuales y se rechazan catorce enunciados falsos. El navegador verifica que las acciones de cada punto generan los errores y abstenciones anunciados.
+- **B8** incorpora la [identificación de fundamentos](metodo/identificacion.md), el índice de 31 secciones, las huellas de los cinco PDF, la comprobación de agregados y el recálculo de la tabla estadística. La repetición completa del piloto, de las 240.000 simulaciones de seguimiento y del [diseño de 10.240 lecturas](metodo/seleccion.md) exige las versiones fijadas en el [protocolo de reproducción](metodo/calibracion.md) y se ejecuta por separado.
+
+La condición de aceptación de cada cálculo es pública. Un control verde permite seguir el recorrido técnico. Para usar el resultado fuera del modelo harían falta las comprobaciones que siguen.
+
 ## 5. Qué se necesita para avanzar en la investigación
 
 El resultado técnico y la aceptación jurídica se registran por separado. La segunda requiere verificar el corpus y la edición, validar la interpretación con juristas independientes, someter el protocolo a revisión ética cuando corresponda, registrar hipótesis y evaluar en una muestra reservada. El verificador carece de una opción para autorizar la práctica judicial. Los ejemplos públicos no contienen expedientes de personas reales.

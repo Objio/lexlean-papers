@@ -1,0 +1,100 @@
+{
+  "curva": [
+    {
+      "estado": "solo_piloto_sintetico_no_confirmatorio",
+      "version_simulador": "0.1.0",
+      "version_python": "3.13.11",
+      "supuestos": {
+        "familias": 40,
+        "cuestiones": 2,
+        "lectores": 12,
+        "probabilidad": 0.4,
+        "margen": 0.1,
+        "alpha": 0.05,
+        "rho_familia": 0.1,
+        "rho_lector": 0.1,
+        "perdida": 0.05,
+        "repeticiones": 3000,
+        "semilla": 2026
+      },
+      "modelo": "probit_cruzado_familia_lector; correlaciones_latentes; perdida_independiente_por_observacion",
+      "analisis": "media_binaria_sandwich_bidireccional_inclusion_exclusion_z_tost",
+      "aceptaciones": 160,
+      "inconclusas": 0,
+      "motivos_inconclusos": {},
+      "tasa_declaracion_equivalencia": 0.05333333333333334,
+      "error_monte_carlo": 0.00410239315883176,
+      "intervalo_mc_95_wilson": [
+        0.04584887477722538,
+        0.06196023008406583
+      ],
+      "n_observaciones_medio": 911.8096666666667,
+      "efecto_diseno_medio_condicional_varianza_positiva": 6.919402665961829,
+      "advertencia": "No demuestra control de error ni fija muestra; correlaciones son latentes, pérdidas MCAR y z/sandwich requieren calibración."
+    },
+    {
+      "estado": "solo_piloto_sintetico_no_confirmatorio",
+      "version_simulador": "0.1.0",
+      "version_python": "3.13.11",
+      "supuestos": {
+        "familias": 40,
+        "cuestiones": 2,
+        "lectores": 12,
+        "probabilidad": 0.5,
+        "margen": 0.1,
+        "alpha": 0.05,
+        "rho_familia": 0.1,
+        "rho_lector": 0.1,
+        "perdida": 0.05,
+        "repeticiones": 3000,
+        "semilla": 2026
+      },
+      "modelo": "probit_cruzado_familia_lector; correlaciones_latentes; perdida_independiente_por_observacion",
+      "analisis": "media_binaria_sandwich_bidireccional_inclusion_exclusion_z_tost",
+      "aceptaciones": 1393,
+      "inconclusas": 0,
+      "motivos_inconclusos": {},
+      "tasa_declaracion_equivalencia": 0.4643333333333333,
+      "error_monte_carlo": 0.009105454205930438,
+      "intervalo_mc_95_wilson": [
+        0.44654394002175485,
+        0.4822139511873184
+      ],
+      "n_observaciones_medio": 911.8096666666667,
+      "efecto_diseno_medio_condicional_varianza_positiva": 7.037281934772656,
+      "advertencia": "No demuestra control de error ni fija muestra; correlaciones son latentes, pérdidas MCAR y z/sandwich requieren calibración."
+    },
+    {
+      "estado": "solo_piloto_sintetico_no_confirmatorio",
+      "version_simulador": "0.1.0",
+      "version_python": "3.13.11",
+      "supuestos": {
+        "familias": 40,
+        "cuestiones": 2,
+        "lectores": 12,
+        "probabilidad": 0.6,
+        "margen": 0.1,
+        "alpha": 0.05,
+        "rho_familia": 0.1,
+        "rho_lector": 0.1,
+        "perdida": 0.05,
+        "repeticiones": 3000,
+        "semilla": 2026
+      },
+      "modelo": "probit_cruzado_familia_lector; correlaciones_latentes; perdida_independiente_por_observacion",
+      "analisis": "media_binaria_sandwich_bidireccional_inclusion_exclusion_z_tost",
+      "aceptaciones": 188,
+      "inconclusas": 0,
+      "motivos_inconclusos": {},
+      "tasa_declaracion_equivalencia": 0.06266666666666666,
+      "error_monte_carlo": 0.004424912637764937,
+      "intervalo_mc_95_wilson": [
+        0.054540801402863825,
+        0.07191109828222125
+      ],
+      "n_observaciones_medio": 911.8096666666667,
+      "efecto_diseno_medio_condicional_varianza_positiva": 6.899548022600762,
+      "advertencia": "No demuestra control de error ni fija muestra; correlaciones son latentes, pérdidas MCAR y z/sandwich requieren calibración."
+    }
+  ]
+}

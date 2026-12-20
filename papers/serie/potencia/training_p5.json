@@ -1,0 +1,78 @@
+{
+  "code_sha256": "b85ec8d70c35ec13b9aacc9dd17c057c3408b5bec907b93606a7f1f89b096dd7",
+  "numpy_version": "2.2.6",
+  "phase": "training",
+  "plan_sha256": "cd0c1c6484e1ed9fb76eb3a0485cd75fb9910c02033e8abf7b5e882378314a90",
+  "protocol_id": "p5-calibracion-tost-v1",
+  "python_version": "3.13.11",
+  "result": {
+    "critical": 1.9547584218976588,
+    "original_z90": 1.6448536269514715,
+    "plan_version": "p5-v1",
+    "rule": "strict >; maximum empirical order statistic across 2 tails × scenarios",
+    "target_training_rate": 0.035,
+    "training_cells": [
+      {
+        "inconclusive": 0,
+        "p": 0.4,
+        "scenario": "base",
+        "seed": 8102026,
+        "selected_rank_1_based": 9651,
+        "side": "lower",
+        "tail_critical_candidate": 1.864291551290256,
+        "valid": 10000
+      },
+      {
+        "inconclusive": 0,
+        "p": 0.6,
+        "scenario": "base",
+        "seed": 8102036,
+        "selected_rank_1_based": 9651,
+        "side": "upper",
+        "tail_critical_candidate": 1.9395252313640243,
+        "valid": 10000
+      },
+      {
+        "inconclusive": 0,
+        "p": 0.4,
+        "scenario": "reader_rho_020",
+        "seed": 8103026,
+        "selected_rank_1_based": 9651,
+        "side": "lower",
+        "tail_critical_candidate": 1.889865837238435,
+        "valid": 10000
+      },
+      {
+        "inconclusive": 0,
+        "p": 0.6,
+        "scenario": "reader_rho_020",
+        "seed": 8103036,
+        "selected_rank_1_based": 9651,
+        "side": "upper",
+        "tail_critical_candidate": 1.9080849459346807,
+        "valid": 10000
+      },
+      {
+        "inconclusive": 0,
+        "p": 0.4,
+        "scenario": "loss_010",
+        "seed": 8104026,
+        "selected_rank_1_based": 9651,
+        "side": "lower",
+        "tail_critical_candidate": 1.9547584218976588,
+        "valid": 10000
+      },
+      {
+        "inconclusive": 0,
+        "p": 0.6,
+        "scenario": "loss_010",
+        "seed": 8104036,
+        "selected_rank_1_based": 9651,
+        "side": "upper",
+        "tail_critical_candidate": 1.9122836039029036,
+        "valid": 10000
+      }
+    ]
+  },
+  "simulator_sha256": "7dfec5f7ebb7004252a5fa8f9d81cd9c28f330bf35826a945ddeb0d4ec69ea62"
+}

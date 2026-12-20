@@ -1,0 +1,80 @@
+{
+  "protocol_id": "p5-candidato-80x2x64-v1",
+  "design": {
+    "families": 80,
+    "questions_per_family": 2,
+    "readers": 64,
+    "fully_crossed": true,
+    "planned_reads": 10240
+  },
+  "replicates_per_p": 20000,
+  "batch_size": 32,
+  "runtime": {
+    "python_version_required": "3.13.11",
+    "numpy_version_required": "2.2.6"
+  },
+  "probabilities": [0.4, 0.6, 0.5],
+  "seed_by_p": {
+    "0.40": 13050101,
+    "0.60": 13050102,
+    "0.50": 13050103
+  },
+  "paired_random_draws": {
+    "scope": "within each p block, reuse standardized family, reader, cell residual, and uniform arrays across all three scenarios",
+    "seed_generator": "NumPy PCG64",
+    "persist_observations": false
+  },
+  "scenarios": [
+    {
+      "id": "base",
+      "rho_family": 0.1,
+      "rho_reader": 0.1,
+      "loss_mechanism": "MCAR",
+      "loss_probability": 0.05
+    },
+    {
+      "id": "heterogeneo",
+      "rho_family": 0.1,
+      "rho_reader": 0.2,
+      "loss_mechanism": "MCAR",
+      "loss_probability": 0.1
+    },
+    {
+      "id": "selectivo",
+      "rho_family": 0.1,
+      "rho_reader": 0.2,
+      "loss_mechanism": "family_effect_sign",
+      "loss_if_family_negative": 0.02,
+      "loss_otherwise": 0.18
+    }
+  ],
+  "decision_rule": {
+    "lower": 0.4,
+    "upper": 0.6,
+    "critical": 1.9547584218976588,
+    "strict_interval_inside_bounds": true,
+    "alpha_family": 0.05,
+    "exact_check_count": 9,
+    "alpha_per_exact_check": 0.005555555555555556,
+    "boundary_upper_limit_max": 0.05,
+    "center_power_lower_min": 0.9,
+    "accept_candidate_only_if_all_gates_pass": true,
+    "inconclusive_boundary_counts_as_failure": true,
+    "inconclusive_center_counts_as_power_failure": true,
+    "recruitment_recommendation": "none"
+  },
+  "required_reporting": [
+    "valid_and_inconclusive_counts",
+    "equivalence_counts_and_rates",
+    "exact_boundary_upper_bounds_and_center_power_lower_bounds",
+    "mean_retained_and_missing_cells_and_rates",
+    "mean_valid_retained_score_and_bias_from_p",
+    "mean_estimated_se",
+    "Monte_Carlo_standard_errors",
+    "paired_heterogeneous_vs_selective_discordances_difference_and_MCSE_by_p"
+  ],
+  "source_sha256": {
+    "calibrar.py": "b85ec8d70c35ec13b9aacc9dd17c057c3408b5bec907b93606a7f1f89b096dd7",
+    "presupuesto.py": "506146f5ab2f49ef9736e8c2747d4778ce99f20cab9fc3e768affab5696c7bfb"
+  }
+}

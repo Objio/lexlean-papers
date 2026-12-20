@@ -59,6 +59,10 @@ La primera orden reconstruye el recuento y las huellas de cuatro solicitudes. La
 
 El ensayo conserva la revisión que fijó las hipótesis. El ejemplo motivó la predicción antes de la enumeración, por lo que no se presenta como hallazgo de una muestra reservada. El primer intento de compilar la demostración usó un identificador reservado de Lean. La corrección cambió el nombre del parámetro sin alterar la pregunta ni los recuentos.
 
+### Qué garantiza el núcleo de Lean
+
+Al consultar las dependencias de cada uno de los ocho enunciados de [Identificacion.lean](../formal/Identificacion.lean), Lean 4.24.0 y 4.37.1 informan que los ocho se demostraron sin dependencias axiomáticas. El control [comprueba esa condición](../pruebas/identificacion.py) y rechaza cuatro conclusiones falsas. El cambio de implementación que permitió obtener el mismo informe en ambas versiones hizo explícitos los casos de resolución. El resultado se limita a estos enunciados. Otros módulos del proyecto admiten dependencias estándar de Lean y los supuestos jurídicos conservan su carácter revisable.
+
 ## Consecuencia para el estudio doctoral
 
 Una comparación con un juez o una IA debe conservar el resultado previo de cada regla, el motivo de su exclusión o desplazamiento y la evidencia de la que depende. Un verificador de resultados sin esos datos podría dar la misma puntuación a dos explicaciones incompatibles. La sección 3 del [artículo V](../papers/P5.md) propone medir la capacidad de detectar esa diferencia. Sigue pendiente el ensayo con lectores y expedientes autorizados.

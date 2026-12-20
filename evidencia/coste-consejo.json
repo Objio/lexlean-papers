@@ -1,0 +1,215 @@
+{
+  "decisor": "Una acción determinista por observación",
+  "experimentos": [
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 0,
+      "mixtas": [],
+      "observaciones": 88,
+      "perfiles": 8748,
+      "predicado": "umbral",
+      "voto_presidencial_observado": false
+    },
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 0,
+      "mixtas": [],
+      "observaciones": 144,
+      "perfiles": 8748,
+      "predicado": "umbral",
+      "voto_presidencial_observado": true
+    },
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [
+            "rechazar",
+            "rechazar",
+            "rechazar"
+          ],
+          "errores": 280
+        },
+        {
+          "abstenciones": 70,
+          "acciones_mixtas": [
+            "rechazar",
+            "rechazar",
+            "abstenerse"
+          ],
+          "errores": 245
+        },
+        {
+          "abstenciones": 140,
+          "acciones_mixtas": [
+            "abstenerse",
+            "rechazar",
+            "abstenerse"
+          ],
+          "errores": 210
+        },
+        {
+          "abstenciones": 420,
+          "acciones_mixtas": [
+            "rechazar",
+            "abstenerse",
+            "rechazar"
+          ],
+          "errores": 70
+        },
+        {
+          "abstenciones": 490,
+          "acciones_mixtas": [
+            "rechazar",
+            "abstenerse",
+            "abstenerse"
+          ],
+          "errores": 35
+        },
+        {
+          "abstenciones": 560,
+          "acciones_mixtas": [
+            "abstenerse",
+            "abstenerse",
+            "abstenerse"
+          ],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 560,
+      "mixtas": [
+        {
+          "negativos": 35,
+          "observacion": [
+            1,
+            8,
+            4
+          ],
+          "positivos": 35
+        },
+        {
+          "negativos": 210,
+          "observacion": [
+            2,
+            6,
+            3
+          ],
+          "positivos": 210
+        },
+        {
+          "negativos": 35,
+          "observacion": [
+            2,
+            8,
+            4
+          ],
+          "positivos": 35
+        }
+      ],
+      "observaciones": 88,
+      "perfiles": 8748,
+      "predicado": "amplio",
+      "voto_presidencial_observado": false
+    },
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 0,
+      "mixtas": [],
+      "observaciones": 144,
+      "perfiles": 8748,
+      "predicado": "amplio",
+      "voto_presidencial_observado": true
+    },
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [
+            "rechazar",
+            "rechazar"
+          ],
+          "errores": 70
+        },
+        {
+          "abstenciones": 70,
+          "acciones_mixtas": [
+            "rechazar",
+            "abstenerse"
+          ],
+          "errores": 35
+        },
+        {
+          "abstenciones": 140,
+          "acciones_mixtas": [
+            "abstenerse",
+            "abstenerse"
+          ],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 140,
+      "mixtas": [
+        {
+          "negativos": 35,
+          "observacion": [
+            1,
+            8,
+            4
+          ],
+          "positivos": 35
+        },
+        {
+          "negativos": 35,
+          "observacion": [
+            2,
+            8,
+            4
+          ],
+          "positivos": 35
+        }
+      ],
+      "observaciones": 88,
+      "perfiles": 8748,
+      "predicado": "restringido",
+      "voto_presidencial_observado": false
+    },
+    {
+      "frontera": [
+        {
+          "abstenciones": 0,
+          "acciones_mixtas": [],
+          "errores": 0
+        }
+      ],
+      "minimo_doble_error_mas_abstenciones": 0,
+      "mixtas": [],
+      "observaciones": 144,
+      "perfiles": 8748,
+      "predicado": "restringido",
+      "voto_presidencial_observado": true
+    }
+  ],
+  "peso": "Una unidad por asignación individual y convocatoria",
+  "plan_sha256": "109eb138d73beb496d5f195073076575ef1c413f5b1023583e7f59714193ded7",
+  "protocolo": "lexleanrd.desempate/1",
+  "testigo": "En grupos puros se elige el resultado común. En los mixtos se usa la acción indicada.",
+  "unidad": "Perfil sintético"
+}

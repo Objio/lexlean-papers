@@ -34,7 +34,7 @@ Una misma tarea se identifica por su fuente, entradas, versión y condición de 
 | Antigravity | Modelo de cada intervención sin constancia verificable. | Antigravity IDE 1.107.0 |
 | Claude Code | Sin contribución confirmada en este corte. | Claude Code 2.1.351 |
 
-La versión de una herramienta no identifica los pesos utilizados. Codex Local y la sesión de ChatGPT en la nube son sistemas distintos. La presencia de Claude Code en el entorno no acredita intervención, voto o revisión. Lean 4.24.0 es la referencia de reproducción. Los dos módulos nuevos del núcleo se probaron también en 4.37.1.
+La versión de una herramienta no identifica los pesos utilizados. Codex Local y la sesión de ChatGPT en la nube son sistemas distintos. La presencia de Claude Code en el entorno no acredita intervención, voto o revisión. Lean 4.24.0 es la referencia de reproducción. El núcleo y las pruebas de identificación y de desempate se comprobaron también con Lean 4.37.1.
 
 ## Registro del 20 de diciembre de 2026
 
@@ -56,11 +56,18 @@ El [registro estructurado](metodo/contribuciones.json) distingue resultado y lí
 | 08:16 | Codex Local | Simulación del contraste previsto en P5. | Sin expedientes reales. |
 | 17:21–17:41 | Codex Local | Núcleo de coherencia y trazas, controles de identidad, reglas opuestas y prioridades. | Pruebas de software y Lean sobre modelos acotados. |
 | 17:21–17:41 | Codex Local y subagentes | Revisión adversarial del verificador, pruebas del mapa, exploración aritmética, guía de lectura y materiales audiovisuales. | Trabajos del mismo sistema. Sin evaluación independiente externa. |
+| 17:42–19:22 | Codex Local y subagentes | Recorrido documental, mapa, control de fechas y pruebas por expediente. | Verificación local de ejemplos y fuentes públicas. |
+| 19:25–20:09 | Codex Local y subagentes | Serie revisada, comparación de fundamentos, combinatoria e índice por pregunta. | Ensayo binario y ocho teoremas de identificación. |
+| 20:09–20:36 | Codex Local y subagentes | Reglas de desempate, pérdida mínima, recuento en Lean y repetición de la calibración. | 8.748 perfiles y 240.000 réplicas sintéticas. |
+| 20:36–20:40 | Codex Local y subagentes | Revisión administrativa y estadística, réplica del piloto y controles de estrategias alteradas. | Implementaciones separadas dentro de un mismo equipo. |
+| 20:41–20:59 | Codex Local y subagentes | Demostración sobre cada perfil, contraste de las doce cuestiones y réplica de 60.000 experimentos emparejados. Prueba de lectura sin red. | El diseño de 10.240 lecturas incumple una condición. Se conserva el resultado adverso. |
 
-## Producción audiovisual
+[Registro estructurado de contribuciones](metodo/contribuciones.json) · [Inventario de pruebas por sección](INDICE.md)
 
-Las cinco piezas emplean composición tipográfica original, música sintetizada, guiones breves y narración generada con las voces en español dominicano Ramona y Emilio de Microsoft. Se usó Edge TTS para la locución y FFmpeg para integrar las pistas de voz y música. La mezcla y los subtítulos se comprobaron por escena. Las voces no representan al investigador ni a las personas que revisen el trabajo. P3 describe los tres valores del evaluador de su estudio. El núcleo experimental posterior distingue además el conflicto en la procedencia de las premisas.
+## Divulgación
+
+Los cinco ensayos audiovisuales breves de la primera etapa se conservan como antecedentes de producción. Se emplearon composición y guion propios, voces sintéticas de Microsoft en español dominicano, Edge TTS y FFmpeg. Esas piezas quedan fuera de esta edición. La serie de divulgación se definirá después de revisar los hallazgos con el autor y tendrá tres vídeos en total.
 
 ## Uso y responsabilidad
 
-Los cinco manuscritos, la guía por sección y los vídeos comunican el método y sus límites. Las demostraciones de Lean son verificaciones de modelos. Los materiales se ofrecen para discusión y reproducción. La evaluación ética, la calibración empírica, las posibles revistas y la aceptación de la línea doctoral siguen abiertas.
+Los cinco manuscritos y la guía por sección comunican el método y sus límites. Las demostraciones de Lean son verificaciones de modelos. Los materiales se ofrecen para discusión y reproducción. La evaluación ética, la calibración empírica, las posibles revistas y la aceptación de la línea doctoral siguen abiertas.

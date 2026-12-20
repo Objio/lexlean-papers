@@ -1,0 +1,50 @@
+{
+  "delegation": {
+    "avocation": 32,
+    "both": 14,
+    "competence_profiles": 768,
+    "complete_mismatches": 0,
+    "complete_predicates": 4096,
+    "difference_from_avocation_only": 434,
+    "no_notice_avocation": 0,
+    "no_notice_profiles": 384,
+    "no_notice_substitution": 224,
+    "no_trigger_differences": 0,
+    "no_trigger_profiles": 96,
+    "one_unknown_mismatches": 0,
+    "one_unknown_profiles": 4096,
+    "profiles": 1024,
+    "signature_profiles": 256,
+    "substitution_trigger": 448,
+    "union": 466
+  },
+  "not_reproduced": {
+    "legal_applicability": "No legal conclusion; domain premises and readings are inputs to synthetic models.",
+    "w0_engine": {
+      "W0_commit": "37e1e045f575e19cbb460f601271e76129d9bc7a",
+      "W0_machine_sha256": "10c33a00278e3951b9ef37dde5a5cc1ed1a8e2e9800cd7f29395cd4e5d1b0ad4",
+      "reported_complete_profiles": 768,
+      "reported_contrasts": 8960,
+      "reported_divergences": 0,
+      "reported_partial_profiles": 3072,
+      "status": "Reported in P4/P10; not run by these independent enumerators."
+    }
+  },
+  "scope": "Independent finite reproduction of the two synthetic exercises in P4 section 4.",
+  "temporal": {
+    "new_route_profiles": 15,
+    "oracle_mismatches": 0,
+    "other_gate_false": 5,
+    "outside_or_unknown_leaks": 0,
+    "outside_or_unknown_profiles": 486,
+    "pending_post_profiles": 9,
+    "pending_post_support": 0,
+    "post_differences": 4,
+    "post_profiles": 6,
+    "pre_unresolved_abstentions": 24,
+    "pre_unresolved_profiles": 36,
+    "profiles": 648,
+    "vacatio_differences": 4,
+    "vacatio_profiles": 6
+  }
+}

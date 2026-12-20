@@ -7,7 +7,7 @@
 <title>LEXLEAN RD · Laboratorio de razonamiento jurídico</title>
 <meta name="description" content="Convierte un PDF en pasajes jurídicos trazables, explora sus reglas y pon a prueba las conclusiones. Laboratorio académico de LEXLEAN RD.">
 <link rel="icon" href="./signo.svg"><link rel="stylesheet" href="./estilo.css">
-<link rel="stylesheet" href="./casos.css"><link rel="stylesheet" href="./derivacion.css"><link rel="stylesheet" href="./recorrido.css">
+<link rel="stylesheet" href="./casos.css"><link rel="stylesheet" href="./derivacion.css"><link rel="stylesheet" href="./recorrido.css"><link rel="stylesheet" href="./indice.css"><link rel="stylesheet" href="./desempate.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
     <button id="abrir-voto" aria-pressed="false" data-vista="voto">Conjeturas</button>
     <button id="abrir-recorrido" aria-pressed="false" data-vista="recorrido">Avance</button>
   </nav>
-  <a class="repo" href="https://github.com/Objio/lexlean-papers" target="_blank" rel="noopener">5 estudios <span aria-hidden="true">↗</span></a>
+  <a class="repo" href="#biblioteca">5 estudios <span aria-hidden="true">↓</span></a>
 </div></header>
 <main id="trabajo" class="ancho">
 <noscript>Para leer el PDF localmente hace falta activar JavaScript.</noscript>
@@ -86,7 +86,7 @@
 </section>
 <section id="voto" hidden aria-labelledby="pregunta">
   <div class="encabezado"><div class="rotulo">Conjeturas · Quórum y mayoría</div><h1 id="pregunta">¿Basta la <em>unanimidad?</em></h1>
-  <p class="bajada">Prueba dos lecturas de la mayoría de dos tercios. Una incluye la igualdad y la otra exige superarla.</p></div>
+  <p class="bajada">Prueba dos lecturas de la mayoría de dos tercios. Una incluye la igualdad y la otra exige superarla.</p><a href="#desempate">Probar un empate con voto presidencial ↓</a></div>
   <div class="dos"><section class="tarjeta"><div class="acciones"><button class="linea" id="unanimidad">16 sí de 16</button><button id="igualdad" class="linea">12 sí de 18</button></div>
   <div class="voto-controles">
    <label for="miembros">Miembros <output id="nmiembros"></output></label><input id="miembros" type="range" min="1" max="200" value="32">
@@ -96,11 +96,63 @@
   <section class="tarjeta oscuro"><div class="escanos" id="grande"></div><div class="leyenda"><span>Sí</span><span>Otros presentes</span><span>Ausentes</span></div>
   <h2 id="dictamen" aria-live="polite"></h2><dl id="controles"></dl></section></div>
   <section class="notas"><h2>Un caso que refuta una idea</h2><p>La mayoría exigida y la presencia mínima son condiciones independientes. En las 6.544 ternas con entre 1 y 32 miembros hay 591 en que se supera el umbral de dos tercios y falta quórum. El simulador mantiene fija la base de miembros y omite disputas sobre vacantes u otros requisitos del acto.</p><div class="acciones"><a href="https://tribunalsitestorage.blob.core.windows.net/media/60020/constitucion-de-la-republica-dominicana-2024.pdf#page=29" target="_blank" rel="noopener">Constitución · art. 84 ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/papers/P4.md">Estudio IV ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/formal/Quorum.lean">Prueba Lean ↗</a></div></section>
+  <section id="desempate" aria-labelledby="titulo-consejo">
+    <div class="rotulo">Artículo IV · Experimento de desempate</div>
+    <h2 id="titulo-consejo">El dato que falta en un empate</h2>
+    <p class="introduccion-consejo">En este modelo de ocho integrantes, seis están presentes y la votación queda tres a tres. ¿Basta contar los votos para saber qué decisión se sigue?</p>
+    <p role="status" id="error-consejo">Contrastando las reglas con el registro de perfiles…</p>
+    <div id="contenido-consejo" hidden>
+      <div class="ajustes-consejo">
+        <label>Lectura de la regla<select id="regla-consejo" disabled>
+          <option value="amplio">Empate con quórum</option>
+          <option value="restringido">Solo con los ocho</option>
+          <option value="umbral">Siempre cinco votos</option>
+        </select></label>
+        <label>Convocatoria<select id="convocatoria-consejo" disabled><option value="1">Primera</option><option value="2" selected>Segunda</option></select></label>
+        <label>Votación<select id="empate-consejo" disabled><option value="6">3 a 3</option><option value="8">4 a 4</option></select></label>
+      </div>
+      <div class="columnas-consejo">
+        <div class="sala-consejo">
+          <span class="rotulo">El perfil elegido</span>
+          <h3 id="totales-consejo"></h3>
+          <ol id="votos-consejo" aria-label="Ocho integrantes"></ol>
+          <div class="mandos-consejo">
+            <label><input type="checkbox" id="mostrar-presidencia" disabled> Mostrar quién preside y su voto</label>
+            <button type="button" id="intercambiar-voto" disabled>Intercambiar dos votos opuestos</button>
+          </div>
+          <div class="decision-consejo" role="status" aria-atomic="true"><strong id="fallo-consejo"></strong><p id="motivo-consejo"></p></div>
+        </div>
+        <div class="coste-consejo">
+          <span class="rotulo">8.748 perfiles posibles · Modelo sintético</span>
+          <h3>¿Qué se pierde al ocultar un dato?</h3>
+          <p id="coste-resumen" aria-live="polite"></p>
+          <p id="coste-observacion"></p>
+          <table id="coste-puntos">
+            <caption>Cada fila es una combinación eficiente. Reducir una cifra de la primera o la segunda columna obliga a aumentar la otra, salvo cuando ambas son cero.</caption>
+            <thead><tr><th scope="col">Abstenciones</th><th scope="col">Errores</th><th scope="col">Respuestas</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <details id="supuestos-consejo">
+        <summary>Qué significan los resultados</summary>
+        <p>Siempre se conoce la convocatoria y el número de votos a favor y en contra. Si se oculta la presidencia, los símbolos representan totales agrupados. Al mostrarla, el botón intercambia el voto presidencial con otro voto de signo contrario. El resto de la composición permanece igual.</p>
+        <p>Primera convocatoria exige ocho presentes y segunda al menos seis. Con quórum, las tres lecturas admiten cinco votos favorables. Las dos primeras también pueden admitir un empate con voto presidencial afirmativo. Cambia la condición de asistencia. La lista de ocho integrantes y estas reglas son supuestos de un ejercicio.</p>
+        <p>La tabla examina todas las asignaciones y las dos convocatorias, incluida cualquier composición fuera del empate elegido. Cada observación obliga a dar una misma respuesta en los perfiles indistinguibles. Un error es una decisión opuesta a la regla elegida. Una abstención deja el perfil sin decidir. Son recuentos de un modelo y no permiten estimar la frecuencia de errores en tribunales.</p>
+      </details>
+    </div>
+    <div class="vinculos-consejo">
+      <a href="#P4.3">Ver el artículo IV, sección 3</a>
+      <a href="https://github.com/Objio/lexlean-papers/blob/publicacion/metodo/desempate.md" target="_blank" rel="noopener">Método y pruebas ↗</a>
+      <a href="https://github.com/Objio/lexlean-papers/blob/publicacion/evidencia/coste-consejo.json" target="_blank" rel="noopener">Resultados en JSON ↗</a>
+    </div>
+  </section>
 </section>
 <section id="recorrido" hidden aria-labelledby="titulo-avance">
   <div class="encabezado"><div class="rotulo">Laboratorio · Registro de pruebas</div>
     <h1 id="titulo-avance">¿Hasta dónde llega<br><em>la demostración?</em></h1>
     <p class="bajada">Cambia las premisas de un ejemplo. Después examina las pruebas que permiten avanzar de una etapa a otra.</p>
+    <a href="#biblioteca">Ir al experimento y a los artículos ↓</a>
   </div>
   <div id="demostracion-coherencia" class="dos">
     <div class="tarjeta"><span class="rotulo">01 · Misma clave y momento</span><h2>El aviso llegó a tiempo</h2>
@@ -128,7 +180,44 @@
     <div class="acciones"><button class="linea" id="local-ver">Repetir controles del navegador</button><a href="./evidencia.json" target="_blank" rel="noopener">Recibo JSON ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/PROGRAMA.md">Protocolo ↗</a></div>
     <p id="resultado-local" role="status"></p>
   </section>
-  <section id="biblioteca"><div class="rotulo">04 · Serie doctoral</div><h2>Leer y escuchar los cinco estudios</h2><div id="papers"></div></section>
+  <section id="biblioteca" aria-labelledby="biblioteca-titulo">
+    <div class="rotulo">04 · Serie doctoral · Edición 2</div>
+    <h2 id="biblioteca-titulo">¿El mismo fallo prueba el mismo razonamiento?</h2>
+    <div id="contraste" class="comparacion">
+      <div class="experimento">
+        <p class="pie-serie">Experimento sintético · Dos permisos posibles</p>
+        <h3>Un aviso, una excepción y dos lecturas.</h3>
+        <p>Para autorizar un envío, la lectura A exige aviso. La B exige además una excepción. Ambas prohíben enviar cuando se acredita el aviso y se refuta la excepción.</p>
+        <p id="frase-contraste" role="status">Calculando las cuatro combinaciones…</p>
+        <button type="button" id="cambiar-preferencia" disabled>Retirar la prioridad</button>
+        <p class="pie-serie">Cambiar la prioridad es un ensayo hipotético. Cada hecho está probado o refutado.</p>
+      </div>
+      <div class="resultados-contraste">
+        <p class="rotulo" id="lectura-actual">Resultado de las dos lecturas</p>
+        <div id="fallo-contraste" hidden role="alert"></div>
+        <table id="modelos-identicos">
+          <caption>Aviso y excepción, en ese orden. Bajo cada decisión se indica el estado de la regla de permiso.</caption>
+          <thead><tr><th scope="col">Hechos</th><th scope="col">Lectura A</th><th scope="col">Lectura B</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="vinculos-serie"><a target="_blank" rel="noopener" href="https://github.com/Objio/lexlean-papers/blob/publicacion/metodo/identificacion.md">Cómo se demuestra ↗</a><a href="#desempate">Probar el desempate</a><a target="_blank" rel="noopener" href="https://github.com/Objio/lexlean-papers/blob/publicacion/formal/Identificacion.lean">Leer en Lean ↗</a></div>
+      </div>
+    </div>
+    <div class="cabecera-indice">
+      <h3>Explora la investigación</h3>
+      <a href="./conocimiento.json" target="_blank" rel="noopener">Datos y huellas en JSON ↗</a>
+    </div>
+    <div id="papers" aria-label="Manuscritos"></div>
+    <div class="filtros-serie">
+      <label>Buscar en los estudios<input id="indice-buscar" type="search" placeholder="Quórum, activación, prueba…" autocomplete="off"></label>
+      <label>Artículo<select id="indice-articulo"><option value="">Los cinco artículos</option></select></label>
+      <label>Alcance<select id="indice-estado"><option value="">Todos</option></select></label>
+      <button class="linea" type="button" id="indice-reset">Limpiar</button>
+    </div>
+    <div id="cuenta-serie" role="status">Cargando los estudios…</div>
+    <div id="resultados-serie"></div>
+    <p class="pie-serie">La etiqueta indica el alcance de cada afirmación. Las pruebas formales comprueban el modelo declarado. Los artículos siguen pendientes de revisión externa.</p>
+  </section>
 </section>
 <section id="casos" hidden aria-labelledby="titulo-expediente">
   <div class="encabezado"><div class="rotulo">Expedientes · Prueba y contradicción</div>

@@ -193,17 +193,31 @@ def prelacion (directa inversa : Estado) : Prioridad :=
 /-- La primera lectura sostiene la proposición y la segunda su negación.
     Ante oposición pendiente se suspende la salida. La preferencia solo se usa si ambas se activan. -/
 def resolver (a b : Aplicacion) (p : Prioridad) : Estado :=
-  match a, b with
-  | .conflicto, _ | _, .conflicto => .conflicto
-  | .pendiente, _ | _, .pendiente => .sinDato
-  | .descartada, .descartada => .sinDato
-  | .activa, .descartada => .afirmada
-  | .descartada, .activa => .negada
-  | .activa, .activa =>
-    match p with
-    | .primera => .afirmada
+  let choque := match p with
+    | .primera => Estado.afirmada
     | .segunda => .negada
-    | _ => .conflicto
+    | .ninguna => .conflicto
+    | .ciclo => .conflicto
+  match a with
+  | .conflicto => .conflicto
+  | .pendiente =>
+    match b with
+    | .activa => .sinDato
+    | .descartada => .sinDato
+    | .pendiente => .sinDato
+    | .conflicto => .conflicto
+  | .descartada =>
+    match b with
+    | .activa => .negada
+    | .descartada => .sinDato
+    | .pendiente => .sinDato
+    | .conflicto => .conflicto
+  | .activa =>
+    match b with
+    | .activa => choque
+    | .descartada => .afirmada
+    | .pendiente => .sinDato
+    | .conflicto => .conflicto
 
 theorem sinPrelacion (p : Prioridad) :
     resolver .activa .activa p = .conflicto ↔ (p = .ninguna ∨ p = .ciclo) := by

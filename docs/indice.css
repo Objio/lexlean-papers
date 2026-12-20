@@ -1,0 +1,82 @@
+#biblioteca{scroll-margin-top:12px;overflow-wrap:anywhere}
+#biblioteca :is(h3,h4){font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+#biblioteca h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.02em}
+#biblioteca .rotulo{line-height:1.5}
+.comparacion{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr);background:white;border-radius:12px;box-shadow:var(--sombra);overflow:hidden;border:1px solid var(--borde);margin:1.6rem 0 4rem}
+.experimento,.resultados-contraste{padding:clamp(22px,3.1vw,46px);min-width:0}
+.experimento{color:#fafaf4;background:#0e383c}
+.experimento p{font-size:1rem;line-height:1.55;margin:1.2rem 0;color:#e5f0eb}
+.experimento #frase-contraste{border-left:3px solid #f7cd83;padding-left:1rem;color:#fff;font-weight:600}
+#biblioteca .pie-serie{font-size:.85rem;color:var(--muted);margin:1rem 0}
+#biblioteca .experimento .pie-serie{color:#b8d9d1;margin-bottom:0}
+#biblioteca .experimento .pie-serie:first-child{margin:0 0 1rem;color:#a4e7ce;font-weight:600}
+#cambiar-preferencia{background:#c6f3e1;color:#103839;border:1px solid #c6f3e1;padding:12px 20px;border-radius:7px;font-weight:700;max-width:100%}
+#cambiar-preferencia:hover{background:#fff}
+.resultados-contraste{display:flex;flex-direction:column;justify-content:center}
+.resultados-contraste .rotulo{margin:0 0 1rem}
+#modelos-identicos{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96rem;text-align:left}
+#modelos-identicos :is(th,td){padding:.85rem .55rem;border-bottom:1px solid var(--borde);text-align:left;vertical-align:middle;line-height:1.4}
+#modelos-identicos thead th{color:#3b5e5d;font-size:.82rem}
+#modelos-identicos tbody th{font-weight:400}
+#modelos-identicos span{display:block;font-size:.86rem;color:#3f5957}
+#modelos-identicos strong{display:block;font-weight:700}
+#modelos-identicos strong:first-letter{text-transform:uppercase}
+#modelos-identicos [data-fila="0"]{background:#edf7f1}
+#modelos-identicos [data-distinto="true"]{background:#ffeedb;color:#893f1e}
+#modelos-identicos caption{text-align:left;caption-side:bottom;margin-top:1rem;font-size:.86rem;color:var(--muted)}
+#biblioteca .vinculos-serie{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:.88rem;font-weight:600;margin-top:1.2rem}
+#biblioteca .vinculos-serie a{color:#03695e}
+.cabecera-indice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 1.3rem}
+#papers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#papers article{padding:20px;display:flex;flex-direction:column;border-top:3px solid var(--verde);background:white;min-width:0}
+#biblioteca #papers h4{font-size:clamp(1.05rem,1.5vw,1.26rem);margin:.7rem 0 1.2rem}
+#biblioteca #papers .vinculos-serie{margin-top:auto}
+.codigo-serie{font-size:.84rem;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em;color:#09695f}
+.filtros-serie{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr) auto;align-items:end;gap:14px;margin:2.5rem 0 1rem}
+#recorrido .filtros-serie label{font-size:.85rem;font-weight:bold;display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:.45rem;min-width:0}
+#recorrido .filtros-serie :is(input,select){font-size:1rem;font-weight:400;padding:10px 12px;height:48px;min-width:0;width:100%;color:var(--tinta);background:white;border:1px solid #90a8a5;border-radius:6px;white-space:nowrap;text-overflow:ellipsis}
+#indice-reset{height:48px;text-align:center;justify-content:center}
+#cuenta-serie{font-size:.9rem;color:#466562;margin:1.4rem 0 .6rem}
+#resultados-serie details{scroll-margin-top:26px;border-top:1px solid #c6d5cf}
+#resultados-serie details:last-child{border-bottom:1px solid #c6d5cf}
+#resultados-serie summary{cursor:pointer;display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto 16px;align-items:center;gap:12px;padding:19px 12px;list-style:none}
+#resultados-serie summary::-webkit-details-marker{display:none}
+#resultados-serie summary::after{content:"+";font:22px/1 Arial;color:var(--verde)}
+#resultados-serie summary:hover{background:#eef4ee}
+#resultados-serie details[open] summary::after{content:"−"}
+#resultados-serie details[open]{background:#fff;box-shadow:var(--sombra)}
+.pregunta-serie{font:normal clamp(1.15rem,1.9vw,1.45rem)/1.25 Georgia,serif}
+.alcance-serie{font-size:.8rem;color:#476362;background:#edf2ee;border-radius:4px;padding:3px 10px}
+.detalle-serie{padding:12px 3rem 2.3rem 5.7rem;max-width:1050px}
+#biblioteca .detalle-serie h4{font-size:1.2rem;color:#48625f;margin-bottom:1.1rem}
+.detalle-serie dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:.85rem 1rem}
+.detalle-serie dt{color:#06665d;text-transform:none;font-size:.9rem;font-weight:700}
+.detalle-serie dd{margin:0;color:var(--tinta);font-size:1rem;line-height:1.6}
+#biblioteca .continuar{padding-top:1rem;border-top:1px solid var(--borde)}
+.continuar button{appearance:none;background:none;border:0;padding:6px 0;text-align:left;color:#07665e;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
+#fallo-contraste{color:#80372c;background:#ffede3;padding:1rem}
+@media(max-width:1040px){
+  #papers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .comparacion{grid-template-columns:minmax(0,1fr)}
+  .filtros-serie{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:665px){
+  .comparacion{margin:1rem 0 2.5rem}
+  .resultados-contraste{padding:20px 12px}
+  .resultados-contraste .rotulo{font-size:.72rem}
+  #modelos-identicos :is(th,td){padding:10px 4px;font-size:clamp(.74rem,3.5vw,.91rem);word-break:normal}
+  #modelos-identicos span{font-size:clamp(.72rem,3.1vw,.84rem)}
+  #modelos-identicos th:first-child{width:34%}
+  #papers{grid-template-columns:minmax(0,1fr);gap:6px}
+  #papers article{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px 12px;padding:14px;border-top-width:1px}
+  #biblioteca #papers h4{margin:0}
+  #biblioteca #papers .vinculos-serie{grid-column:2}
+  .filtros-serie{grid-template-columns:minmax(0,1fr);margin:1.6rem 0 1rem}
+  #resultados-serie summary{grid-template-columns:1fr auto 1.1rem;gap:6px 9px;padding:16px 10px}
+  .pregunta-serie{grid-column:1/-1;grid-row:2}
+  #resultados-serie summary::after{grid-row:1;grid-column:3}
+  .detalle-serie{padding:6px 14px 22px}
+  .detalle-serie dl{display:block}
+  .detalle-serie dt{margin:14px 0 4px}
+  .alcance-serie{font-size:.77rem}
+}

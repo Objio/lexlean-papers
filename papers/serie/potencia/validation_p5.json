@@ -1,0 +1,580 @@
+{
+  "code_sha256": "b85ec8d70c35ec13b9aacc9dd17c057c3408b5bec907b93606a7f1f89b096dd7",
+  "critical": 1.9547584218976588,
+  "numpy_version": "2.2.6",
+  "phase": "validation",
+  "plan_sha256": "cd0c1c6484e1ed9fb76eb3a0485cd75fb9910c02033e8abf7b5e882378314a90",
+  "plan_version": "p5-v1",
+  "protocol_id": "p5-calibracion-tost-v1",
+  "python_version": "3.13.11",
+  "simulator_sha256": "7dfec5f7ebb7004252a5fa8f9d81cd9c28f330bf35826a945ddeb0d4ec69ea62",
+  "simultaneous_size_gate": {
+    "checks": 6,
+    "passed": true,
+    "rule": "one-sided exact CP upper bound at alpha_family/6 <= .05; inconclusives count as failures"
+  },
+  "training_sha256": "f353c08b48ed42709c5f97db173bff43ab4ed81dbb94984e274cc97e8f10412d",
+  "validation_cells": [
+    {
+      "calibrated_equivalence": {
+        "count": 529,
+        "denominator_valid": 20000,
+        "mcse": 0.0011346893297286267,
+        "rate": 0.02645,
+        "wilson95_mc_interval": [
+          0.024315343333448914,
+          0.028766534015287778
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18563,
+        "denominator_valid": 20000,
+        "mcse": 0.0018260281692788856,
+        "rate": 0.92815,
+        "wilson95_mc_interval": [
+          0.9244882295755144,
+          0.9316473299496433
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.029291788762945047,
+      "false_equivalence_acceptances": 529,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 1105,
+        "denominator_valid": 20000,
+        "mcse": 0.0016155097879616824,
+        "rate": 0.05525,
+        "wilson95_mc_interval": [
+          0.052168219287413393,
+          0.05850259678449168
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17480,
+        "denominator_valid": 20000,
+        "mcse": 0.0023465293520431403,
+        "rate": 0.874,
+        "wilson95_mc_interval": [
+          0.8693289462999432,
+          0.8785274107300904
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18573,
+        "denominator_valid": 20000,
+        "mcse": 0.0018201535306121845,
+        "rate": 0.92865,
+        "wilson95_mc_interval": [
+          0.9249996412709038,
+          0.9321357262181975
+        ]
+      },
+      "p": 0.4,
+      "pass_cell": true,
+      "scenario": "base",
+      "seed": 9102026,
+      "size_gate_failure_count": 529,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence": {
+        "count": 507,
+        "denominator_valid": 20000,
+        "mcse": 0.0011114714908624513,
+        "rate": 0.02535,
+        "wilson95_mc_interval": [
+          0.023261008717085273,
+          0.027621291110974847
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18525,
+        "denominator_valid": 20000,
+        "mcse": 0.0018481198216024845,
+        "rate": 0.92625,
+        "wilson95_mc_interval": [
+          0.9225453193071526,
+          0.9297909699550183
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.02813649328101861,
+      "false_equivalence_acceptances": 507,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 1041,
+        "denominator_valid": 20000,
+        "mcse": 0.0015706813410109638,
+        "rate": 0.05205,
+        "wilson95_mc_interval": [
+          0.04905663754190329,
+          0.05521540756076084
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17506,
+        "denominator_valid": 20000,
+        "mcse": 0.0023361283141129048,
+        "rate": 0.8753,
+        "wilson95_mc_interval": [
+          0.8706490739361089,
+          0.879806783800179
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18541,
+        "denominator_valid": 20000,
+        "mcse": 0.0018388623860963599,
+        "rate": 0.92705,
+        "wilson95_mc_interval": [
+          0.9233633000295379,
+          0.9305726819749432
+        ]
+      },
+      "p": 0.6,
+      "pass_cell": true,
+      "scenario": "base",
+      "seed": 9102036,
+      "size_gate_failure_count": 507,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence_pilot_power_reference": {
+        "count": 5430,
+        "denominator_valid": 20000,
+        "mcse": 0.0031447396553609965,
+        "rate": 0.2715,
+        "wilson95_mc_interval": [
+          0.2653807394055137,
+          0.27770702107212614
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18507,
+        "denominator_valid": 20000,
+        "mcse": 0.0018584587364265045,
+        "rate": 0.92535,
+        "wilson95_mc_interval": [
+          0.9216252392077317,
+          0.9289113957193401
+        ]
+      },
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence_power_reference": {
+        "count": 9381,
+        "denominator_valid": 20000,
+        "mcse": 0.0035287540116874117,
+        "rate": 0.46905,
+        "wilson95_mc_interval": [
+          0.46214037430340554,
+          0.4759715127284673
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17445,
+        "denominator_valid": 20000,
+        "mcse": 0.002360401846084688,
+        "rate": 0.87225,
+        "wilson95_mc_interval": [
+          0.8675521038856854,
+          0.8768049252705447
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18522,
+        "denominator_valid": 20000,
+        "mcse": 0.001849848507310801,
+        "rate": 0.9261,
+        "wilson95_mc_interval": [
+          0.9223919617903447,
+          0.929644385082643
+        ]
+      },
+      "p": 0.5,
+      "scenario": "base",
+      "seed": 9102046,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence": {
+        "count": 168,
+        "denominator_valid": 20000,
+        "mcse": 0.000645346418600119,
+        "rate": 0.0084,
+        "wilson95_mc_interval": [
+          0.0072261521518513045,
+          0.009762657698510762
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18410,
+        "denominator_valid": 20000,
+        "mcse": 0.0019128480075531356,
+        "rate": 0.9205,
+        "wilson95_mc_interval": [
+          0.9166696260138,
+          0.924168871663016
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.010076064778651146,
+      "false_equivalence_acceptances": 168,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 571,
+        "denominator_valid": 20000,
+        "mcse": 0.0011776013226045563,
+        "rate": 0.02855,
+        "wilson95_mc_interval": [
+          0.02633092569335942,
+          0.03095014510394162
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17433,
+        "denominator_valid": 20000,
+        "mcse": 0.0023651244946091103,
+        "rate": 0.87165,
+        "wilson95_mc_interval": [
+          0.8669429666532021,
+          0.8762142929462954
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18421,
+        "denominator_valid": 20000,
+        "mcse": 0.0019067891532626251,
+        "rate": 0.92105,
+        "wilson95_mc_interval": [
+          0.9172313893439665,
+          0.9247068970931878
+        ]
+      },
+      "p": 0.4,
+      "pass_cell": true,
+      "scenario": "reader_rho_020",
+      "seed": 9103026,
+      "size_gate_failure_count": 168,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence": {
+        "count": 156,
+        "denominator_valid": 20000,
+        "mcse": 0.0006220594826863424,
+        "rate": 0.0078,
+        "wilson95_mc_interval": [
+          0.0066717643158670185,
+          0.009117275977762374
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18522,
+        "denominator_valid": 20000,
+        "mcse": 0.001849848507310801,
+        "rate": 0.9261,
+        "wilson95_mc_interval": [
+          0.9223919617903447,
+          0.929644385082643
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.009420606871256225,
+      "false_equivalence_acceptances": 156,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 610,
+        "denominator_valid": 20000,
+        "mcse": 0.0012159307134865867,
+        "rate": 0.0305,
+        "wilson95_mc_interval": [
+          0.028205504315115836,
+          0.0329748175415664
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17444,
+        "denominator_valid": 20000,
+        "mcse": 0.002360796052182399,
+        "rate": 0.8722,
+        "wilson95_mc_interval": [
+          0.8675013411724672,
+          0.8767557071873684
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18535,
+        "denominator_valid": 20000,
+        "mcse": 0.0018423414110853617,
+        "rate": 0.92675,
+        "wilson95_mc_interval": [
+          0.923056542600574,
+          0.9302795546255406
+        ]
+      },
+      "p": 0.6,
+      "pass_cell": true,
+      "scenario": "reader_rho_020",
+      "seed": 9103036,
+      "size_gate_failure_count": 156,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence_pilot_power_reference": {
+        "count": 730,
+        "denominator_valid": 20000,
+        "mcse": 0.0013260420430740497,
+        "rate": 0.0365,
+        "wilson95_mc_interval": [
+          0.03398873977151273,
+          0.039189277652496246
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18509,
+        "denominator_valid": 20000,
+        "mcse": 0.0018573138870422523,
+        "rate": 0.92545,
+        "wilson95_mc_interval": [
+          0.9217274626569639,
+          0.9290091338628966
+        ]
+      },
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence_power_reference": {
+        "count": 2636,
+        "denominator_valid": 20000,
+        "mcse": 0.002391952758730824,
+        "rate": 0.1318,
+        "wilson95_mc_interval": [
+          0.1271824833477386,
+          0.1365589320039768
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17407,
+        "denominator_valid": 20000,
+        "mcse": 0.002375298691743841,
+        "rate": 0.87035,
+        "wilson95_mc_interval": [
+          0.8656232833284432,
+          0.8749344755648001
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18522,
+        "denominator_valid": 20000,
+        "mcse": 0.001849848507310801,
+        "rate": 0.9261,
+        "wilson95_mc_interval": [
+          0.9223919617903447,
+          0.929644385082643
+        ]
+      },
+      "p": 0.5,
+      "scenario": "reader_rho_020",
+      "seed": 9103046,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence": {
+        "count": 554,
+        "denominator_valid": 20000,
+        "mcse": 0.001160446250370951,
+        "rate": 0.0277,
+        "wilson95_mc_interval": [
+          0.0255146762985716,
+          0.030066720960024818
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18508,
+        "denominator_valid": 20000,
+        "mcse": 0.0018578864335583056,
+        "rate": 0.9254,
+        "wilson95_mc_interval": [
+          0.9216763506938261,
+          0.92896026502964
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.03060312748307547,
+      "false_equivalence_acceptances": 554,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 1128,
+        "denominator_valid": 20000,
+        "mcse": 0.0016312424712469939,
+        "rate": 0.0564,
+        "wilson95_mc_interval": [
+          0.053287182909097036,
+          0.05968319147987898
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17437,
+        "denominator_valid": 20000,
+        "mcse": 0.002363552173107249,
+        "rate": 0.87185,
+        "wilson95_mc_interval": [
+          0.8671460086862662,
+          0.8764111740988089
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18523,
+        "denominator_valid": 20000,
+        "mcse": 0.0018492725258868685,
+        "rate": 0.92615,
+        "wilson95_mc_interval": [
+          0.9224430804787275,
+          0.9296932471906546
+        ]
+      },
+      "p": 0.4,
+      "pass_cell": true,
+      "scenario": "loss_010",
+      "seed": 9104026,
+      "size_gate_failure_count": 554,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence": {
+        "count": 512,
+        "denominator_valid": 20000,
+        "mcse": 0.0011167954154633695,
+        "rate": 0.0256,
+        "wilson95_mc_interval": [
+          0.023500538086350338,
+          0.027881665723681726
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18527,
+        "denominator_valid": 20000,
+        "mcse": 0.0018469661271934578,
+        "rate": 0.92635,
+        "wilson95_mc_interval": [
+          0.9226475600741418,
+          0.9298886907808178
+        ]
+      },
+      "cp_alpha_per_check": 0.008333333333333333,
+      "cp_upper_one_sided_bonferroni": 0.02839917299158274,
+      "false_equivalence_acceptances": 512,
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence": {
+        "count": 1075,
+        "denominator_valid": 20000,
+        "mcse": 0.0015946933482648004,
+        "rate": 0.05375,
+        "wilson95_mc_interval": [
+          0.0507092799841526,
+          0.056962112195920775
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17487,
+        "denominator_valid": 20000,
+        "mcse": 0.002343737159964829,
+        "rate": 0.87435,
+        "wilson95_mc_interval": [
+          0.8696843494383686,
+          0.8788718731664258
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18534,
+        "denominator_valid": 20000,
+        "mcse": 0.001842920372669422,
+        "rate": 0.9267,
+        "wilson95_mc_interval": [
+          0.9230054180773517,
+          0.9302306983523685
+        ]
+      },
+      "p": 0.6,
+      "pass_cell": true,
+      "scenario": "loss_010",
+      "seed": 9104036,
+      "size_gate_failure_count": 512,
+      "valid": 20000
+    },
+    {
+      "calibrated_equivalence_pilot_power_reference": {
+        "count": 5450,
+        "denominator_valid": 20000,
+        "mcse": 0.0031483626697062714,
+        "rate": 0.2725,
+        "wilson95_mc_interval": [
+          0.2663734486161309,
+          0.27871392778939674
+        ]
+      },
+      "calibrated_interval_inclusion_empirical_only": {
+        "count": 18506,
+        "denominator_valid": 20000,
+        "mcse": 0.0018590307958718704,
+        "rate": 0.9253,
+        "wilson95_mc_interval": [
+          0.92157412819824,
+          0.9288625259324373
+        ]
+      },
+      "inconclusive": 0,
+      "interval_denominator_rule": "valid repetitions only; inconclusives reported separately",
+      "n_validation": 20000,
+      "original_z90_equivalence_power_reference": {
+        "count": 9321,
+        "denominator_valid": 20000,
+        "mcse": 0.003527374359917019,
+        "rate": 0.46605,
+        "wilson95_mc_interval": [
+          0.4591436536993744,
+          0.47296938554883516
+        ]
+      },
+      "original_z_ci90_inclusion": {
+        "count": 17459,
+        "denominator_valid": 20000,
+        "mcse": 0.002354870458220579,
+        "rate": 0.87295,
+        "wilson95_mc_interval": [
+          0.8682628063593285,
+          0.877493953946423
+        ]
+      },
+      "original_z_ci95_inclusion": {
+        "count": 18520,
+        "denominator_valid": 20000,
+        "mcse": 0.0018509997298757225,
+        "rate": 0.926,
+        "wilson95_mc_interval": [
+          0.9222897258629817,
+          0.9295466594172171
+        ]
+      },
+      "p": 0.5,
+      "scenario": "loss_010",
+      "seed": 9104046,
+      "valid": 20000
+    }
+  ]
+}

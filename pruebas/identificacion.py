@@ -65,9 +65,7 @@ for ln,t in zip(filas,nombres):
     prefix="'LexLean.Identificacion."+t+"' "
     assert ln.startswith(prefix),ln
     desc=ln.removeprefix(prefix)
-    if desc!="does not depend on any axioms":
-        m=re.fullmatch(r"depends on axioms: \[([^\]]+)\]",desc)
-        assert m and set(m.group(1).split(", ")) <= {"propext","Classical.choice","Quot.sound"},ln
+    assert desc=="does not depend on any axioms", ln
 falsos=[
     "paso true true .segunda = paso false true .segunda → (true : Bool) = false",
     "paso true true .segunda = .afirmada",

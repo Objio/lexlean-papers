@@ -117,6 +117,46 @@ class Controles(unittest.TestCase):
         self.assertTrue(any("pruebas/derivacion.test.mjs" in cmd for cmd in pruebas))
         self.assertTrue(any("pruebas/navegador.py" in cmd for cmd in pruebas))
 
+    def test_cadena_editorial_e_identificacion(self):
+        self.assertTrue({"plan/identificacion-v1.json", "formal/Identificacion.lean", "conjeturas/identificacion.py",
+                          "evidencia/identificacion.json", "pruebas/identificacion.py", "pruebas/serie.py",
+                          "docs/conocimiento.json", "docs/indice.mjs", "docs/indice.css", "metodo/guia.json"} <= set(v.entradas("B8")))
+        for nombre in ["pruebas/identificacion.py","pruebas/serie.py"]:
+            self.assertTrue(any(nombre in cmd for cmd in v.mandatos("lean")["B8"]))
+
+    def test_voto_presidencial(self):
+        bloque=set(v.entradas("B6"))
+        self.assertTrue({"conjeturas/consejo.py","conjeturas/coste_consejo.py","conjeturas/test_consejo.py",
+                         "conjeturas/test_coste_consejo.py","evidencia/consejo.json","evidencia/coste-consejo.json",
+                         "formal/Consejo.lean","formal/CosteConsejo.lean","formal/ConteoConsejo.lean",
+                         "formal/GlobalConsejo.lean","pruebas/desempate.py",
+                         "plan/desempate-v1.json","docs/desempate.mjs","pruebas/desempate.test.mjs"} <= bloque)
+        self.assertIn("docs/desempate.css",v.entradas("B8"))
+        for nombre in ["pruebas/desempate.py","pruebas/desempate.test.mjs"]:
+            self.assertTrue(any(nombre in cmd for cmd in v.mandatos("lean")["B6"]))
+
+    def test_calibracion_editorial(self):
+        archivos=set(v.entradas("B8"))
+        for nombre in ["training_p5.json","validation_p5.json","curva.json","plan_calibracion_p5_v1.json",
+                       "simulador.py","calibrar.py"]:
+            self.assertIn("papers/serie/potencia/"+nombre,archivos)
+        self.assertTrue({"pruebas/calibracion.py","pruebas/estadistica/control_p5.py","pruebas/piloto.py",
+                         "evidencia/potencia/ejemplo_analitico.csv","pruebas/estadistica/agregados_p5.py"}<=archivos)
+        self.assertTrue(any("pruebas/estadistica" in cmd for cmd in v.mandatos("lean")["B8"]))
+        self.assertTrue(any("pruebas/calibracion.py" in cmd for cmd in v.mandatos("lean")["B8"]))
+
+    def test_ensayo_de_tres_instancias(self):
+        self.assertTrue({"pruebas/ensayo/control_ensayo.py","pruebas/ensayo/datos_sinteticos.json",
+                         "pruebas/ensayo/test_ensayo.py","metodo/ensayo.md"}<=set(v.entradas("B8")))
+        self.assertTrue(any("pruebas/ensayo" in cmd for cmd in v.mandatos("lean")["B8"]))
+
+    def test_diseno_con_perdida_selectiva(self):
+        raiz="papers/serie/potencia/"
+        recursos={raiz+f for f in ["candidato.py","plan_candidato.json","resultado_candidato.json",
+                                   "contraste_candidato.py","cotejo_analitico.py","presupuesto.py"]}
+        self.assertTrue(recursos|{"test_serie_candidato_resultado.py","metodo/seleccion.md"}<=set(v.entradas("B8")))
+        self.assertTrue(any("test_serie_candidato_resultado" in cmd for cmd in v.mandatos("lean")["B8"]))
+
     def test_validacion_del_json_duplicado(self):
         with self.assertRaises(ValueError):
             v.sin_duplicados([("estado","rojo"), ("estado","verde")])

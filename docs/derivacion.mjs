@@ -5,7 +5,7 @@ import {fechaISO} from './tiempo.mjs';
 import {huella} from './fuente.mjs';
 
 const PROTOCOLO='lexleanrd.derivacion/1';
-const BASE='9413fadfc5b9b31db2401394d1bf94a93086c4243f1f3778f6612e1a0eea2e02';
+const BASE='611e59666939d60cbbe571ae116df28465626d51f3bfd834b75372d73d16476b';
 const CLAVE=['jurisdiccion','version','acto','sujeto','momento','proposicion'];
 const REVISION=['identidad','competencia','vigencia','alcance','supuesto','prioridad'];
 const SALIDAS=['afirmada','negada','sinDato','conflicto'];

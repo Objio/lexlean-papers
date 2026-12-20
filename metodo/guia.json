@@ -1,37 +1,534 @@
 [
-  {"id":"P1.1","paper":"P1","seccion":1,"titulo":"Un caso en el que todas las pruebas disponibles engañan","pregunta":"¿Puede una fórmula equivocada superar millones de pruebas?","ejemplo":"Una regla acepta al menos cinco votos y otra exige más de cinco. Ambas coinciden con cuatro y con seis, pero discrepan con cinco.","explicacion":"Si la prueba nunca incluye la frontera, aumentar la muestra no revela esa diferencia. Una demostración puede conservar con exactitud la fórmula equivocada.","premisas":["Se compara el mismo número entero de votos","La primera lectura se toma como referencia de trabajo"],"afirmacion":"El caso de cinco votos distingue los predicados propuestos.","limite":"El ejemplo no determina el órgano, el acto ni la regla aplicable a un caso real.","evidencia":"papers/P1.md","estado":"resultado_finito"},
-  {"id":"P1.2","paper":"P1","seccion":2,"titulo":"Pregunta, selección y método de lectura","pregunta":"¿Cómo comparar investigaciones que miden cosas diferentes?","ejemplo":"Una tasa de aciertos por celda fiscal y una comparación de penas por caso no comparten denominador.","explicacion":"La revisión examina catorce obras y compara qué evidencia aporta cada una. Las tasas de tareas distintas no se suman.","premisas":["La unidad bibliográfica es la obra","Las versiones de un mismo registro se agrupan"],"afirmacion":"La selección combina diez trabajos iniciales con cuatro adiciones dirigidas.","limite":"La revisión es narrativa y no mide el sesgo de selección ni el desacuerdo entre lectores independientes.","evidencia":"papers/P1.md","estado":"revision"},
-  {"id":"P1.3","paper":"P1","seccion":3,"titulo":"Evidencia por etapa","pregunta":"¿Qué cambia cuando se añade un comparador justo?","ejemplo":"En una fila tributaria del estudio citado, la traducción directa alcanza 95 % y dos métodos alternativos alcanzan 100 %.","explicacion":"El comparador con realimentación cambia lo que puede atribuirse a la reparación localizada. La revisión separa traducción, demostración y contraste judicial.","premisas":["Las cifras corresponden a la fila y versión identificadas por el artículo","Los resultados son comunicados por los autores del estudio citado"],"afirmacion":"Esa comparación no permite atribuir una mejora marginal a la reparación localizada solo por el porcentaje final.","limite":"La observación no invalida otros análisis del estudio ni concilia sus unidades de formularios.","evidencia":"papers/P1.md","estado":"revision"},
-  {"id":"P1.4","paper":"P1","seccion":4,"titulo":"Resultados de la clasificación","pregunta":"¿Cuántos trabajos reúnen las tres pruebas buscadas?","ejemplo":"Una obra aporta evidencia de preservación por compilador y otra comparación judicial directa en escenarios ficticios.","explicacion":"Las catorce obras se codifican en tres dimensiones. Las filas comparten obras y no representan 42 estudios independientes.","premisas":["Se aplica la rúbrica declarada a la selección de catorce obras","No observado indica ausencia en las secciones revisadas"],"afirmacion":"En este conjunto no se localizó una obra con evidencia directa en las tres dimensiones.","limite":"La segunda codificación fue realizada por el mismo agente que reunió las fichas y otra obra elegible podría cambiar la observación.","evidencia":"papers/P1.md","estado":"revision"},
-  {"id":"P1.5","paper":"P1","seccion":5,"titulo":"Una hipótesis refutable de cobertura","pregunta":"¿Un motor más detallado cubre más cuestiones sin elevar el riesgo?","ejemplo":"Una nueva excepción puede desactivar una respuesta que antes parecía segura. Excluir esa cuestión difícil inflaría la cobertura.","explicacion":"La medida propuesta divide las derivaciones completas revisadas externamente entre todas las cuestiones de la muestra original. Las abstenciones permanecen en el denominador.","premisas":["La muestra de cuestiones se obtiene antes de conocer la capacidad del motor","La revisión externa y el límite de errores graves se acuerdan por adelantado"],"afirmacion":"La hipótesis de mejora puede fallar por menor cobertura, errores graves o coste excesivo.","limite":"La proporción no se estima si la muestra está vacía y aquí no se presenta una evaluación externa realizada.","evidencia":"papers/P1.md","estado":"propuesta"},
-  {"id":"P1.6","paper":"P1","seccion":6,"titulo":"Consecuencias para el diseño de la serie","pregunta":"¿Cómo se pone a prueba una promesa tan amplia como impedir un error?","ejemplo":"Si una política admite una conclusión sin respaldar una excepción obligatoria, ese caso contradice la propiedad propuesta.","explicacion":"La serie divide el problema en fuente, preservación, controles de frontera y evaluación de motivaciones. Cada tramo necesita evidencia propia.","premisas":["La excepción se ha identificado como control obligatorio","El contraejemplo se refiere a la propiedad formulada"],"afirmacion":"Una admisión sin el respaldo exigido refutaría esa política concreta.","limite":"Superar el control no demuestra que se hayan identificado todas las excepciones jurídicas relevantes.","evidencia":"papers/P1.md","estado":"propuesta"},
-
-  {"id":"P2.1","paper":"P2","seccion":1,"titulo":"Pregunta y objetivos de refutación","pregunta":"¿Qué información debe conservarse para discutir una regla?","ejemplo":"Dos documentos pueden compartir un número sin ser la misma norma. Una remisión tampoco convierte automáticamente su destino en premisa necesaria.","explicacion":"El artículo plantea controles contra cuatro simplificaciones de identidad y relaciones. Cada una puede fallar con un testigo concreto.","premisas":["Se distinguen identidad documental, remisión y dependencia lógica","Los ensayos se interpretan dentro de las fichas estudiadas"],"afirmacion":"Las simplificaciones se pueden someter a refutación mediante pares, ternas y controles.","limite":"Las tasas exploratorias no estiman la frecuencia de errores en todo el ordenamiento.","evidencia":"papers/P2.md","estado":"propuesta"},
-  {"id":"P2.2","paper":"P2","seccion":2,"titulo":"Materiales y procedencia","pregunta":"¿Basta el número para encontrar el documento correcto?","ejemplo":"La ley y el decreto con número 107-13 son identidades diferentes. La versión de la ley estaba identificada y el objeto del decreto no se localizó en la búsqueda descrita.","explicacion":"La muestra contiene 22 identidades en once grupos y 21 versiones de objeto fijadas. Ninguna de esas 21 filas aportaba huella binaria del PDF.","premisas":["La identidad distingue tipo, número e identificador","La generación y la huella binaria cumplen funciones distintas"],"afirmacion":"La coincidencia numérica no permite sustituir un tipo documental por otro.","limite":"La ausencia en las claves examinadas no demuestra la inexistencia jurídica del decreto ni la integridad de los PDF.","evidencia":"papers/P2.md","estado":"resultado_finito"},
-  {"id":"P2.3","paper":"P2","seccion":3,"titulo":"Experimento con remisiones","pregunta":"¿Una cadena de remisiones convierte todos sus pasos en una sola regla?","ejemplo":"El recorrido 106 a 102 y luego a 101 enlaza disposiciones cuyas operaciones y plazos cumplen funciones distintas.","explicacion":"Entre 68 cadenas de dos pasos, 65 carecían de enlace directo en las fichas. Una remisión sirve para navegar y no acredita por sí sola una dependencia lógica.","premisas":["Los pares y ternas proceden de las 278 fichas inspeccionadas","Los recorridos distinguen fuente, edición y posición"],"afirmacion":"Los testigos contradicen la regla de añadir un enlace directo por cada cadena observada.","limite":"Los dos cálculos comparten una fuente que puede contener omisiones del extractor.","evidencia":"papers/P2.md","estado":"resultado_finito"},
-  {"id":"P2.4","paper":"P2","seccion":4,"titulo":"Anotar una interpretación discutible","pregunta":"¿Qué ocurre si no sabemos si existe una excepción legal?","ejemplo":"Hay un procedimiento pertinente y una persona interesada, pero la excepción aplicable permanece desconocida.","explicacion":"En la fórmula propuesta, esa incógnita deja abierta la condición de examen. No equivale a afirmar que se omitió la audiencia.","premisas":["La lectura propuesta combina un procedimiento, una persona interesada y ausencia de excepción","La situación de la excepción no está acreditada"],"afirmacion":"Una excepción desconocida impide determinar el apoyo de esa vía.","limite":"La fórmula no demuestra el vicio, la nulidad ni las consecuencias del acto.","evidencia":"papers/P2.md","estado":"propuesta"},
-  {"id":"P2.5","paper":"P2","seccion":5,"titulo":"Protocolo de revisión y criterios de fallo","pregunta":"¿Cómo detectar lo que un extractor nunca propuso?","ejemplo":"Dos anotadores revisan por separado un artículo sin remisiones detectadas y comparan sus lecturas.","explicacion":"El protocolo incluye unidades sin alertas y conserva desacuerdos antes de adjudicarlos. Así se puede investigar una omisión, no solo evaluar candidatos visibles.","premisas":["Los anotadores reciben el mismo bloque y la misma edición","La muestra incluye artículos sin remisiones detectadas"],"afirmacion":"Una muestra limitada a propuestas del extractor no permite estimar su sensibilidad a omisiones.","limite":"El protocolo se propone para una revisión futura y no acredita que esta ya se haya realizado.","evidencia":"papers/P2.md","estado":"protocolo"},
-  {"id":"P2.6","paper":"P2","seccion":6,"titulo":"Límites y réplica","pregunta":"¿Una visualización bonita demuestra que el mapa jurídico es correcto?","ejemplo":"Un explorador puede mostrar caminos desde el artículo 106 aunque no certifique las relaciones que dibuja.","explicacion":"La réplica permite inspeccionar recorridos y sus condiciones temporales. El revisor debe poder señalar la fuente o premisa discutida y seguir sus efectos.","premisas":["Se reproduce la revisión y la consulta documentadas","La visualización utiliza el grafo disponible"],"afirmacion":"Los controles permiten impugnar simplificaciones concretas de identidad y recorrido.","limite":"La muestra no estima la corrección del mapa en todo el ordenamiento y la interfaz no certifica el grafo.","evidencia":"papers/P2.md","estado":"resultado_finito"},
-
-  {"id":"P3.1","paper":"P3","seccion":1,"titulo":"Objetos de la prueba","pregunta":"¿Demostrar el compilador demuestra también que la regla es correcta?","ejemplo":"Una regla sobre audiencia puede estar mal elegida aunque el programa conserve perfectamente su fórmula.","explicacion":"El artículo separa preservación formal, concordancia en casos enumerados y política de admisión. Cada afirmación tiene un dominio propio.","premisas":["La interpretación propuesta entra en la máquina antes de su evaluación","La prueba se refiere al lenguaje formal definido"],"afirmacion":"La fidelidad de la lectura jurídica no se deduce de preservar su expresión formal.","limite":"La demostración no acredita la fuente, los hechos ni la exhaustividad de las condiciones.","evidencia":"papers/P3.md","estado":"prueba_formal"},
-  {"id":"P3.2","paper":"P3","seccion":2,"titulo":"Lenguaje y ejecución","pregunta":"¿Es lo mismo una premisa desconocida que un programa roto?","ejemplo":"Si una condición es afirmativa y su excepción desconocida, la conjunción queda desconocida. Una conjunción sin operandos produce un fallo de pila.","explicacion":"El lenguaje usa tres valores y el programa ejecuta instrucciones sobre una pila. Un resultado desconocido es distinto de la ausencia de resultado por error estructural.","premisas":["La expresión utiliza átomos, negación, conjunción o disyunción","La excepción desconocida se representa sin convertirla en falsa"],"afirmacion":"El evaluador distingue información insuficiente de una ejecución mal formada.","limite":"La tabla lógica no decide si la relación entre condiciones refleja correctamente el derecho.","evidencia":"papers/P3.md","estado":"prueba_formal"},
-  {"id":"P3.3","paper":"P3","seccion":3,"titulo":"Demostración y frontera de confianza","pregunta":"¿Qué conserva exactamente la prueba de Lean?","ejemplo":"Al evaluar una expresión compilada, la pila recibe el mismo valor que produce la semántica declarativa. Esto vale incluso con una continuación arbitraria.","explicacion":"La propiedad se demuestra por inducción para los términos y valoraciones del modelo. Una política cerrada impide la elegibilidad cuando falta uno de sus seis controles.","premisas":["Se usa el lenguaje y la semántica definidos en Lean","Los controles pertenecen al conjunto cerrado seleccionado"],"afirmacion":"La compilación preserva la evaluación del modelo y un control no acreditado bloquea la elegibilidad definida.","limite":"La prueba no garantiza que los seis controles sean exhaustivos ni que sus acreditaciones sean verdaderas.","evidencia":"papers/P3.md","estado":"prueba_formal"},
-  {"id":"P3.4","paper":"P3","seccion":4,"titulo":"Contraste con la implementación ejecutable","pregunta":"¿Coinciden Python y Lean en los perfiles ensayados?","ejemplo":"Nueve perfiles generan 111 valoraciones trivalentes. Cada una tiene un objetivo para la expresión y otro para las instrucciones.","explicacion":"La enumeración registra nueve apoyos condicionales, 71 bloqueos y 31 resultados abiertos. Los controles negativos intentan romper propiedades concretas.","premisas":["Se usan los perfiles y el orden de premisas fijados en la revisión","Los objetivos pertenecen a las valoraciones enumeradas"],"afirmacion":"Se comprobaron dos objetivos por cada una de las 111 valoraciones y se rechazaron seis objetivos falsos dirigidos.","limite":"Las 222 igualdades no son expedientes independientes ni una prueba universal del ejecutable Python.","evidencia":"papers/P3.md","estado":"resultado_finito"},
-  {"id":"P3.5","paper":"P3","seccion":5,"titulo":"Un recibo, dos formas de lectura","pregunta":"¿Qué significa que un recibo dé apoyo a una garantía?","ejemplo":"En el perfil 69.10, marcar una actuación como judicial o administrativa produce apoyo condicionado para examinar el debido proceso.","explicacion":"La prosa y los objetivos Lean parten del mismo recibo. El sistema mantiene la decisión jurídica en abstención.","premisas":["Se usa la lectura de demostración del artículo 69.10","La premisa de actuación judicial o administrativa se fija como afirmativa"],"afirmacion":"El recibo genera objetivos formales y una explicación de apoyo condicionado.","limite":"No prueba una violación, una nulidad ni un remedio y no incorpora un certificado de instancia.","evidencia":"papers/P3.md","estado":"prueba_formal"},
-  {"id":"P3.6","paper":"P3","seccion":6,"titulo":"Límites de la demostración y propuesta de réplica","pregunta":"¿Qué debe revisar otro equipo antes de confiar en el resultado?","ejemplo":"Una fecha que identifica una edición puede estar presente mientras su fecha de vigencia sigue sin determinarse.","explicacion":"La réplica fija una revisión, comprueba tipos y controles negativos, y altera premisas para observar el recibo. La interpretación y los hechos necesitan examen separado.","premisas":["Se fija la revisión y versión de Lean indicadas","Los controles y dependencias se inspeccionan junto con los resultados"],"afirmacion":"Una desigualdad en el dominio enumerado obliga a investigar la máquina o el traductor.","limite":"La réplica propuesta no demuestra por sí sola fidelidad jurídica ni equivalencia universal del ejecutable.","evidencia":"papers/P3.md","estado":"protocolo"},
-
-  {"id":"P4.1","paper":"P4","seccion":1,"titulo":"Diseño del contraste","pregunta":"¿Cómo saber si una simplificación cambia una decisión?","ejemplo":"Se comparan dos predicados sobre las mismas entradas y se busca una donde difieran.","explicacion":"Una discrepancia refuta su equivalencia dentro del dominio ensayado. Elegir la lectura jurídicamente pertinente exige evidencia adicional.","premisas":["Las funciones se evalúan sobre el mismo dominio finito","Las condiciones de cada predicado están explícitas"],"afirmacion":"Un solo testigo válido basta para refutar la equivalencia universal dentro del dominio.","limite":"Los ensayos son réplicas internas o análisis secundarios y no se reservaron a ciegas.","evidencia":"papers/P4.md","estado":"resultado_finito"},
-  {"id":"P4.2","paper":"P4","seccion":2,"titulo":"Presencia, mayoría y fase de la votación","pregunta":"¿Una votación unánime siempre cumple el quórum?","ejemplo":"Con 32 miembros, 16 presentes y 16 votos favorables hay unanimidad entre presentes, pero no se cumple el quórum modelado.","explicacion":"El contraste separa presencia y umbral de votos. También distingue dos tercios exactos de una mayoría estrictamente superior.","premisas":["La base de miembros y la fase se fijan según el modelo","No se modelan controversias sobre vacantes o miembros hábiles"],"afirmacion":"En el dominio enumerado, suprimir el quórum acepta 591 ternas adicionales bajo el umbral estricto.","limite":"El recuento no decide la versión parlamentaria aplicable a un acto concreto.","evidencia":"papers/P4.md","estado":"resultado_finito"},
-  {"id":"P4.3","paper":"P4","seccion":3,"titulo":"Una excepción cambia de alcance","pregunta":"¿Un desempate vale igual con seis que con ocho integrantes presentes?","ejemplo":"Con seis presentes, empate tres a tres y presidencia favorable, las dos reglas experimentales de desempate discrepan.","explicacion":"Las 210 asignaciones diferentes corresponden a esa configuración de segunda convocatoria. La identidad de quien preside influye en el resultado.","premisas":["Se modelan ocho integrantes y dos convocatorias","No se simulan abstenciones de presentes, recusaciones ni irregularidades"],"afirmacion":"Los dos predicados de desempate difieren en 210 perfiles del dominio fijado.","limite":"Las 210 asignaciones no son 210 conflictos jurídicos independientes ni resuelven la interpretación de la ley.","evidencia":"papers/P4.md","estado":"resultado_finito"},
-  {"id":"P4.4","paper":"P4","seccion":4,"titulo":"Dos vías administrativas y dos fechas","pregunta":"¿Qué se pierde al borrar una vía o adelantar una fecha?","ejemplo":"Una vía de actuación puede fallar por falta de notificación mientras otra se activa por un incumplimiento modelado.","explicacion":"En el modelo de competencia, añadir la segunda vía cambia 434 de 768 perfiles. Otro contraste distingue promulgación y eficacia del régimen estudiado.","premisas":["Se aceptan las hipótesis de titularidad, delegación y ámbito del modelo","La fecha y la etapa se mantienen separadas"],"afirmacion":"Suprimir una ruta o cambiar el evento temporal altera resultados en los dominios enumerados.","limite":"Un disparador modelado no valida el acto posterior ni determina el alcance de un precedente.","evidencia":"papers/P4.md","estado":"resultado_finito"},
-  {"id":"P4.5","paper":"P4","seccion":5,"titulo":"Repetibilidad y estrés del programa","pregunta":"¿Se sostuvo la mejora inicial con seis hilos?","ejemplo":"Una primera comparación pareció favorecer seis hilos. Un seguimiento con orden alternado obtuvo medianas que favorecieron un hilo en ambos órdenes.","explicacion":"Las 24 mediciones posteriores conservaron la huella de salida. Once de doce parejas mostraron menor rendimiento con seis hilos.","premisas":["Se comparan las 12 parejas del seguimiento en la estación descrita","El cociente se calcula por pareja con la misma carga"],"afirmacion":"La ventaja inicial no se reprodujo en las medianas de ninguno de los dos órdenes.","limite":"La medición local no establece que el orden explique el cambio ni mide productividad humana o latencia de servicio.","evidencia":"papers/P4.md","estado":"resultado_finito"},
-  {"id":"P4.6","paper":"P4","seccion":6,"titulo":"Discusión y criterio de refutación","pregunta":"¿Cómo puede otra persona impugnar un resultado?","ejemplo":"Un revisor puede enumerar otra vez las configuraciones de desempate o proponer una excepción jurídica omitida.","explicacion":"Una cuenta incompatible cuestiona la aritmética. Una interpretación institucional distinta cuestiona el modelo jurídico y exige conservar ambas lecturas.","premisas":["Se mantiene el dominio declarado para contrastar recuentos","Las tablas jurídicas se contrastan con sus fuentes"],"afirmacion":"Los desacuerdos de implementación y de interpretación requieren pruebas diferentes.","limite":"Promediar salidas de programas no resuelve una controversia jurídica.","evidencia":"papers/P4.md","estado":"protocolo"},
-
-  {"id":"P5.1","paper":"P5","seccion":1,"titulo":"Una hipótesis que se pueda perder","pregunta":"¿Una respuesta indistinguible de la humana es necesariamente mejor?","ejemplo":"Una motivación vaga puede ocultar su origen y dejar sin responder un agravio decisivo.","explicacion":"El protocolo separa calidad, cobertura, riesgo crítico e identificación del origen. Cada hipótesis puede fallar por una razón distinta.","premisas":["La población, las cuestiones y la fecha de corte se fijarán antes del estudio","La comparación igualará información admisible y presupuesto"],"afirmacion":"La indistinguibilidad propuesta no equivale a superioridad de las razones.","limite":"No se presentan resultados de un estudio real con jueces o juristas participantes.","evidencia":"papers/P5.md","estado":"protocolo"},
-  {"id":"P5.2","paper":"P5","seccion":2,"titulo":"Reconstruir el expediente a su tiempo","pregunta":"¿Cómo evitar que el sistema vea el futuro de un caso?","ejemplo":"Para una apelación se puede usar la decisión inferior disponible, pero se oculta el fallo de apelación que se pretende estudiar.","explicacion":"La propuesta separa familias completas y registra cuándo ocurrió, se produjo y estuvo disponible cada dato. Un custodio independiente mantendría ocultos los desenlaces.","premisas":["El marco muestral se fija antes de conocer la capacidad del motor","La disponibilidad histórica debe acreditarse por separado"],"afirmacion":"Una fecha de consulta posterior no demuestra que la información estuviera disponible en el corte.","limite":"Los servicios públicos descritos no acreditan acceso a los escritos, pruebas o instantánea que tuvo el juez.","evidencia":"papers/P5.md","estado":"protocolo"},
-  {"id":"P5.3","paper":"P5","seccion":3,"titulo":"Qué recibe cada revisor","pregunta":"¿Quién revisa la prueba y quién juzga la calidad de las razones?","ejemplo":"Un panel técnico examina las dependencias formales. Otro valora textos con atribución oculta y presentación comparable.","explicacion":"Dos juristas puntuarían siete dimensiones y registrarían por separado errores críticos. La abstención y la cobertura también se evaluarían.","premisas":["La prosa y la representación formal usan las mismas premisas","Los criterios y transformaciones se fijan antes de puntuar"],"afirmacion":"Una puntuación global alta no elimina una referencia inventada o una defensa decisiva omitida.","limite":"La rúbrica y sus márgenes requieren validación y el estudio aún no se ha ejecutado.","evidencia":"papers/P5.md","estado":"protocolo"},
-  {"id":"P5.4","paper":"P5","seccion":4,"titulo":"Ensayo del flujo de evaluación","pregunta":"¿Por qué no se dividen todas las coincidencias entre las mismas respuestas?","ejemplo":"En dos controversias inventadas hubo 11 respuestas para 12 objetivos y diez coincidencias entre las respuestas.","explicacion":"La cobertura es 11 de 12 y la coincidencia entre respuestas es diez de once. Sobre el programa completo la coincidencia es diez de doce.","premisas":["El ejemplo tiene doce objetivos sintéticos","Una respuesta queda abierta por una premisa desconocida"],"afirmacion":"Los tres denominadores describen aspectos distintos del flujo de demostración.","limite":"Estas fracciones no estiman el desempeño del sistema en expedientes reales y la custodia independiente sigue pendiente.","evidencia":"papers/P5.md","estado":"resultado_finito"},
-  {"id":"P5.5","paper":"P5","seccion":5,"titulo":"¿Podría identificarse el origen?","pregunta":"¿No detectar una diferencia demuestra que nadie reconoce al autor?","ejemplo":"El diseño explora si la probabilidad de identificar el origen cae dentro de un margen ilustrativo entre 0,40 y 0,60.","explicacion":"Tras un resultado adverso se ajustó un crítico y se validó con semillas reservadas. Las seis fronteras simuladas cumplieron el criterio, pero la potencia central quedó por debajo de la meta.","premisas":["El margen y los escenarios son ilustrativos","La validación usa el crítico fijado antes de sus semillas"],"afirmacion":"El diseño ensayado no aporta potencia suficiente para el 90 % propuesto en los tres escenarios centrales.","limite":"El control se limita a las fronteras y al generador simulados y no demuestra indistinguibilidad real.","evidencia":"papers/P5.md","estado":"resultado_finito"},
-  {"id":"P5.6","paper":"P5","seccion":6,"titulo":"Por qué añadir expedientes puede no bastar","pregunta":"¿Más familias compensan tener siempre los mismos pocos lectores?","ejemplo":"Si cada lector conserva un efecto propio al evaluar muchas familias, ese componente sigue afectando la media.","explicacion":"El análisis deriva un límite de varianza con lectores y cuestiones fijos. Las cifras de planificación son aproximaciones para identificar el origen.","premisas":["El diseño cruzado y sus supuestos de correlación se mantienen","La aproximación de planificación trata el error estándar como conocido"],"afirmacion":"Con doce lectores, aumentar familias no elimina el componente de variación atribuible al lector en el modelo.","limite":"Los mínimos orientativos no son recomendaciones de reclutamiento ni calculan potencia para calidad o errores graves.","evidencia":"papers/P5.md","estado":"resultado_finito"},
-  {"id":"P5.7","paper":"P5","seccion":7,"titulo":"Condiciones para una conclusión defendible","pregunta":"¿Qué falta antes de comparar el sistema con una motivación judicial?","ejemplo":"Una muestra autorizada debe permitir reconstruir qué información estaba disponible en cada actuación y quién custodió los desenlaces.","explicacion":"El siguiente paso propuesto incluye revisión jurídica independiente, tratamiento de pérdidas y un plan fijado antes de abrir la muestra confirmatoria.","premisas":["Se cuenta con autorización y reconstrucción temporal suficiente","Los márgenes y el tamaño se fijan antes del estudio confirmatorio"],"afirmacion":"La superioridad frente a jueces y la indistinguibilidad siguen sin demostrarse.","limite":"El protocolo continúa en revisión y no hubo evaluación de personas ni intervención en procesos judiciales.","evidencia":"papers/P5.md","estado":"protocolo"}
+  {
+    "id": "P1.1",
+    "paper": "P1",
+    "seccion": 1,
+    "titulo": "Un caso en el que todas las pruebas disponibles engañan",
+    "pregunta": "¿Puede una fórmula equivocada superar millones de pruebas?",
+    "ejemplo": "Una regla acepta al menos cinco votos y otra exige más de cinco. Ambas coinciden con cuatro y con seis, pero discrepan con cinco.",
+    "explicacion": "Si la prueba nunca incluye la frontera, aumentar la muestra no revela esa diferencia. Una demostración puede conservar con exactitud la fórmula equivocada.",
+    "premisas": [
+      "Se compara el mismo número entero de votos",
+      "La primera lectura se toma como referencia de trabajo"
+    ],
+    "afirmacion": "El caso de cinco votos distingue los predicados propuestos.",
+    "limite": "El ejemplo no determina el órgano, el acto ni la regla aplicable a un caso real.",
+    "evidencia": "papers/P1.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P1.2",
+    "paper": "P1",
+    "seccion": 2,
+    "titulo": "Pregunta, selección y método de lectura",
+    "pregunta": "¿Cómo comparar investigaciones que miden cosas diferentes?",
+    "ejemplo": "Una tasa de aciertos por celda fiscal y una comparación de penas por caso no comparten denominador.",
+    "explicacion": "La revisión examina catorce obras y compara qué evidencia aporta cada una. Las tasas de tareas distintas no se suman.",
+    "premisas": [
+      "La unidad bibliográfica es la obra",
+      "Las versiones de un mismo registro se agrupan"
+    ],
+    "afirmacion": "La selección combina diez trabajos iniciales con cuatro adiciones dirigidas.",
+    "limite": "La revisión es narrativa y no mide el sesgo de selección ni el desacuerdo entre lectores independientes.",
+    "evidencia": "papers/P1.md",
+    "estado": "revision"
+  },
+  {
+    "id": "P1.3",
+    "paper": "P1",
+    "seccion": 3,
+    "titulo": "Evidencia por etapa",
+    "pregunta": "¿Qué cambia cuando se añade un comparador justo?",
+    "ejemplo": "En una fila tributaria del estudio citado, la traducción directa alcanza 95 % y dos métodos alternativos alcanzan 100 %.",
+    "explicacion": "El comparador con realimentación cambia lo que puede atribuirse a la reparación localizada. La revisión separa traducción, demostración y contraste judicial.",
+    "premisas": [
+      "Las cifras corresponden a la fila y versión identificadas por el artículo",
+      "Los resultados son comunicados por los autores del estudio citado"
+    ],
+    "afirmacion": "Esa comparación no permite atribuir una mejora marginal a la reparación localizada solo por el porcentaje final.",
+    "limite": "La observación no invalida otros análisis del estudio ni concilia sus unidades de formularios.",
+    "evidencia": "papers/P1.md",
+    "estado": "revision"
+  },
+  {
+    "id": "P1.4",
+    "paper": "P1",
+    "seccion": 4,
+    "titulo": "Resultados de la clasificación",
+    "pregunta": "¿Cuántos trabajos reúnen las tres pruebas buscadas?",
+    "ejemplo": "Una obra aporta evidencia de preservación por compilador y otra comparación judicial directa en escenarios ficticios.",
+    "explicacion": "Las catorce obras se codifican en tres dimensiones. Las filas comparten obras y no representan 42 estudios independientes.",
+    "premisas": [
+      "Se aplica la rúbrica declarada a la selección de catorce obras",
+      "No observado indica ausencia en las secciones revisadas"
+    ],
+    "afirmacion": "En este conjunto no se localizó una obra con evidencia directa en las tres dimensiones.",
+    "limite": "La segunda codificación fue realizada por el mismo agente que reunió las fichas y otra obra elegible podría cambiar la observación.",
+    "evidencia": "papers/P1.md",
+    "estado": "revision"
+  },
+  {
+    "id": "P1.5",
+    "paper": "P1",
+    "seccion": 5,
+    "titulo": "Una hipótesis refutable de cobertura",
+    "pregunta": "¿Un motor más detallado cubre más cuestiones sin elevar el riesgo?",
+    "ejemplo": "Una nueva excepción puede desactivar una respuesta que antes parecía segura. Excluir esa cuestión difícil inflaría la cobertura.",
+    "explicacion": "La medida propuesta divide las derivaciones completas revisadas externamente entre todas las cuestiones de la muestra original. Las abstenciones permanecen en el denominador.",
+    "premisas": [
+      "La muestra de cuestiones se obtiene antes de conocer la capacidad del motor",
+      "La revisión externa y el límite de errores graves se acuerdan por adelantado"
+    ],
+    "afirmacion": "La hipótesis de mejora puede fallar por menor cobertura, errores graves o coste excesivo.",
+    "limite": "La proporción no se estima si la muestra está vacía y aquí no se presenta una evaluación externa realizada.",
+    "evidencia": "papers/P1.md",
+    "estado": "propuesta"
+  },
+  {
+    "id": "P1.6",
+    "paper": "P1",
+    "seccion": 6,
+    "titulo": "Consecuencias para el diseño de la serie",
+    "pregunta": "¿Cómo se pone a prueba una promesa tan amplia como impedir un error?",
+    "ejemplo": "Una IA recupera el texto de un umbral y propone exigir seis votos donde bastan cinco. El caso con cinco es decisivo.",
+    "explicacion": "Se distinguen la recuperación de la fuente, el ajuste de la traducción y la implicación. Incluso el acuerdo en todos los resultados puede ocultar activaciones distintas.",
+    "premisas": [
+      "La excepción se ha identificado como control obligatorio",
+      "El contraejemplo se refiere a la propiedad formulada"
+    ],
+    "afirmacion": "Una admisión sin el respaldo exigido refutaría esa política concreta.",
+    "limite": "La verificación depende de la formulación y del expediente. Las dos fuentes adicionales de contexto quedan fuera del recuento original de catorce obras.",
+    "evidencia": "papers/P1.md",
+    "estado": "propuesta"
+  },
+  {
+    "id": "P2.1",
+    "paper": "P2",
+    "seccion": 1,
+    "titulo": "Pregunta y objetivos de refutación",
+    "pregunta": "¿Qué información debe conservarse para discutir una regla?",
+    "ejemplo": "Dos documentos pueden compartir un número sin ser la misma norma. Una remisión tampoco convierte automáticamente su destino en premisa necesaria.",
+    "explicacion": "El artículo plantea controles contra cuatro simplificaciones de identidad y relaciones. Cada una puede fallar con un testigo concreto.",
+    "premisas": [
+      "Se distinguen identidad documental, remisión y dependencia lógica",
+      "Los ensayos se interpretan dentro de las fichas estudiadas"
+    ],
+    "afirmacion": "Las simplificaciones se pueden someter a refutación mediante pares, ternas y controles.",
+    "limite": "Las tasas exploratorias no estiman la frecuencia de errores en todo el ordenamiento.",
+    "evidencia": "papers/P2.md",
+    "estado": "propuesta"
+  },
+  {
+    "id": "P2.2",
+    "paper": "P2",
+    "seccion": 2,
+    "titulo": "Materiales y procedencia",
+    "pregunta": "¿Basta el número para encontrar el documento correcto?",
+    "ejemplo": "La ley y el decreto con número 107-13 son identidades diferentes. La versión de la ley estaba identificada y el objeto del decreto no se localizó en la búsqueda descrita.",
+    "explicacion": "La muestra contiene 22 identidades en once grupos y 21 versiones de objeto fijadas. Ninguna de esas 21 filas aportaba huella binaria del PDF.",
+    "premisas": [
+      "La identidad distingue tipo, número e identificador",
+      "La generación y la huella binaria cumplen funciones distintas"
+    ],
+    "afirmacion": "La coincidencia numérica no permite sustituir un tipo documental por otro.",
+    "limite": "La ausencia en las claves examinadas no demuestra la inexistencia jurídica del decreto ni la integridad de los PDF.",
+    "evidencia": "papers/P2.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P2.3",
+    "paper": "P2",
+    "seccion": 3,
+    "titulo": "Experimento con remisiones",
+    "pregunta": "¿Una cadena de remisiones convierte todos sus pasos en una sola regla?",
+    "ejemplo": "El recorrido 106 a 102 y luego a 101 enlaza disposiciones cuyas operaciones y plazos cumplen funciones distintas.",
+    "explicacion": "Entre 68 cadenas de dos pasos, 65 carecían de enlace directo en las fichas. Una remisión sirve para navegar y no acredita por sí sola una dependencia lógica.",
+    "premisas": [
+      "Los pares y ternas proceden de las 278 fichas inspeccionadas",
+      "Los recorridos distinguen fuente, edición y posición"
+    ],
+    "afirmacion": "Los testigos contradicen la regla de añadir un enlace directo por cada cadena observada.",
+    "limite": "Los dos cálculos comparten una fuente que puede contener omisiones del extractor.",
+    "evidencia": "papers/P2.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P2.4",
+    "paper": "P2",
+    "seccion": 4,
+    "titulo": "Anotar una interpretación discutible",
+    "pregunta": "¿Qué ocurre si no sabemos si existe una excepción legal?",
+    "ejemplo": "E1 y E3 apoyan el aviso. E2 lo impugna. La valoración ficticia examina la objeción y declara el aviso probado.",
+    "explicacion": "La autoridad de las normas procede del marco jurídico elegido. Se cotejan seis campos antes de hablar de oposición. El respaldo documental usa dos signos y permite conservar el conflicto.",
+    "premisas": [
+      "La jurisdicción, la edición del marco, el acto, el sujeto, la fecha y la proposición son comparables",
+      "Se distinguen admisibilidad, valoración y regla aplicable"
+    ],
+    "afirmacion": "Una controversia probatoria y una oposición entre normas son preguntas diferentes. El expediente conserva las piezas aunque una valoración favorezca una lectura.",
+    "limite": "Mencionar una objeción en la motivación no garantiza que se haya respondido de forma suficiente. La validez jurídica de cada lectura sigue en revisión.",
+    "evidencia": "papers/P2.md",
+    "estado": "propuesta"
+  },
+  {
+    "id": "P2.5",
+    "paper": "P2",
+    "seccion": 5,
+    "titulo": "Protocolo de revisión y criterios de fallo",
+    "pregunta": "¿Cómo detectar lo que un extractor nunca propuso?",
+    "ejemplo": "Dos anotadores revisan por separado un artículo sin remisiones detectadas y comparan sus lecturas.",
+    "explicacion": "El protocolo incluye unidades sin alertas y conserva desacuerdos antes de adjudicarlos. Así se puede investigar una omisión, no solo evaluar candidatos visibles.",
+    "premisas": [
+      "Los anotadores reciben el mismo bloque y la misma edición",
+      "La muestra incluye artículos sin remisiones detectadas"
+    ],
+    "afirmacion": "Una muestra limitada a propuestas del extractor no permite estimar su sensibilidad a omisiones.",
+    "limite": "El protocolo se propone para una revisión futura y no acredita que esta ya se haya realizado.",
+    "evidencia": "papers/P2.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P2.6",
+    "paper": "P2",
+    "seccion": 6,
+    "titulo": "Límites y réplica",
+    "pregunta": "¿Una visualización bonita demuestra que el mapa jurídico es correcto?",
+    "ejemplo": "Un explorador puede mostrar caminos desde el artículo 106 aunque no certifique las relaciones que dibuja.",
+    "explicacion": "La réplica permite inspeccionar recorridos y sus condiciones temporales. El revisor debe poder señalar la fuente o premisa discutida y seguir sus efectos.",
+    "premisas": [
+      "Se reproduce la revisión y la consulta documentadas",
+      "La visualización utiliza el grafo disponible"
+    ],
+    "afirmacion": "Los controles permiten impugnar simplificaciones concretas de identidad y recorrido.",
+    "limite": "La muestra no estima la corrección del mapa en todo el ordenamiento y la interfaz no certifica el grafo.",
+    "evidencia": "papers/P2.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P3.1",
+    "paper": "P3",
+    "seccion": 1,
+    "titulo": "Objetos de la prueba",
+    "pregunta": "¿Demostrar el compilador demuestra también que la regla es correcta?",
+    "ejemplo": "Una regla sobre audiencia puede estar mal elegida aunque el programa conserve perfectamente su fórmula.",
+    "explicacion": "El artículo separa preservación formal, concordancia en casos enumerados y política de admisión. Cada afirmación tiene un dominio propio.",
+    "premisas": [
+      "La interpretación propuesta entra en la máquina antes de su evaluación",
+      "La prueba se refiere al lenguaje formal definido"
+    ],
+    "afirmacion": "La fidelidad de la lectura jurídica no se deduce de preservar su expresión formal.",
+    "limite": "La demostración no acredita la fuente, los hechos ni la exhaustividad de las condiciones.",
+    "evidencia": "papers/P3.md",
+    "estado": "prueba_formal"
+  },
+  {
+    "id": "P3.2",
+    "paper": "P3",
+    "seccion": 2,
+    "titulo": "Lenguaje y ejecución",
+    "pregunta": "¿Es lo mismo una premisa desconocida que un programa roto?",
+    "ejemplo": "Si una condición es afirmativa y su excepción desconocida, la conjunción queda desconocida. Una conjunción sin operandos produce un fallo de pila.",
+    "explicacion": "El lenguaje usa tres valores y el programa ejecuta instrucciones sobre una pila. Un resultado desconocido es distinto de la ausencia de resultado por error estructural.",
+    "premisas": [
+      "La expresión utiliza átomos, negación, conjunción o disyunción",
+      "La excepción desconocida se representa sin convertirla en falsa"
+    ],
+    "afirmacion": "El evaluador distingue información insuficiente de una ejecución mal formada.",
+    "limite": "La tabla lógica no decide si la relación entre condiciones refleja correctamente el derecho.",
+    "evidencia": "papers/P3.md",
+    "estado": "prueba_formal"
+  },
+  {
+    "id": "P3.3",
+    "paper": "P3",
+    "seccion": 3,
+    "titulo": "Demostración y frontera de confianza",
+    "pregunta": "¿Qué conserva exactamente la prueba de Lean?",
+    "ejemplo": "Al evaluar una expresión compilada, la pila recibe el mismo valor que produce la semántica declarativa. Esto vale incluso con una continuación arbitraria.",
+    "explicacion": "La propiedad se demuestra por inducción para los términos y valoraciones del modelo. Una política cerrada impide la elegibilidad cuando falta uno de sus seis controles.",
+    "premisas": [
+      "Se usa el lenguaje y la semántica definidos en Lean",
+      "Los controles pertenecen al conjunto cerrado seleccionado"
+    ],
+    "afirmacion": "La compilación preserva la evaluación del modelo y un control no acreditado bloquea la elegibilidad definida.",
+    "limite": "La prueba no garantiza que los seis controles sean exhaustivos ni que sus acreditaciones sean verdaderas.",
+    "evidencia": "papers/P3.md",
+    "estado": "prueba_formal"
+  },
+  {
+    "id": "P3.4",
+    "paper": "P3",
+    "seccion": 4,
+    "titulo": "Contraste con la implementación ejecutable",
+    "pregunta": "¿Coinciden Python y Lean en los perfiles ensayados?",
+    "ejemplo": "Nueve perfiles generan 111 valoraciones trivalentes. Cada una tiene un objetivo para la expresión y otro para las instrucciones.",
+    "explicacion": "La enumeración registra nueve apoyos condicionales, 71 bloqueos y 31 resultados abiertos. Los controles negativos intentan romper propiedades concretas.",
+    "premisas": [
+      "Se usan los perfiles y el orden de premisas fijados en la revisión",
+      "Los objetivos pertenecen a las valoraciones enumeradas"
+    ],
+    "afirmacion": "Se comprobaron dos objetivos por cada una de las 111 valoraciones y se rechazaron seis objetivos falsos dirigidos.",
+    "limite": "Las 222 igualdades no son expedientes independientes ni una prueba universal del ejecutable Python.",
+    "evidencia": "papers/P3.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P3.5",
+    "paper": "P3",
+    "seccion": 5,
+    "titulo": "Un recibo, dos formas de lectura",
+    "pregunta": "¿Qué significa que un recibo dé apoyo a una garantía?",
+    "ejemplo": "Con aviso y excepción refutada, una lectura desplaza el permiso y otra nunca lo activa. Las dos acaban prohibiendo.",
+    "explicacion": "La API trivalente conserva objetivos pendientes. Una segunda vía comprueba por separado el par de reglas, las activaciones, la prioridad y las inversiones de hechos. Para la misma función de salida, las mismas intervenciones y el mismo coste, coinciden también los mínimos.",
+    "premisas": [
+      "Las dos fórmulas se refieren a la misma clave contextual",
+      "La prioridad de la prohibición está fijada para el ejemplo",
+      "Se admiten solamente hechos binarios determinados"
+    ],
+    "afirmacion": "La salida bajo prioridad fija identifica la prohibición y solo identifica el permiso allí donde la prohibición no opera. El ejemplo inicial tiene trece proposiciones de instancia verificadas.",
+    "limite": "La abstracción y la traducción necesitan cotejo. El verificador de instancias no sustituye la evaluación jurídica ni formaliza automáticamente toda la ley.",
+    "evidencia": "papers/P3.md",
+    "estado": "prueba_formal"
+  },
+  {
+    "id": "P3.6",
+    "paper": "P3",
+    "seccion": 6,
+    "titulo": "Límites de la demostración y propuesta de réplica",
+    "pregunta": "¿Qué debe revisar otro equipo antes de confiar en el resultado?",
+    "ejemplo": "Una fecha que identifica una edición puede estar presente mientras su fecha de vigencia sigue sin determinarse.",
+    "explicacion": "La réplica fija una revisión, comprueba tipos y controles negativos, y altera premisas para observar el recibo. La interpretación y los hechos necesitan examen separado.",
+    "premisas": [
+      "Se fija la revisión y versión de Lean indicadas",
+      "Los controles y dependencias se inspeccionan junto con los resultados"
+    ],
+    "afirmacion": "Una desigualdad en el dominio enumerado obliga a investigar la máquina o el traductor.",
+    "limite": "La réplica propuesta no demuestra por sí sola fidelidad jurídica ni equivalencia universal del ejecutable.",
+    "evidencia": "papers/P3.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P4.1",
+    "paper": "P4",
+    "seccion": 1,
+    "titulo": "Diseño del contraste",
+    "pregunta": "¿Cómo saber si una simplificación cambia una decisión?",
+    "ejemplo": "Se comparan dos predicados sobre las mismas entradas y se busca una donde difieran.",
+    "explicacion": "Una discrepancia refuta su equivalencia dentro del dominio ensayado. Elegir la lectura jurídicamente pertinente exige evidencia adicional.",
+    "premisas": [
+      "Las funciones se evalúan sobre el mismo dominio finito",
+      "Las condiciones de cada predicado están explícitas"
+    ],
+    "afirmacion": "Un solo testigo válido basta para refutar la equivalencia universal dentro del dominio.",
+    "limite": "Los ensayos son réplicas internas o análisis secundarios y no se reservaron a ciegas.",
+    "evidencia": "papers/P4.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P4.2",
+    "paper": "P4",
+    "seccion": 2,
+    "titulo": "Presencia, mayoría y fase de la votación",
+    "pregunta": "¿Una votación unánime siempre cumple el quórum?",
+    "ejemplo": "Con 32 miembros, 16 presentes y 16 votos favorables hay unanimidad entre presentes, pero no se cumple el quórum modelado.",
+    "explicacion": "El contraste separa presencia y umbral de votos. También distingue dos tercios exactos de una mayoría estrictamente superior.",
+    "premisas": [
+      "La base de miembros y la fase se fijan según el modelo",
+      "No se modelan controversias sobre vacantes o miembros hábiles"
+    ],
+    "afirmacion": "En el dominio enumerado, suprimir el quórum acepta 591 ternas adicionales bajo el umbral estricto.",
+    "limite": "El recuento no decide la versión parlamentaria aplicable a un acto concreto.",
+    "evidencia": "papers/P4.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P4.3",
+    "paper": "P4",
+    "seccion": 3,
+    "titulo": "Una excepción cambia de alcance",
+    "pregunta": "¿Un desempate vale igual con seis que con ocho integrantes presentes?",
+    "ejemplo": "Dos actas registran un empate tres a tres. Si el voto de la presidencia cambia de signo a la vez que el de otra persona, los totales siguen iguales.",
+    "explicacion": "El modelo distingue 144 clases al observar el voto de quien preside y 88 al ocultarlo. Bajo la lectura amplia tres grupos de idéntica observación mezclan signos opuestos. Una decisión por grupo impone una pérdida mínima.",
+    "premisas": [
+      "La presidencia vota y los otros siete integrantes votan o faltan",
+      "Cada asignación y convocatoria pesan lo mismo",
+      "El programa responde solo a la convocatoria, la asistencia y el número de votos favorables"
+    ],
+    "afirmacion": "Dos predicados difieren en 210 perfiles. Con la lectura amplia y voto presidencial oculto hacen falta como mínimo 280 errores al responder siempre o 560 reservas para evitar todo error.",
+    "limite": "El ensayo mide la reproducción de reglas declaradas. Hay que identificar la designación concreta y justificar la lectura jurídica del desempate.",
+    "evidencia": "papers/P4.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P4.4",
+    "paper": "P4",
+    "seccion": 4,
+    "titulo": "Dos vías administrativas y dos fechas",
+    "pregunta": "¿Qué se pierde al borrar una vía o adelantar una fecha?",
+    "ejemplo": "Una vía de actuación puede fallar por falta de notificación mientras otra se activa por un incumplimiento modelado.",
+    "explicacion": "En el modelo de competencia, añadir la segunda vía cambia 434 de 768 perfiles. Otro contraste distingue promulgación y eficacia del régimen estudiado.",
+    "premisas": [
+      "Se aceptan las hipótesis de titularidad, delegación y ámbito del modelo",
+      "La fecha y la etapa se mantienen separadas"
+    ],
+    "afirmacion": "La segunda vía cambia 434 de 768 perfiles de competencia. Cambiar la fecha altera cuatro de seis etapas en cada contraste. El cálculo separado no encontró discrepancias en los 648 perfiles temporales.",
+    "limite": "Un disparador modelado no valida el acto posterior ni determina el alcance de un precedente.",
+    "evidencia": "papers/P4.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P4.5",
+    "paper": "P4",
+    "seccion": 5,
+    "titulo": "Repetibilidad y estrés del programa",
+    "pregunta": "¿Basta repetir un resultado para explicar qué lo produjo?",
+    "ejemplo": "Con tres hechos, ocho filas permiten contrastar 65.536 pares de funciones de activación. Las dos reglas del aviso son un ejemplo diferente con solo dos hechos.",
+    "explicacion": "El capítulo separa la repetición bajo carga del problema de identificación. Se agrupan las funciones por tablas de resultados y se contrasta la multiplicidad obtenida con una fórmula combinatoria.",
+    "premisas": [
+      "La prioridad fija favorece la prohibición",
+      "Para la identificación se consideran funciones binarias sin restricción sintáctica",
+      "El contraste por requisitos y excepciones usa un universo menor"
+    ],
+    "afirmacion": "La primera mejora de velocidad no se reprodujo. En el problema de identificación, 65.536 pares de funciones producen 6.561 tablas y 807.040 parejas indistinguibles por resultado. El contraste de requisitos abarca 7.212 valoraciones.",
+    "limite": "Son recuentos finitos de objetos matemáticos. No se estima exactitud judicial, causalidad ni velocidad de un servicio real.",
+    "evidencia": "papers/P4.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P4.6",
+    "paper": "P4",
+    "seccion": 6,
+    "titulo": "Discusión y criterio de refutación",
+    "pregunta": "¿Cómo puede otra persona impugnar un resultado?",
+    "ejemplo": "Un revisor puede enumerar otra vez las configuraciones de desempate o proponer una excepción jurídica omitida.",
+    "explicacion": "Una cuenta incompatible cuestiona la aritmética. Una interpretación institucional distinta cuestiona el modelo jurídico y exige conservar ambas lecturas.",
+    "premisas": [
+      "Se mantiene el dominio declarado para contrastar recuentos",
+      "Las tablas jurídicas se contrastan con sus fuentes"
+    ],
+    "afirmacion": "Los desacuerdos de implementación y de interpretación requieren pruebas diferentes.",
+    "limite": "Promediar salidas de programas no resuelve una controversia jurídica.",
+    "evidencia": "papers/P4.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P5.1",
+    "paper": "P5",
+    "seccion": 1,
+    "titulo": "Una hipótesis que se pueda perder",
+    "pregunta": "¿Una respuesta indistinguible de la humana es necesariamente mejor?",
+    "ejemplo": "Una motivación vaga puede ocultar su origen y dejar sin responder un agravio decisivo.",
+    "explicacion": "El protocolo separa calidad, cobertura, riesgo crítico e identificación del origen. Cada hipótesis puede fallar por una razón distinta.",
+    "premisas": [
+      "La población, las cuestiones y la fecha de corte se fijarán antes del estudio",
+      "La comparación igualará información admisible y presupuesto"
+    ],
+    "afirmacion": "La indistinguibilidad propuesta no equivale a superioridad de las razones.",
+    "limite": "No se presentan resultados de un estudio real con jueces o juristas participantes.",
+    "evidencia": "papers/P5.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P5.2",
+    "paper": "P5",
+    "seccion": 2,
+    "titulo": "Reconstruir el expediente a su tiempo",
+    "pregunta": "¿Cómo evitar que el sistema vea el futuro de un caso?",
+    "ejemplo": "Para una apelación se puede usar la decisión inferior disponible, pero se oculta el fallo de apelación que se pretende estudiar.",
+    "explicacion": "La propuesta separa familias completas y registra cuándo ocurrió, se produjo y estuvo disponible cada dato. Un custodio independiente mantendría ocultos los desenlaces.",
+    "premisas": [
+      "El marco muestral se fija antes de conocer la capacidad del motor",
+      "La disponibilidad histórica debe acreditarse por separado"
+    ],
+    "afirmacion": "Una fecha de consulta posterior no demuestra que la información estuviera disponible en el corte.",
+    "limite": "Los servicios públicos descritos no acreditan acceso a los escritos, pruebas o instantánea que tuvo el juez.",
+    "evidencia": "papers/P5.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P5.3",
+    "paper": "P5",
+    "seccion": 3,
+    "titulo": "Qué recibe cada revisor",
+    "pregunta": "¿Quién revisa la prueba y quién juzga la calidad de las razones?",
+    "ejemplo": "El mismo envío se prohíbe por desplazamiento del permiso o porque nunca llegó a activarse. Una de las dos explicaciones puede atribuir al texto un requisito inexistente.",
+    "explicacion": "Los revisores examinarían una lectura por cuestión y distinguirían fallo, regla, premisa, respuesta a la objeción y suficiencia del razonamiento. Las etiquetas de autoría quedan ocultas.",
+    "premisas": [
+      "Las manipulaciones deben conservar el fallo y variar la razón prevista",
+      "La familia procesal agrupa las decisiones relacionadas",
+      "Los textos se asignarán antes de conocer la respuesta de los lectores"
+    ],
+    "afirmacion": "El protocolo propone detectar fundamentos incompatibles con el expediente, registrar falsas alarmas y contar las abstenciones aparte.",
+    "limite": "Control propuesto. No se reclutaron juristas ni se estimó rendimiento humano. Este control queda fuera de la simulación original.",
+    "evidencia": "papers/P5.md",
+    "estado": "protocolo"
+  },
+  {
+    "id": "P5.4",
+    "paper": "P5",
+    "seccion": 4,
+    "titulo": "Ensayo del flujo de evaluación",
+    "pregunta": "¿Por qué no se dividen todas las coincidencias entre las mismas respuestas?",
+    "ejemplo": "En dos controversias inventadas hubo 11 respuestas para 12 objetivos y diez coincidencias entre las respuestas.",
+    "explicacion": "La cobertura es 11 de 12 y la coincidencia entre respuestas es diez de once. Sobre el programa completo la coincidencia es diez de doce.",
+    "premisas": [
+      "El ejemplo tiene doce objetivos sintéticos",
+      "Una respuesta queda abierta por una premisa desconocida"
+    ],
+    "afirmacion": "Las tres fracciones distinguen cobertura (11/12), coincidencia cuando se responde (10/11) y coincidencia total (10/12).",
+    "limite": "Estas fracciones no estiman el desempeño del sistema en expedientes reales y la custodia independiente sigue pendiente.",
+    "evidencia": "papers/P5.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P5.5",
+    "paper": "P5",
+    "seccion": 5,
+    "titulo": "¿Podría identificarse el origen?",
+    "pregunta": "¿No detectar una diferencia demuestra que nadie reconoce al autor?",
+    "ejemplo": "Con acierto fijado en 0,50 y mayor variación entre lectores, solo 730 de 20.000 estudios simulados declaran equivalencia.",
+    "explicacion": "Se recuperaron los tres resultados del piloto. Después se repitieron 60.000 simulaciones de ajuste y 180.000 de validación. Las dos salidas coincidieron byte por byte. Se contrastaron seis cotas de error mediante un segundo cálculo.",
+    "premisas": [
+      "El margen y los escenarios son ilustrativos",
+      "La validación usa el crítico fijado antes de sus semillas"
+    ],
+    "afirmacion": "Las seis cotas superiores se mantienen bajo el 5 %. Las potencias de 27,15 %, 3,65 % y 27,25 % están lejos del objetivo del 90 %.",
+    "limite": "El cálculo usa un generador sintético. Reproducir los resultados no valida una hipótesis sobre personas ni demuestra equivalencia del sistema con jueces.",
+    "evidencia": "papers/P5.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P5.6",
+    "paper": "P5",
+    "seccion": 6,
+    "titulo": "Por qué añadir expedientes puede no bastar",
+    "pregunta": "¿Más familias compensan tener siempre los mismos pocos lectores?",
+    "ejemplo": "Con 64 lectores simulados, dos mecanismos pierden cerca del 10 % de las lecturas. Uno produce 481 declaraciones de equivalencia en la frontera inferior y el otro 1.047, entre 20.000 experimentos por mecanismo.",
+    "explicacion": "Primero se calcula el límite de la varianza al repetir lectores. Después, en un estudio con 10.240 lecturas potenciales por experimento, se cambia qué respuestas se omiten sin alterar las respuestas latentes del par.",
+    "premisas": [
+      "La aproximación analítica supone conocido el error estándar",
+      "El seguimiento usa una varianza estimada y compara pérdidas aleatorias con pérdidas dependientes de la familia",
+      "Las nueve condiciones deben cumplirse a la vez"
+    ],
+    "afirmacion": "Doce lectores dejan un componente de variación aunque aumenten las familias. En el seguimiento se cumplieron ocho de nueve condiciones. La cota superior de 5,648 % con pérdida selectiva excede el límite del 5 %.",
+    "limite": "Se rechazó la selección de ese diseño. Falta conocer la distribución real de los abandonos y la calidad de las razones jurídicas.",
+    "evidencia": "papers/P5.md",
+    "estado": "resultado_finito"
+  },
+  {
+    "id": "P5.7",
+    "paper": "P5",
+    "seccion": 7,
+    "titulo": "Condiciones para una conclusión defendible",
+    "pregunta": "¿Qué falta antes de comparar el sistema con una motivación judicial?",
+    "ejemplo": "Una muestra autorizada debe permitir reconstruir qué información estaba disponible en cada actuación y quién custodió los desenlaces.",
+    "explicacion": "El siguiente paso propuesto incluye revisión jurídica independiente, tratamiento de pérdidas y un plan fijado antes de abrir la muestra confirmatoria.",
+    "premisas": [
+      "Se cuenta con autorización y reconstrucción temporal suficiente",
+      "Los márgenes y el tamaño se fijan antes del estudio confirmatorio"
+    ],
+    "afirmacion": "La superioridad frente a jueces y la indistinguibilidad siguen sin demostrarse.",
+    "limite": "El protocolo continúa en revisión y no hubo evaluación de personas ni intervención en procesos judiciales.",
+    "evidencia": "papers/P5.md",
+    "estado": "protocolo"
+  }
 ]

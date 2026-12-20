@@ -1,0 +1,49 @@
+#desempate{padding:48px 0 54px;scroll-margin-top:8px;border-top:1px solid var(--borde);margin-top:38px;overflow-wrap:anywhere}
+#desempate h2{font:normal clamp(30px,3.6vw,49px)/1.13 Georgia,serif;letter-spacing:-.03em;margin:.55rem 0}
+#desempate h3{font:normal clamp(21px,2vw,29px)/1.17 Georgia,serif;margin:12px 0 18px}
+.introduccion-consejo{max-width:74ch;font-size:1.08rem;color:var(--muted)}
+.ajustes-consejo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,.8fr);gap:18px;margin:24px 0}
+#desempate .ajustes-consejo label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font:bold .89rem/1.3 Arial,sans-serif;margin:0}
+.ajustes-consejo select{border:1px solid #9eb5ae;padding:11px 15px;background:#fff;border-radius:6px;height:49px;color:var(--tinta);max-width:100%;font:normal 1rem/1.3 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.columnas-consejo{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);border:1px solid var(--borde);box-shadow:var(--sombra);background:#fff;border-radius:12px;overflow:hidden}
+.sala-consejo,.coste-consejo{padding:clamp(21px,3vw,44px);min-width:0}
+.sala-consejo{background:#10383c;color:#fff}
+#desempate .sala-consejo .rotulo{color:#b4ead9}
+#votos-consejo{display:grid;list-style:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:26px 0;gap:10px}
+#votos-consejo li{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-height:76px;padding:7px 2px;border-radius:7px;border:1px solid transparent;font-size:.95rem;line-height:1.2}
+#votos-consejo span{font-size:.78rem;color:inherit}
+#votos-consejo [data-voto=si]{background:#bee6cc;color:#113d30}
+#votos-consejo [data-voto=no]{background:#f2c3b8;color:#663023}
+#votos-consejo [data-voto=ausente]{border:1px dashed #89aca9;color:#d4eae6}
+#votos-consejo .preside{outline:2px solid #ffe099;outline-offset:2px}
+#desempate .mandos-consejo label{display:flex;align-items:center;gap:9px;font-size:1rem;font-weight:600;cursor:pointer}
+#mostrar-presidencia{width:20px;height:20px;margin:0;accent-color:var(--verde);flex:none}
+#intercambiar-voto{background:transparent;color:#e6f9ef;padding:10px 16px;min-height:44px;border:1px solid #b7d0cc;border-radius:5px;margin:15px 0 6px;font-size:.94rem}
+#intercambiar-voto:hover:enabled{background:#23515a}
+.decision-consejo{border-top:1px solid #5c8883;padding-top:18px;margin-top:18px}
+.decision-consejo strong{font:normal 29px/1.2 Georgia,serif;color:#f6d79b}
+.decision-consejo p{margin:8px 0 0}
+#coste-observacion,#coste-puntos caption{font-size:.86rem;color:var(--muted)}
+#coste-puntos{border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+#coste-puntos caption{caption-side:bottom;text-align:left;margin:12px 0 0;line-height:1.42}
+#coste-puntos :is(th,td){text-align:right;border-bottom:1px solid var(--borde);padding:8px 9px}
+#coste-puntos th{font-size:.82rem;color:#38514e;background:#f0f4ee}
+#coste-puntos tbody tr:is(:first-child,:last-child){font-weight:bold;color:#086958}
+#supuestos-consejo{margin:22px 0;max-width:88ch}
+#supuestos-consejo summary{font-weight:600;cursor:pointer}
+.vinculos-consejo{display:flex;gap:14px 24px;flex-wrap:wrap;margin:16px 0 0;font-size:.93rem}
+@media(max-width:930px){
+  .columnas-consejo{grid-template-columns:minmax(0,1fr)}
+  .ajustes-consejo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .ajustes-consejo label:first-child{grid-column:1/-1}
+}
+@media(max-width:490px){
+  .ajustes-consejo select{padding:8px}
+  .sala-consejo,.coste-consejo{padding:22px 14px}
+  #votos-consejo{gap:8px}
+  #votos-consejo li,#votos-consejo span{font-size:clamp(.68rem,3.1vw,.83rem);min-height:0}
+  #votos-consejo li{min-height:60px;text-align:center}
+  #coste-puntos th{font-size:clamp(.69rem,3vw,.78rem)}
+  #coste-puntos :is(th,td){padding:9px 3px}
+  #desempate .mandos-consejo label{font-size:.88rem}
+}
