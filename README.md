@@ -8,6 +8,12 @@ Investigamos un compilador que reciba normas en PDF, conserve su edición y su p
 
 [Seguir el programa de verificación y repetir las pruebas](PROGRAMA.md)
 
+## Propuesta doctoral
+
+[Leer el documento de discusión en PDF](LEXLEAN-RD-Whitepaper.pdf) · [Autoría y colaboración](AUTORIA.md) · [Guía por sección para personas y agentes](metodo/guia.json)
+
+La propuesta estudia cuánto cuesta producir una regla revisada y reutilizarla con seguridad. Plantea una evaluación ciega de errores, cobertura, tiempo y coste, y explica cómo se podrían agrupar los cinco manuscritos para un compendio de tres capítulos. Está pendiente de valoración académica.
+
 ## Cinco artículos de trabajo
 
 | Estudio | Leer en el navegador |
