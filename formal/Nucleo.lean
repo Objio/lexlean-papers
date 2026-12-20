@@ -73,4 +73,46 @@ theorem intercambio (k : Clave) (xs : List Soporte) (s t : Soporte) :
   simp only [decidir, consta, List.any_cons]
   rw [cambia, cambia (decide (s.clave = k) && (s.aFavor == false))]
 
+/-- Referencia documental suministrada por la capa de evidencia, sin juicio de autenticidad. -/
+structure Origen where
+  documento : String
+  pagina : Nat
+  localizador : String
+  deriving Repr
+
+structure Pieza where
+  soporte : Soporte
+  origen : Origen
+  deriving Repr
+
+structure Traza where
+  estado : Estado
+  aFavor : List Pieza
+  enContra : List Pieza
+  deriving Repr
+
+def referencias (k : Clave) (xs : List Pieza) (b : Bool) : List Pieza :=
+  xs.filter fun p => decide (p.soporte.clave = k) && p.soporte.aFavor == b
+
+def rastrear (k : Clave) (xs : List Pieza) : Traza :=
+  ⟨decidir k (xs.map Pieza.soporte), referencias k xs true, referencias k xs false⟩
+
+theorem exactitudTraza (k : Clave) (xs : List Pieza) (b : Bool) (p : Pieza) :
+    p ∈ referencias k xs b ↔ p ∈ xs ∧ p.soporte.clave = k ∧ p.soporte.aFavor = b := by
+  simp [referencias]
+
+theorem trazaSoporte (k : Clave) (xs : List Pieza) (b : Bool) :
+    consta k (xs.map Pieza.soporte) b = true ↔ ∃ p, p ∈ referencias k xs b := by
+  simp [consta, referencias, List.any_eq_true]
+
+theorem conflictoConRastros (k : Clave) (xs : List Pieza) :
+    (rastrear k xs).estado = .conflicto ↔
+      (∃ p, p ∈ (rastrear k xs).aFavor) ∧ (∃ p, p ∈ (rastrear k xs).enContra) := by
+  change decidir k (xs.map Pieza.soporte) = .conflicto ↔
+    (∃ p, p ∈ referencias k xs true) ∧ (∃ p, p ∈ referencias k xs false)
+  rw [← trazaSoporte, ← trazaSoporte]
+  unfold decidir
+  cases consta k (xs.map Pieza.soporte) true <;>
+    cases consta k (xs.map Pieza.soporte) false <;> decide
+
 end LexLean.Nucleo

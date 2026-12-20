@@ -33,7 +33,14 @@ def comprobar(lean):
         'example (k : Clave) (xs : List Soporte) (s : Soporte) : decidir k (s :: s :: xs) = decidir k (s :: xs) := mismoSoporte k xs s',
         'example (k : Clave) (xs : List Soporte) (b : Bool) : certifica k xs b ↔ decidir k xs = (if b then .afirmada else .negada) := exactitud k xs b',
         'example (k : Clave) (xs : List Soporte) (s t : Soporte) : decidir k (s :: t :: xs) = decidir k (t :: s :: xs) := intercambio k xs s t',
-        *["#print axioms "+n for n in ("noDoble", "bloquearConflicto", "bloquearAusencia", "ajeno", "mismoSoporte", "exactitud", "intercambio")]
+        'def pA : Pieza := ⟨⟨clave,true⟩,⟨"A",3,"inciso"⟩⟩',
+        'def pB : Pieza := ⟨⟨clave,false⟩,⟨"B",5,"numeral"⟩⟩',
+        'def pC : Pieza := ⟨⟨otra,true⟩,⟨"C",5,"inciso"⟩⟩',
+        'example : (rastrear clave [pA,pB,pC]).aFavor.map (·.origen.documento) = ["A"] := by decide',
+        'example : (rastrear clave [pA,pB,pC]).enContra.map (·.origen.pagina) = [5] := by decide',
+        'example : (rastrear clave [pA,pB,pC]).estado = .conflicto := by decide',
+        'example (k : Clave) (xs : List Pieza) : (rastrear k xs).estado = .conflicto ↔ (∃ p, p ∈ (rastrear k xs).aFavor) ∧ (∃ p, p ∈ (rastrear k xs).enContra) := conflictoConRastros k xs',
+        *["#print axioms "+n for n in ("noDoble", "bloquearConflicto", "bloquearAusencia", "ajeno", "mismoSoporte", "exactitud", "intercambio", "exactitudTraza", "trazaSoporte", "conflictoConRastros")]
     ]
     for pos,neg in itertools.product(range(4),repeat=2):
         xs=["⟨clave,true⟩"]*pos+["⟨clave,false⟩"]*neg
@@ -47,19 +54,20 @@ def comprobar(lean):
         res=ejecutar(lean,ruta)
         assert not res.returncode, (res.stdout+res.stderr)[:1450]
         assert 'sorryAx' not in res.stdout and 'warning:' not in res.stdout
-        assert res.stdout.count('depends on axioms:') + res.stdout.count('does not depend on any axioms') == 7, res.stdout[:900]
+        assert res.stdout.count('depends on axioms:') + res.stdout.count('does not depend on any axioms') == 10, res.stdout[:900]
         for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",res.stdout):
             assert {x.strip() for x in deps.split(",")} <= {"propext","Quot.sound","Classical.choice"},deps
         for falso in [
             "decidir clave [⟨clave,true⟩,⟨clave,false⟩] = .afirmada",
             "decidir clave [] = .negada",
+            "(rastrear clave [pA,pB,pC]).enContra.length = 0",
             "decidir clave [⟨otra,true⟩] = .afirmada",
         ]:
             ruta.write_text(fuente + "example : "+falso+" := by decide\n",encoding="utf8")
             error=ejecutar(lean,ruta)
             assert error.returncode!=0 and "decide" in error.stdout and ("false" in error.stdout or "decided" in error.stdout),error.stdout[:390]
-        return {"version":version.split(",")[0]+")","estados":4,"casos_finitos":34,"enunciados_generales":7,
-                "controles_rechazados":3}
+        return {"version":version.split(",")[0]+")","estados":4,"casos_finitos":37,"enunciados_generales":10,
+                "controles_rechazados":4}
 
 if __name__=="__main__":
     if not __debug__: raise SystemExit("Ejecutar sin -O")

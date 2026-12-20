@@ -11,9 +11,11 @@ Para la misma jurisdicción, versión, acto, sujeto, momento y proposición, el 
 | 0 | 0 | Sin dato | Se abstiene |
 | 1 | 0 | Afirmada | V |
 | 0 | 1 | Negada | F |
-| 1 | 1 | Conflicto | Se abstiene y conserva ambas procedencias |
+| 1 | 1 | Conflicto | Se abstiene y devuelve las referencias de ambas posiciones |
 
-Cada bit indica existencia de soporte. Contar dos veces el mismo documento no le da más peso. Un dato de otra versión no altera esta conclusión. La [demostración en Lean](formal/Nucleo.lean) presupone que alguien ha establecido la identidad y la admisibilidad. La coherencia de una deducción deja abierta la validez de sus premisas.
+Cada bit indica existencia de soporte. Contar dos veces el mismo documento no le da más peso. Un dato de otra versión no altera esta conclusión. La función `rastrear` devuelve las piezas de cada signo. Lean comprueba que cada una pertenece a la entrada, corresponde a la misma clave y lleva el signo solicitado. Solo se devuelve un conflicto cuando existen rastros de ambas posiciones, y a la inversa. Esta propiedad preserva las procedencias recibidas. No examina su autenticidad.
+
+La [demostración en Lean](formal/Nucleo.lean) presupone que alguien ha establecido la identidad y la admisibilidad. La coherencia de una deducción deja abierta la validez de sus premisas.
 
 ## 2. De la lógica al ordenamiento
 
@@ -49,7 +51,7 @@ El [plan](plan/etapas.json) fija las condiciones antes de ejecutar. Cada etapa d
 
 ## 4. Reproducción
 
-Use Python 3.11 o posterior y Lean 4.24.0. Para los módulos de navegador se requieren Node.js 24 y Chrome con Playwright para Python. El primer recorrido necesita solo Python y Lean.
+Use Python 3.11 o posterior y Lean 4.24.0 para repetir el recibo de referencia. Los controles admiten también Lean 4.37.1 como ensayo de compatibilidad. El recibo registra la versión usada y el cotejo exige la misma versión. Para los módulos de navegador se requieren Node.js 24 y Chrome con Playwright para Python. El primer recorrido necesita solo Python y Lean.
 
 ```sh
 python -B verificar.py --hasta B1

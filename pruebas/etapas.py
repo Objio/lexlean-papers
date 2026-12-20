@@ -81,6 +81,20 @@ class Controles(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.impedimentos(self.plan, "X", {})
 
+    def test_verde_inventado_y_huella_cambiada(self):
+        falsas = [{"id":i,"estado":"verde","sha256":"0"*64,"controles":1,"bloqueada_por":[]}
+                  for i in self.ids]
+        self.assertFalse(v.completo(self.plan,falsas))
+        falsas[1]["bloqueada_por"] = ["B0"]
+        self.assertFalse(v.completo(self.plan,falsas))
+
+    def test_version_material_de_lean(self):
+        self.assertEqual(v.version_lean("Lean (version 4.24.0, x86_64, Release)"), "4.24.0")
+        self.assertEqual(v.version_lean("Lean (version 4.37.1, aarch64, Release)"), "4.37.1")
+        for cadena in ("", "4.24.0", "Lean (version 4.24.0-rc1)", "Lean (version 4.24.02)"):
+            with self.assertRaises(ValueError):
+                v.version_lean(cadena)
+
     def test_validacion_del_json_duplicado(self):
         with self.assertRaises(ValueError):
             v.sin_duplicados([("estado","rojo"), ("estado","verde")])

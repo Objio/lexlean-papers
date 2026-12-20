@@ -83,10 +83,40 @@ def huella(raiz, nombres, padres):
     return hashlib.sha256(sello.encode("utf8")).hexdigest()
 
 
+def version_lean(texto):
+    m = re.match(r"Lean \(version (4\.24\.0|4\.37\.1)(?=[,)])", texto)
+    if not m:
+        raise ValueError("Versión de Lean ausente o distinta del protocolo")
+    return m[1]
+
+
+def entradas(codigo):
+    nombres = ARCHIVOS[codigo].copy()
+    if codigo == "B7":
+        nombres.extend(p.relative_to(RAIZ).as_posix() for p in
+                       (RAIZ/"docs/pdfjs/standard_fonts").glob("*") if p.is_file())
+    return nombres
+
+
 def completo(plan, filas):
-    return ([f["id"] for f in filas] == [e["id"] for e in plan["etapas"]]
-            and all(f["estado"] == "verde" and re.fullmatch("[a-f0-9]{64}", f.get("sha256") or "")
-                    and f.get("controles", 0) > 0 for f in filas))
+    """Recalcula integridad de las entradas. La comprobación de pruebas requiere ejecutar el CLI."""
+    validar(plan)
+    if [f.get("id") for f in filas] != list(ARCHIVOS):
+        return False
+    firmas = {}
+    for t, f in zip(plan["etapas"], filas):
+        codigo = t["id"]
+        if (f.get("estado") != "verde" or f.get("bloqueada_por") != []
+                or type(f.get("controles")) is not int or f["controles"] <= 0):
+            return False
+        try:
+            sello = huella(RAIZ, entradas(codigo), {p:firmas[p] for p in t["requiere"]})
+        except (ValueError, OSError):
+            return False
+        if sello != f.get("sha256"):
+            return False
+        firmas[codigo] = sello
+    return True
 
 
 def mandatos(lean):
@@ -140,6 +170,7 @@ def verificar(plan, opciones):
     else:
         objetivo.update(ARCHIVOS)
     filas, estados, firmas = [], {}, {}
+    version = None
     for t in plan["etapas"]:
         codigo = t["id"]
         if codigo not in objetivo:
@@ -149,10 +180,10 @@ def verificar(plan, opciones):
              "sha256":None, "controles":0}
         if not faltan:
             try:
-                nombres = ARCHIVOS[codigo].copy()
-                if codigo == "B7":
-                    nombres.extend(p.relative_to(RAIZ).as_posix() for p in
-                                   (RAIZ/"docs/pdfjs/standard_fonts").glob("*") if p.is_file())
+                nombres = entradas(codigo)
+                if codigo == "B1":
+                    version = version_lean(subprocess.run([opciones.lean,"--version"],capture_output=True,
+                                            text=True,timeout=30).stdout)
                 padres = {p: firmas[p] for p in t["requiere"]}
                 antes = huella(RAIZ,nombres,padres)
                 total = sum(comprobar_orden(cmd) for cmd in comandos[codigo])
@@ -166,7 +197,7 @@ def verificar(plan, opciones):
         filas.append(f)
         estados[codigo] = f["estado"]
         print(codigo, f["estado"], t["titulo"], ", ".join(faltan), flush=True)
-    return {"protocolo":plan["protocolo"], "plan_sha256":SELLO,
+    return {"protocolo":plan["protocolo"], "plan_sha256":SELLO, "lean":version,
             "tecnica_completa":completo(plan,filas), "validacion_juridica":"pendiente",
             "etapas":filas}
 
