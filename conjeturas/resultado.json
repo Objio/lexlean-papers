@@ -1,0 +1,723 @@
+{
+  "alcance": "Contraste de un modelo aritmético sintético. Exploración posterior a P4, con separación computacional; sin pretensión de preregistro ni de evidencia jurisdiccional.",
+  "controles_negativos": [
+    {
+      "estricto": true,
+      "inclusivo": true,
+      "nombre": "omitir_quorum",
+      "quorum": false,
+      "rechazado": true,
+      "testigo": {
+        "m": 32,
+        "p": 16,
+        "v": 16
+      }
+    },
+    {
+      "estricto": false,
+      "inclusivo": true,
+      "nombre": "confundir_fases",
+      "rechazado": true,
+      "testigo": {
+        "m": 32,
+        "p": 18,
+        "v": 12
+      }
+    },
+    {
+      "nombre": "quorum_inclusivo_mutado",
+      "rechazado": true,
+      "testigo": {
+        "m": 34,
+        "p": 17,
+        "v": 17
+      }
+    },
+    {
+      "fraccion_v_p": null,
+      "inclusivo_algebraico": true,
+      "nombre": "tratar_cero_presentes_como_votacion",
+      "quorum": false,
+      "rechazado": true,
+      "testigo": {
+        "m": 1,
+        "p": 0,
+        "v": 0
+      }
+    },
+    {
+      "intervalo": [
+        33,
+        128
+      ],
+      "nombre": "periodo_5_incremento_2",
+      "observado": 1,
+      "rechazado": true,
+      "testigo_m": 34
+    },
+    {
+      "nombre": "crecimiento_cuadratico_del_total",
+      "observado": 7139,
+      "prediccion": 2179,
+      "rechazado": true,
+      "testigo_m": 33
+    }
+  ],
+  "dominio": {
+    "estricto": "3v > 2p",
+    "inclusivo": "3v >= 2p",
+    "m": "entero positivo",
+    "p": "0 <= p <= m",
+    "quorum": "2p > m",
+    "v": "0 <= v <= p"
+  },
+  "exploracion": {
+    "conteos": {
+      "diferencias_con_quorum": 90,
+      "estricta_sin_quorum": 591,
+      "inclusiva_sin_quorum": 698,
+      "inclusiva_sin_quorum_positivos": 666,
+      "quorum": 4760,
+      "ternas": 6544
+    },
+    "dominio_m": [
+      1,
+      32
+    ],
+    "fallos_contraste": [],
+    "minimos": [
+      {
+        "estricto": 1,
+        "inclusivo": 1,
+        "m": 1,
+        "presentes": 1
+      },
+      {
+        "estricto": 2,
+        "inclusivo": 2,
+        "m": 2,
+        "presentes": 2
+      },
+      {
+        "estricto": 2,
+        "inclusivo": 2,
+        "m": 3,
+        "presentes": 2
+      },
+      {
+        "estricto": 3,
+        "inclusivo": 2,
+        "m": 4,
+        "presentes": 3
+      },
+      {
+        "estricto": 3,
+        "inclusivo": 2,
+        "m": 5,
+        "presentes": 3
+      },
+      {
+        "estricto": 3,
+        "inclusivo": 3,
+        "m": 6,
+        "presentes": 4
+      },
+      {
+        "estricto": 3,
+        "inclusivo": 3,
+        "m": 7,
+        "presentes": 4
+      },
+      {
+        "estricto": 4,
+        "inclusivo": 4,
+        "m": 8,
+        "presentes": 5
+      },
+      {
+        "estricto": 4,
+        "inclusivo": 4,
+        "m": 9,
+        "presentes": 5
+      },
+      {
+        "estricto": 5,
+        "inclusivo": 4,
+        "m": 10,
+        "presentes": 6
+      },
+      {
+        "estricto": 5,
+        "inclusivo": 4,
+        "m": 11,
+        "presentes": 6
+      },
+      {
+        "estricto": 5,
+        "inclusivo": 5,
+        "m": 12,
+        "presentes": 7
+      },
+      {
+        "estricto": 5,
+        "inclusivo": 5,
+        "m": 13,
+        "presentes": 7
+      },
+      {
+        "estricto": 6,
+        "inclusivo": 6,
+        "m": 14,
+        "presentes": 8
+      },
+      {
+        "estricto": 6,
+        "inclusivo": 6,
+        "m": 15,
+        "presentes": 8
+      },
+      {
+        "estricto": 7,
+        "inclusivo": 6,
+        "m": 16,
+        "presentes": 9
+      },
+      {
+        "estricto": 7,
+        "inclusivo": 6,
+        "m": 17,
+        "presentes": 9
+      },
+      {
+        "estricto": 7,
+        "inclusivo": 7,
+        "m": 18,
+        "presentes": 10
+      },
+      {
+        "estricto": 7,
+        "inclusivo": 7,
+        "m": 19,
+        "presentes": 10
+      },
+      {
+        "estricto": 8,
+        "inclusivo": 8,
+        "m": 20,
+        "presentes": 11
+      },
+      {
+        "estricto": 8,
+        "inclusivo": 8,
+        "m": 21,
+        "presentes": 11
+      },
+      {
+        "estricto": 9,
+        "inclusivo": 8,
+        "m": 22,
+        "presentes": 12
+      },
+      {
+        "estricto": 9,
+        "inclusivo": 8,
+        "m": 23,
+        "presentes": 12
+      },
+      {
+        "estricto": 9,
+        "inclusivo": 9,
+        "m": 24,
+        "presentes": 13
+      },
+      {
+        "estricto": 9,
+        "inclusivo": 9,
+        "m": 25,
+        "presentes": 13
+      },
+      {
+        "estricto": 10,
+        "inclusivo": 10,
+        "m": 26,
+        "presentes": 14
+      },
+      {
+        "estricto": 10,
+        "inclusivo": 10,
+        "m": 27,
+        "presentes": 14
+      },
+      {
+        "estricto": 11,
+        "inclusivo": 10,
+        "m": 28,
+        "presentes": 15
+      },
+      {
+        "estricto": 11,
+        "inclusivo": 10,
+        "m": 29,
+        "presentes": 15
+      },
+      {
+        "estricto": 11,
+        "inclusivo": 11,
+        "m": 30,
+        "presentes": 16
+      },
+      {
+        "estricto": 11,
+        "inclusivo": 11,
+        "m": 31,
+        "presentes": 16
+      },
+      {
+        "estricto": 12,
+        "inclusivo": 12,
+        "m": 32,
+        "presentes": 17
+      }
+    ],
+    "modelos_crecimiento": {
+      "diferencias_con_quorum": {
+        "clases": [
+          {
+            "coeficientes": [
+              4,
+              10,
+              6
+            ],
+            "inicio": 6,
+            "residuo": 0
+          },
+          {
+            "coeficientes": [
+              0,
+              5,
+              6
+            ],
+            "inicio": 1,
+            "residuo": 1
+          },
+          {
+            "coeficientes": [
+              0,
+              6,
+              6
+            ],
+            "inicio": 2,
+            "residuo": 2
+          },
+          {
+            "coeficientes": [
+              1,
+              7,
+              6
+            ],
+            "inicio": 3,
+            "residuo": 3
+          },
+          {
+            "coeficientes": [
+              2,
+              8,
+              6
+            ],
+            "inicio": 4,
+            "residuo": 4
+          },
+          {
+            "coeficientes": [
+              3,
+              9,
+              6
+            ],
+            "inicio": 5,
+            "residuo": 5
+          }
+        ],
+        "grado": 2,
+        "periodo": 6
+      },
+      "estricta_sin_quorum": {
+        "clases": [
+          {
+            "coeficientes": [
+              9,
+              36,
+              45,
+              18
+            ],
+            "inicio": 6,
+            "residuo": 0
+          },
+          {
+            "coeficientes": [
+              0,
+              12,
+              30,
+              18
+            ],
+            "inicio": 1,
+            "residuo": 1
+          },
+          {
+            "coeficientes": [
+              1,
+              16,
+              33,
+              18
+            ],
+            "inicio": 2,
+            "residuo": 2
+          },
+          {
+            "coeficientes": [
+              2,
+              20,
+              36,
+              18
+            ],
+            "inicio": 3,
+            "residuo": 3
+          },
+          {
+            "coeficientes": [
+              4,
+              25,
+              39,
+              18
+            ],
+            "inicio": 4,
+            "residuo": 4
+          },
+          {
+            "coeficientes": [
+              6,
+              30,
+              42,
+              18
+            ],
+            "inicio": 5,
+            "residuo": 5
+          }
+        ],
+        "grado": 3,
+        "periodo": 6
+      },
+      "inclusiva_sin_quorum": {
+        "clases": [
+          {
+            "coeficientes": [
+              16,
+              49,
+              51,
+              18
+            ],
+            "inicio": 6,
+            "residuo": 0
+          },
+          {
+            "coeficientes": [
+              1,
+              20,
+              36,
+              18
+            ],
+            "inicio": 1,
+            "residuo": 1
+          },
+          {
+            "coeficientes": [
+              3,
+              25,
+              39,
+              18
+            ],
+            "inicio": 2,
+            "residuo": 2
+          },
+          {
+            "coeficientes": [
+              5,
+              30,
+              42,
+              18
+            ],
+            "inicio": 3,
+            "residuo": 3
+          },
+          {
+            "coeficientes": [
+              8,
+              36,
+              45,
+              18
+            ],
+            "inicio": 4,
+            "residuo": 4
+          },
+          {
+            "coeficientes": [
+              11,
+              42,
+              48,
+              18
+            ],
+            "inicio": 5,
+            "residuo": 5
+          }
+        ],
+        "grado": 3,
+        "periodo": 6
+      },
+      "inclusiva_sin_quorum_positivos": {
+        "clases": [
+          {
+            "coeficientes": [
+              10,
+              43,
+              51,
+              18
+            ],
+            "inicio": 6,
+            "residuo": 0
+          },
+          {
+            "coeficientes": [
+              0,
+              14,
+              36,
+              18
+            ],
+            "inicio": 1,
+            "residuo": 1
+          },
+          {
+            "coeficientes": [
+              1,
+              19,
+              39,
+              18
+            ],
+            "inicio": 2,
+            "residuo": 2
+          },
+          {
+            "coeficientes": [
+              2,
+              24,
+              42,
+              18
+            ],
+            "inicio": 3,
+            "residuo": 3
+          },
+          {
+            "coeficientes": [
+              4,
+              30,
+              45,
+              18
+            ],
+            "inicio": 4,
+            "residuo": 4
+          },
+          {
+            "coeficientes": [
+              6,
+              36,
+              48,
+              18
+            ],
+            "inicio": 5,
+            "residuo": 5
+          }
+        ],
+        "grado": 3,
+        "periodo": 6
+      },
+      "quorum": {
+        "clases": [
+          {
+            "coeficientes": [
+              5,
+              16,
+              17,
+              6
+            ],
+            "inicio": 2,
+            "residuo": 0
+          },
+          {
+            "coeficientes": [
+              2,
+              10,
+              14,
+              6
+            ],
+            "inicio": 1,
+            "residuo": 1
+          }
+        ],
+        "grado": 3,
+        "periodo": 2
+      },
+      "ternas": {
+        "clases": [
+          {
+            "coeficientes": [
+              3,
+              6,
+              4,
+              1
+            ],
+            "inicio": 1,
+            "residuo": 0
+          }
+        ],
+        "grado": 3,
+        "periodo": 1
+      }
+    },
+    "periodos_minimos": {
+      "estricto": {
+        "comparaciones_busqueda": 26,
+        "incremento": 2,
+        "periodo": 6
+      },
+      "inclusivo": {
+        "comparaciones_busqueda": 26,
+        "incremento": 2,
+        "periodo": 6
+      },
+      "presentes": {
+        "comparaciones_busqueda": 30,
+        "incremento": 1,
+        "periodo": 2
+      }
+    }
+  },
+  "formal": {
+    "compilado_en_este_ensayo": false,
+    "limite": "La fuente existente formaliza los mínimos y su periodo +6/+2; la evidencia de crecimiento agregado en este informe es finita.",
+    "ruta": "../formal/Quorum.lean",
+    "teoremas": [
+      "periodoInclusivo",
+      "periodoEstricto",
+      "alcanzaInclusivo",
+      "alcanzaEstricto"
+    ]
+  },
+  "formato": "lexlean.conjeturas-quorum/1",
+  "reserva": {
+    "bloque_bruto": {
+      "coincide_agregado": true,
+      "conteos": {
+        "diferencias_con_quorum": 262,
+        "estricta_sin_quorum": 3578,
+        "inclusiva_sin_quorum": 3855,
+        "inclusiva_sin_quorum_positivos": 3823,
+        "quorum": 30616,
+        "ternas": 41360
+      },
+      "dominio_m": [
+        33,
+        64
+      ],
+      "fallos_minimos": [],
+      "minimos_coinciden": true
+    },
+    "dominio_m": [
+      33,
+      128
+    ],
+    "extrapolaciones": [
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "83500",
+          "estricta_sin_quorum": "14014139",
+          "inclusiva_sin_quorum": "14098139",
+          "inclusiva_sin_quorum_positivos": "14097139",
+          "quorum": "125625750",
+          "ternas": "167668500"
+        },
+        "crecimiento_coincide": true,
+        "m": 1000,
+        "periodos_coinciden": true
+      },
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "8335000",
+          "estricta_sin_quorum": "13901391389",
+          "inclusiva_sin_quorum": "13909731389",
+          "inclusiva_sin_quorum_positivos": "13909721389",
+          "quorum": "125062507500",
+          "ternas": "166766685000"
+        },
+        "crecimiento_coincide": true,
+        "m": 10000,
+        "periodos_coinciden": true
+      },
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "833400001",
+          "estricta_sin_quorum": "13891389022224",
+          "inclusiva_sin_quorum": "13892222472227",
+          "inclusiva_sin_quorum_positivos": "13892222372224",
+          "quorum": "125017500800012",
+          "ternas": "166691667900019"
+        },
+        "crecimiento_coincide": true,
+        "m": 100003,
+        "periodos_coinciden": true
+      },
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "83333500000",
+          "estricta_sin_quorum": "13889013889138889",
+          "inclusiva_sin_quorum": "13889097223138889",
+          "inclusiva_sin_quorum_positivos": "13889097222138889",
+          "quorum": "125000625000750000",
+          "ternas": "166667666668500000"
+        },
+        "crecimiento_coincide": true,
+        "m": 1000000,
+        "periodos_coinciden": true
+      },
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "83333333500000000",
+          "estricta_sin_quorum": "13888889013888889138888889",
+          "inclusiva_sin_quorum": "13888889097222223138888889",
+          "inclusiva_sin_quorum_positivos": "13888889097222222138888889",
+          "quorum": "125000000625000000750000000",
+          "ternas": "166666667666666668500000000"
+        },
+        "crecimiento_coincide": true,
+        "m": 1000000000,
+        "periodos_coinciden": true
+      },
+      {
+        "conteos_decimales": {
+          "diferencias_con_quorum": "83333333333500000000000",
+          "estricta_sin_quorum": "13888888889013888888889138888888889",
+          "inclusiva_sin_quorum": "13888888889097222222223138888888889",
+          "inclusiva_sin_quorum_positivos": "13888888889097222222222138888888889",
+          "quorum": "125000000000625000000000750000000000",
+          "ternas": "166666666667666666666668500000000000"
+        },
+        "crecimiento_coincide": true,
+        "m": 1000000000000,
+        "periodos_coinciden": true
+      }
+    ],
+    "fallos": [],
+    "oraculo_lineal": {
+      "coincide_agregado": true,
+      "m": 100003
+    }
+  },
+  "validado_finito": true
+}
