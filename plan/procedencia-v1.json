@@ -1,0 +1,90 @@
+{
+  "protocolo": "lexleanrd.procedencia/1",
+  "estado": "Exploratorio. Los conteos y huellas de referencia se observaron antes de fijar este plan de réplica. No es un prerregistro.",
+  "pregunta": "Al recibir solo las obligaciones Lean de una instancia, ¿puede un auditor recuperar el pasaje y distinguir una premisa omitida de una incertidumbre explícita?",
+  "base": "c72ef51b835d5f1ad77c2a4afb6da4f4a32ece91",
+  "insumos": {
+    "docs/anclas.mjs": "9ed7d49646d0c0b6b1d93ecdeced9f01ffb9a8d3943f8e256f8ca261f30bed3d",
+    "docs/puente.mjs": "ad6a3a467398b65a3ffa753f6da231cec2b46d5388581d3b6bead1483e9caf02",
+    "formal/ReviewIR.lean": "9e319cf7cebd044a6e94091126ffcfde894ac4c88bef43430c937eddaf382879",
+    "docs/ejemplo.pdf": "bbaaf90ebad6bf2dfb23aa64fb8562bcd92460a7ddb2101a2da5edc310813b6b",
+    "docs/segmentos.mjs": "6287f8d4c7a90da26bd2c9e2f31d916d8564eaa17fc69472dc441d26067d7fd1",
+    "docs/fuente.mjs": "32df144074be947ee939cf0986eb12d61468ab5cb8bfa218c03c1842e11928ff"
+  },
+  "documento": {
+    "uri": "https://tribunalsitestorage.blob.core.windows.net/media/60020/constitucion-de-la-republica-dominicana-2024.pdf",
+    "sha256": "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3",
+    "paginas": 96,
+    "fragmentos_sha256": "1335800ffa008a14d0f15e1f132a5028ed4aee220279cee807fdb57f89bdfcf5"
+  },
+  "poblacion": {
+    "perfil": [
+      "112",
+      "113",
+      "138.2",
+      "185.2",
+      "188",
+      "26.2",
+      "69.10",
+      "69.6",
+      "74.3"
+    ],
+    "premisa": "Nombre en orden lexicográfico de caracteres ASCII. Los perfiles también se ordenan como cadenas.",
+    "valores": [
+      true,
+      false,
+      null,
+      "absent"
+    ],
+    "unidad": "Perfil fijo y tupla de estados antes de normalizar. Cada combinación cuenta una vez. No hay muestreo de casos ni personas.",
+    "fijos": "Una edición, un pasaje y una revisión por perfil. El experimento no varía archivos, vocabulario, hechos probados ni interpretación."
+  },
+  "proyecciones": {
+    "G": "Texto de dos obligaciones cerradas, con árbol y programa. Comparar también al añadir la tercera obligación de no admisibilidad.",
+    "GP": "G y perfil",
+    "GM": "G y vector de presencia en orden de posición",
+    "GPM": "G, perfil y vector de presencia"
+  },
+  "contraste": {
+    "G": [
+      66,
+      174,
+      232
+    ],
+    "GP": [
+      111,
+      129,
+      200
+    ],
+    "GM": [
+      148,
+      92,
+      176
+    ],
+    "GPM": [
+      240,
+      0,
+      0
+    ],
+    "columnas": [
+      "clases distintas",
+      "mínimo de errores con respuesta obligatoria",
+      "mínimo de abstenciones sin error"
+    ],
+    "unidad": "Un reconstructor determinista devuelve una tupla original o se abstiene. Sin otras pistas, siempre responde igual a cadenas iguales.",
+    "objetivos": [
+      "fdcf751b48f538a86855445ad96f733e81f849c93104e1b6d394918b1d39ad8a",
+      "55696598acfacb83e3f1ea655ee7931fb88c3795fdd62d23e809bddc865dde32"
+    ],
+    "serializacion": "SHA-256 de la lista de [perfil, estados, sha256(texto Lean)] en JSON UTF-8 compacto, sin salto final, según el producto cartesiano en el orden indicado. Agrupar por igualdad exacta de cadenas, no por hash."
+  },
+  "controles": [
+    "Repetir en Python con un cálculo separado del programa de pila y de los nombres de posiciones.",
+    "Contrastar (69.10, verdadero) con (112, verdadero) y (69.10, nulo) con (69.10, omitido).",
+    "En 138.2 variar solo la excepción y examinar si un requisito falso domina la incertidumbre.",
+    "Rechazar una sustitución de origen, cambio de revisión, contradicción entre rastro y supuesto, campos extra, claves duplicadas o autorización espuria.",
+    "Compilar todos los textos distintos en Lean. Comprobar las cotas generales y el rechazo de objetivos falsos.",
+    "Conservar todos los resultados, también si una comparación diverge. No avanzar con diferencias sin explicar."
+  ],
+  "limites": "Estudio de reconstrucción de entradas en dominios finitos. La identificación perfecta dentro del catálogo no prueba autenticidad, vigencia, interpretación ni decisión correcta. El navegador genera objetivos y se abstiene."
+}
