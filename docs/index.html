@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; worker-src 'self' blob:; connect-src 'self' blob:; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>LEXLEAN RD · Laboratorio de razonamiento jurídico</title>
+<meta name="description" content="Convierte un PDF en pasajes jurídicos trazables, explora sus reglas y pon a prueba las conclusiones. Laboratorio académico de LEXLEAN RD.">
+<link rel="icon" href="./signo.svg"><link rel="stylesheet" href="./estilo.css">
+<link rel="stylesheet" href="./casos.css"><link rel="stylesheet" href="./recorrido.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a href="#trabajo" class="saltar">Saltar al laboratorio</a>
+<header class="superior"><div class="barra ancho">
+  <a class="marca" href="./"><img src="signo.svg" width="37" height="37" alt=""><span>LEXLEAN <b>RD</b></span></a>
+  <nav aria-label="Laboratorio">
+    <button id="abrir-pdf" aria-pressed="true" data-vista="pdf">Normas</button>
+    <button id="abrir-casos" aria-pressed="false" data-vista="casos">Expedientes</button>
+    <button id="abrir-voto" aria-pressed="false" data-vista="voto">Conjeturas</button>
+    <button id="abrir-recorrido" aria-pressed="false" data-vista="recorrido">Avance</button>
+  </nav>
+  <a class="repo" href="https://github.com/Objio/lexlean-papers" target="_blank" rel="noopener">5 estudios <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="trabajo" class="ancho">
+<noscript>Para leer el PDF localmente hace falta activar JavaScript.</noscript>
+<section id="pdf" aria-labelledby="portada">
+  <div id="intro" class="entrada">
+    <div><div class="rotulo"><span class="luz"></span> Compilador jurídico · Laboratorio</div>
+      <h1 id="portada">De la norma escrita<br>a la <em>regla verificable.</em></h1>
+      <p class="bajada">Abre un PDF, sigue cada artículo hasta su página y examina qué premisas hacen falta para aplicarlo.</p>
+      <div class="proceso" aria-label="Recorrido"><b>01</b> Fuente <i></i><b>02</b> Regla <i></i><b>03</b> Revisión</div>
+    </div>
+    <div class="archivo" id="zona">
+      <div class="objeto" aria-hidden="true"><i></i><i></i><div><span>§</span><b></b><b></b><b></b><b></b></div><strong>↗</strong></div>
+      <h2>Arrastra aquí la norma</h2><p>PDF con texto · Hasta 70 MB</p>
+      <button class="btn" id="seleccionar">Elegir PDF <span aria-hidden="true">↑</span></button>
+      <button class="texto" id="ejemplo">Probar con el artículo 69.10 →</button>
+    </div>
+  </div>
+  <input type="file" accept=".pdf,application/pdf" id="archivo" hidden>
+  <div id="progreso" hidden><span id="mensaje-progreso" role="status"></span><button class="linea" id="cancelar-lectura">Cancelar</button></div>
+  <div class="alerta" id="aviso" role="alert" hidden></div>
+  <div id="resultado" hidden>
+    <div class="herramientas">
+      <div><div class="rotulo">Documento en revisión</div><h2 id="archivo-nombre"></h2><p id="documento-estado"></p></div>
+      <div class="acciones"><button id="limpiar" class="linea">Quitar PDF</button><button id="descargar" class="btn">Descargar LexLeanRD ↓</button></div>
+    </div>
+    <p class="precaucion" id="advertencia"></p>
+    <p class="alerta" id="sin-folio" role="alert" hidden></p>
+    <div class="lector">
+      <aside class="lista">
+        <label for="filtro">Pasajes <span id="cuenta"></span></label>
+        <input id="filtro" type="search" placeholder="Artículo o palabra" autocomplete="off">
+        <div id="lista" aria-label="Artículos y numerales"></div>
+      </aside>
+      <section class="original">
+        <div class="paginacion"><button id="atras" aria-label="Página anterior">←</button><b id="pagina"></b><button id="despues" aria-label="Página siguiente">→</button></div>
+        <div class="papel"><canvas id="folio" aria-label="Página del PDF cargado" role="img"></canvas></div>
+        <button id="volver-ancla" class="texto">Volver al pasaje</button>
+      </section>
+      <article class="regla" id="regla"><div class="rotulo">Análisis del pasaje</div>
+        <h2 id="ref"></h2><span id="estado" class="sello"></span>
+        <p id="razon"></p><blockquote id="extracto"></blockquote>
+        <dl id="atributos"></dl>
+        <details><summary>Ver el registro LexLeanRD</summary><pre id="json"></pre></details>
+        <button class="linea" id="trasladar">Revisar en un expediente →</button>
+        <button class="texto" id="descargar-uno">Descargar fragmento para el compilador ↓</button>
+      </article>
+    </div>
+    <details class="info"><summary>Procedencia y alcance de la conversión</summary>
+      <p id="origen"></p><code id="sha"></code>
+      <p>Las páginas se numeran desde la primera hoja del PDF. Los artículos pueden incluir sus propios numerales. Un pasaje y su artículo padre se solapan. La detección de títulos, remisiones y modalidades es heurística. Una disposición escaneada, columnas, notas o texto desplazado pueden alterar la lectura. Compara siempre con el original.</p>
+      <p>El archivo de lectura conserva el texto extraído. Úsalo con el mismo cuidado que el PDF. El adaptador genera registros de revisión, sin admitir hechos ni certificar el razonamiento en Lean.</p>
+    </details>
+  </div>
+  <div class="pie-local"><span aria-hidden="true">◇</span> El PDF se procesa en este navegador. No se envía a un servidor. <a href="https://tribunalsitestorage.blob.core.windows.net/media/60020/constitucion-de-la-republica-dominicana-2024.pdf" target="_blank" rel="noopener">Constitución de 2024 ↗</a></div>
+  <section class="hallazgo" id="anzuelo">
+    <div><p class="rotulo">Una conjetura a prueba</p><h2>¿Pueden votar todos a favor<br> y aun así faltar el quórum?</h2><button class="enlace" data-cambiar="voto">Mover los votos y comprobarlo <b>↗</b></button></div>
+    <div class="urna" aria-hidden="true"><div class="escanos" id="mini-hemiciclo"></div><div><b>16 / 16</b><span>votan a favor</span></div></div>
+  </section>
+</section>
+<section id="voto" hidden aria-labelledby="pregunta">
+  <div class="encabezado"><div class="rotulo">Conjeturas · Quórum y mayoría</div><h1 id="pregunta">¿Basta la <em>unanimidad?</em></h1>
+  <p class="bajada">Prueba dos lecturas de la mayoría de dos tercios. Una incluye la igualdad y la otra exige superarla.</p></div>
+  <div class="dos"><section class="tarjeta"><div class="acciones"><button class="linea" id="unanimidad">16 sí de 16</button><button id="igualdad" class="linea">12 sí de 18</button></div>
+  <div class="voto-controles">
+   <label for="miembros">Miembros <output id="nmiembros"></output></label><input id="miembros" type="range" min="1" max="200" value="32">
+   <label for="presentes">Presentes <output id="npresentes"></output></label><input id="presentes" type="range" min="0" max="32" value="16">
+   <label for="favor">Votos a favor <output id="nfavor"></output></label><input id="favor" type="range" min="0" max="16" value="16">
+  </div></section>
+  <section class="tarjeta oscuro"><div class="escanos" id="grande"></div><div class="leyenda"><span>Sí</span><span>Otros presentes</span><span>Ausentes</span></div>
+  <h2 id="dictamen" aria-live="polite"></h2><dl id="controles"></dl></section></div>
+  <section class="notas"><h2>Un caso que refuta una idea</h2><p>La mayoría exigida y la presencia mínima son condiciones independientes. En las 6.544 ternas con entre 1 y 32 miembros hay 591 en que se supera el umbral de dos tercios y falta quórum. El simulador mantiene fija la base de miembros y omite disputas sobre vacantes u otros requisitos del acto.</p><div class="acciones"><a href="https://tribunalsitestorage.blob.core.windows.net/media/60020/constitucion-de-la-republica-dominicana-2024.pdf#page=29" target="_blank" rel="noopener">Constitución · art. 84 ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/papers/P4.md">Estudio IV ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/formal/Quorum.lean">Prueba Lean ↗</a></div></section>
+</section>
+<section id="recorrido" hidden aria-labelledby="titulo-avance">
+  <div class="encabezado"><div class="rotulo">Laboratorio · Registro de pruebas</div>
+    <h1 id="titulo-avance">¿Hasta dónde llega<br><em>la demostración?</em></h1>
+    <p class="bajada">Cambia las premisas de un ejemplo. Después examina las pruebas que permiten avanzar de una etapa a otra.</p>
+  </div>
+  <div id="demostracion-coherencia" class="dos">
+    <div class="tarjeta"><span class="rotulo">01 · Misma clave y momento</span><h2>El aviso llegó a tiempo</h2>
+      <label><input type="checkbox" id="soporte-v" checked> A aporta constancia a favor</label>
+      <label><input type="checkbox" id="soporte-f"> B aporta una constancia en contra</label>
+      <p class="muted">Se supone que ambas piezas fueron admitidas. Los nombres y los hechos son ficticios.</p>
+    </div>
+    <div class="tarjeta oscuro"><span class="rotulo">Estado de la proposición</span><h2 id="estado-logico" aria-live="polite"></h2><p id="motivo-logico"></p>
+      <a href="https://github.com/Objio/lexlean-papers/blob/publicacion/formal/Nucleo.lean">Examinar la demostración en Lean ↗</a>
+    </div>
+  </div>
+  <section id="vigencia" class="tarjeta"><span class="rotulo">02 · La versión en el tiempo</span>
+   <h2>¿Una contradicción o una reforma?</h2>
+   <div class="fechas"><label>Fecha del hecho<input type="date" id="fecha-hecho" value="2025-07-01"></label>
+    <label>Información disponible al<input type="date" id="fecha-corte" value="2025-07-02"></label></div>
+   <label><input id="otra-lectura" type="checkbox"> Añadir un pasaje favorable de la segunda edición</label>
+   <label><input id="fecha-ausente" type="checkbox"> Añadir una tercera edición sin vigencia acreditada</label>
+   <div id="salida-tiempo" aria-live="polite"></div>
+   <p class="muted">Ensayo sintético con fechas de vigencia declaradas. La primera edición cesa al comenzar el 1 de julio de 2025.</p>
+  </section>
+  <section class="verificaciones"><div class="rotulo">03 · Evidencia de software</div>
+    <h2 id="resumen-pruebas">Último recorrido publicado</h2>
+    <p id="detalle-evidencia" role="status"></p>
+    <div id="trayecto"></div>
+    <div class="acciones"><button class="linea" id="local-ver">Repetir controles del navegador</button><a href="./evidencia.json" target="_blank" rel="noopener">Recibo JSON ↗</a><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/PROGRAMA.md">Protocolo ↗</a></div>
+    <p id="resultado-local" role="status"></p>
+  </section>
+  <section id="biblioteca"><div class="rotulo">04 · Serie doctoral</div><h2>Leer y escuchar los cinco estudios</h2><div id="papers"></div></section>
+</section>
+<section id="casos" hidden aria-labelledby="titulo-expediente">
+  <div class="encabezado"><div class="rotulo">Expedientes · Prueba y contradicción</div>
+  <h1 id="titulo-expediente">Del hecho alegado a la<br><em>consecuencia jurídica.</em></h1>
+  <p class="bajada">Agrupa pruebas por parte, documenta por qué admites cada una y observa qué conclusiones dependen de tus valoraciones.</p></div>
+  <div class="acciones"><button class="btn" id="nuevo-caso">Crear expediente local</button><button class="linea" id="caso-ejemplo">Abrir caso ficticio de tres partes</button><button class="texto" id="importar">Abrir registro JSON</button></div>
+  <input id="registro" type="file" accept=".json,application/json" hidden>
+  <div class="alerta" id="error-caso" hidden role="alert"></div>
+  <div id="expediente" hidden></div>
+</section>
+</main>
+<footer><div class="ancho"><p><strong>LEXLEAN RD</strong> · Prototipo de investigación</p><p>Resultados condicionales sujetos a revisión humana.</p><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/AUTORIA.md" target="_blank" rel="noopener">Autoría y método ↗</a></div></footer>
+</body></html>

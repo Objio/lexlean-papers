@@ -78,3 +78,26 @@ test('un pasaje extenso conserva su texto y se abstiene sin truncar',async()=>{
   assert.equal(s.fragment.texto,original);
   assert.match(s.avisos.join(' '),/sin truncar/);
 });
+
+test('las remisiones al inicio de línea no abren artículos espurios',()=>{
+  const ejemplos=[
+    'artículo 80, numeral 1) de esta Constitución, conforme dispone',
+    'artículo 275 de esta Constitución. Párrafo IV.- Seguimiento.',
+    'artículo 260.',
+    'artículo 40, numeral 6), sin perjuicio de otros requisitos',
+    'Artículo 10 del convenio antes citado.',
+  ];
+  for(const ref of ejemplos){
+    const trozos=segmentar(['Artículo 1.- Cabe la remisión al\n'+ref+'\nArtículo 2.- Otro.']);
+    assert.deepEqual(trozos.map(x=>x.ref),['1','2'],ref);
+    assert.ok(trozos[0].texto.includes(ref));
+  }
+  assert.deepEqual(segmentar(['artículo 8.- Primera.\nARTÍCULO 9. Segunda.']).map(x=>x.ref),['8','9']);
+});
+
+test('la página física y el número impreso tienen procedencias diferentes',()=>{
+  assert.equal(fuente.folioImpreso('- 26 -\nTexto del artículo'),26);
+  assert.equal(fuente.folioImpreso('Título\n- 26 -\nSegundo bloque'),null);
+  assert.equal(fuente.folioImpreso('26) Norma nueva.'),null);
+  assert.equal(fuente.folioImpreso('  \n — 15 — \nTexto corriente'),15);
+});

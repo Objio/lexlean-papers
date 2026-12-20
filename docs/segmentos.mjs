@@ -23,7 +23,14 @@ export function segmentar(paginas) {
       const t = limpiar(raw);
       if (!t || /^(?:[-–—]\s*\d{1,4}\s*[-–—]|(?:Pág(?:ina)?\.? )?\d{1,4}\s+de\s+\d{1,4})$/i.test(t)) continue;
       if (titulo.test(t)) {art = n = null; continue;}
-      const a = encabezado.exec(t);
+      let a = encabezado.exec(t);
+      if(a){
+        const resto=t.slice(a[0].length).trim();
+        // Una remisión partida queda en el párrafo que la precede.
+        const remite=/^(?:[,;)]|(?:de|del|en|numeral|inciso|apartado|párrafo|y|al|a)\b)/iu.test(resto);
+        const soloReferencia=/^art/i.test(t)&&t[0]==='a'&&resto==='.';
+        if(remite||soloReferencia)a=null;
+      }
       if (a) {
         art = nuevo(a[1].toLowerCase(),i+1,!!a[2]);
         n = null;

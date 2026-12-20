@@ -1,0 +1,118 @@
+{
+  "protocolo": "lexleanrd.laboratorio/1",
+  "plan_sha256": "1fbf64300f50008b23f62d8a2a75a94fd8b70f94821a3a23799c407ca7d89f40",
+  "lean": "4.24.0",
+  "tecnica_completa": true,
+  "validacion_juridica": "pendiente",
+  "etapas": [
+    {
+      "id": "B0",
+      "titulo": "Control de avance",
+      "requiere": [],
+      "criterio": "Rechazar etapas omitidas, ciclos, evidencias vacías, entradas alteradas y fallos heredados.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "780db88cb22e67a2db3fc2e532a2bcbe7a470541a16713ecd3ac9d582422d6c5",
+      "controles": 10
+    },
+    {
+      "id": "B1",
+      "titulo": "Coherencia",
+      "requiere": [
+        "B0"
+      ],
+      "criterio": "Distinguir ausencia, respaldo, refutación y conflicto por clave. Bloquear la doble certificación y comprobar 3 falsedades.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "9d820f88943e6868a29c035221444514f12b244d6f88b1e49f11a0592f712a54",
+      "controles": 1
+    },
+    {
+      "id": "B2",
+      "titulo": "Activación y prelación",
+      "requiere": [
+        "B1"
+      ],
+      "criterio": "Exigir habilitación, vigencia, supuesto y excepciones resueltas. Exhibir conflictos y probar con Lean cuándo se desplaza una regla.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "82f3be62ba77d40df51b6636bc1b5570ef130929277c2bfdf3b38c4d4d0e1465",
+      "controles": 8
+    },
+    {
+      "id": "B3",
+      "titulo": "Documento y pasaje",
+      "requiere": [
+        "B1"
+      ],
+      "criterio": "Reconocer exclusivamente anclas contrastadas. Aislar ediciones discordantes, texto truncado y localizadores ambiguos.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "6828cb51c1723af830e70258e1733df414f16077f08929ce491721d22450dee4",
+      "controles": 17
+    },
+    {
+      "id": "B4",
+      "titulo": "Expedientes",
+      "requiere": [
+        "B2",
+        "B3"
+      ],
+      "criterio": "Distinguir aportación, admisibilidad, valoración y consecuencia. Conservar quién aportó la prueba y por qué se activa la regla.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "45ee6a58ae5a996c0ba8f8ffcbe2fd07df3379a4478638bacef2c9a6352acc78",
+      "controles": 16
+    },
+    {
+      "id": "B5",
+      "titulo": "Mapa y cambios mínimos",
+      "requiere": [
+        "B4"
+      ],
+      "criterio": "Exhibir razones y buscar por cardinalidad con hipótesis explícitas. Detenerse ante agotamiento sin anunciar falsos mínimos.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "63977fd47865472f8799266372c76c0159a46e4f2876059d31e33cef5f17fa0f",
+      "controles": 7
+    },
+    {
+      "id": "B6",
+      "titulo": "Conjeturas",
+      "requiere": [
+        "B2"
+      ],
+      "criterio": "Reproducir el recuento, sus fronteras y los controles negativos. Separar enumeración, extrapolación y demostración.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "cc0a48ac29d20258d55bfcdccd012cf9cf77f5b6ce0a4bd31ecab30bfe5449a9",
+      "controles": 7
+    },
+    {
+      "id": "B7",
+      "titulo": "Lector en el navegador",
+      "requiere": [
+        "B3"
+      ],
+      "criterio": "Segmentar páginas, distinguir una propuesta de una prueba y preservar procedencia en el intercambio.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "923a17a9854153b38f44f5ccdbe0d1d767e2e62aae5d900fae1fda0b1d8a93e6",
+      "controles": 13
+    },
+    {
+      "id": "B8",
+      "titulo": "Recorrido completo",
+      "requiere": [
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "criterio": "Ejecutar el lector y los expedientes en un navegador real. Rechazar fugas de red, vistas obsoletas, errores de entrada e inconsistencias de exportación.",
+      "estado": "verde",
+      "bloqueada_por": [],
+      "sha256": "5c4fde275be65a6f3ab18391853a7b1874a80f556fb89e9807783717c80d6d58",
+      "controles": 1
+    }
+  ]
+}

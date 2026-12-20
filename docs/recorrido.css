@@ -1,0 +1,35 @@
+#recorrido{padding-bottom:55px}
+#recorrido h2{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.13;margin:12px 0 22px}
+#recorrido .tarjeta{min-width:0}
+#recorrido .oscuro a,#recorrido .oscuro .rotulo{color:#9ee6d4}
+#recorrido label{display:flex;align-items:center;gap:10px;margin:12px 0}
+#recorrido input[type=checkbox]{accent-color:var(--verde);width:18px;height:18px;flex:none}
+#recorrido :is(input[type=date],select){max-width:100%;min-width:0;background:#fff;border:1px solid #9eb5ae;border-radius:6px;padding:8px 12px;color:inherit}
+#recorrido :is(select,summary):focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+#recorrido pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:18rem;overflow:auto}
+#vigencia{margin-top:24px}
+.fechas{display:flex;align-items:flex-start;gap:34px;flex-wrap:wrap}
+.fechas label{flex-direction:column;align-items:flex-start!important;font-weight:600}
+.pasaje-tiempo{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:15px;border-top:1px solid var(--borde);padding:12px 4px}
+.pasaje-tiempo[data-estado=aplicable_declarado]{color:#076759}
+#recorrido .muted,#detalle-evidencia{font-size:14px;color:var(--muted)}
+.verificaciones,#biblioteca{padding:44px 0 28px}
+#trayecto label{justify-content:space-between;flex-wrap:wrap;font-weight:bold}
+#recorrido .etapas{display:grid;grid-template-columns:1fr;gap:9px;margin:25px 0}
+.etapa{min-width:0;background:#fff;border:1px solid var(--borde);border-left:4px solid #84928f;border-radius:6px;padding:14px 18px;overflow-wrap:anywhere}
+.etapa summary{display:grid;grid-template-columns:35px 1fr auto;gap:10px;align-items:center;cursor:pointer;font-weight:bold;font-size:15px;list-style:none}
+.etapa summary::-webkit-details-marker{display:none}
+.etapa summary strong{font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+.etapa summary strong::after{content:" ＋";padding-left:9px}
+.etapa[open] summary strong::after{content:" −"}
+.etapa code{display:block;font-size:13px}
+.etapa.verde{border-left-color:var(--verde)}
+.etapa.verde strong{color:var(--verde)}
+.etapa.rojo{border-left-color:var(--coral)}
+.etapa.rojo strong,#bloqueos{color:#8e342b}
+.etapa.bloqueado{background:#f1f2ef}
+#recorrido .acciones{font-size:14px;gap:20px;align-items:center}
+.estudio{display:grid;grid-template-columns:minmax(235px,38%) 1fr;gap:32px;padding:24px 0;border-top:1px solid var(--borde);align-items:center}
+.estudio h3{font:normal clamp(22px,2.8vw,32px)/1.2 Georgia,serif;margin:12px 0 20px}
+.estudio video{width:100%;aspect-ratio:16/9;background:var(--tinta);border-radius:6px}
+@media(max-width:650px){.pasaje-tiempo,.estudio{grid-template-columns:minmax(0,1fr);gap:8px}.fechas{gap:3px}.etapa{padding:13px 10px}.etapa summary{grid-template-columns:24px 1fr;gap:6px}.etapa summary strong{grid-column:2}.estudio video{order:2}.estudio .acciones{flex-direction:row;flex-wrap:wrap}.estudio h3{margin-bottom:11px}#trayecto select{font-size:14px}}

@@ -1,0 +1,27 @@
+{
+  "pdf_sha256": "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3",
+  "paginas": 96,
+  "folios": [
+    3,
+    98
+  ],
+  "identificadores_de_articulo": 278,
+  "segmentos_superpuestos": 613,
+  "candidatos_por_pagina": {
+    "112": 35,
+    "113": 35,
+    "188": 57,
+    "26.2": 8,
+    "69.6": 23,
+    "69.10": 24,
+    "74.3": 25,
+    "138.2": 43,
+    "185.2": 56
+  },
+  "abstenciones": {
+    "untyped_anchor": 25,
+    "unmapped": 578,
+    "quarantine": 1
+  },
+  "alcance": "Exportación específica. Los números, huellas y páginas no validan el significado ni la vigencia."
+}

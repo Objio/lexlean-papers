@@ -1,0 +1,168 @@
+"""Recorrido autónomo. Sirve solo docs sobre loopback y bloquea tráfico ajeno."""
+import contextlib
+import functools
+import json
+import os
+import tempfile
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+if not __debug__:
+    raise SystemExit("Ejecutar sin optimización")
+www=Path(__file__).resolve().parents[1]/"docs"
+
+
+class Servidor(SimpleHTTPRequestHandler):
+    extensions_map={**SimpleHTTPRequestHandler.extensions_map,".mjs":"text/javascript"}
+    def log_message(self, *args):
+        pass
+
+
+def descargar(page, boton):
+    with page.expect_download() as archivo:
+        page.locator(boton).click()
+    return json.loads(Path(archivo.value.path()).read_text(encoding="utf8"))
+
+
+def revisar(page,w,estado):
+    page.wait_for_timeout(100)
+    desborde=page.evaluate("document.documentElement.scrollWidth-innerWidth")
+    assert desborde<=1,(estado,w,desborde)
+
+
+def recorrido(page,base,w):
+    errores, red=[],[]
+    def soloLocal(ruta):
+        pet=ruta.request
+        if pet.method=="GET" and (pet.url.startswith(base) or pet.url.startswith(("data:","blob:"))):
+            return ruta.continue_()
+        red.append(pet.method)
+        return ruta.abort()
+    page.on("pageerror",lambda e:errores.append(str(e)[:180]))
+    page.route("**/*",soloLocal)
+    page.set_default_timeout(12000)
+    res=page.goto(base,wait_until="load",timeout=40000)
+    assert res and res.ok
+    assert page.locator("h1:visible").count()==1
+    assert page.locator("#mini-hemiciclo > *").count()==32, errores
+    revisar(page,w,"portada")
+    page.locator("#ejemplo").click()
+    page.wait_for_selector("#resultado:not([hidden])",timeout=40000)
+    page.locator("#filtro").fill("69.10")
+    page.locator("#lista button").first.click()
+    page.wait_for_selector("#folio[data-pagina='1']")
+    datos=descargar(page,"#descargar")
+    assert datos["identificacion"]["clase"]=="extracto" and datos["paginas"]==1
+    assert not datos["binding"] and datos["proof_ref"] is None
+    items=datos["segmentos"]
+    assert len(items)==2
+    sub=next(s for s in items if s["fragment"]["localizador"]=="69.10")
+    assert sub["pagina"]==1 and sub["recibo"]["locator"]["page"]==24
+    assert sub["recibo"]["status"]=="candidate" and not sub["borrador"]["aplicable"]
+    pieza=descargar(page,"#descargar-uno")
+    assert pieza=={"fragment":sub["fragment"],"facts":{}}
+    revisar(page,w,"lector")
+    page.locator("#abrir-voto").click()
+    page.locator("#unanimidad").click()
+    assert "quórum" in page.locator("#dictamen").inner_text().lower()
+    page.locator("#igualdad").click()
+    assert "12" in page.locator("#dictamen").inner_text()
+    assert page.locator("#grande .si").count()==12
+    revisar(page,w,"votación")
+    page.locator("#abrir-casos").click()
+    page.locator("#caso-ejemplo").click()
+    page.wait_for_selector("#expediente:not([hidden])")
+    antes=descargar(page,"#descargar-caso")
+    assert antes["evaluacion"]["estado"]=="parcial"
+    assert len(antes["caso"]["partes"])==3 and len(antes["mapa"]["nodos"])==19
+    assert antes["binding"] is False and antes["proof_ref"] is None
+    assert len(antes["mapa"]["aristas"])==22
+    assert page.locator("#grafo [data-nodo]").count()==19
+    page.locator("#grafo [data-nodo='regla:N_SUP']").click()
+    assert "N_SUP" in page.locator("#seleccion").inner_text()
+    page.locator("#ver-minimos").click()
+    assert page.locator("#alternativas li").count()==2
+    assert "permite" in page.locator("#alternativas").inner_text().lower()
+    assert (descargar(page,"#descargar-caso"))["caso"]==antes["caso"]
+    revisar(page,w,"expediente")
+    page.locator("#aplicar-entrega").click()
+    despues=descargar(page,"#descargar-caso")
+    assert any(x["regla"]=="N_ENTREGA" for x in despues["evaluacion"]["consecuencias"])
+    assert not page.locator("#alternativas li").count()
+    page.locator("#abrir-pdf").click()
+    page.locator("#archivo").set_input_files({"name":"no.pdf","mimeType":"application/pdf","buffer":b"no es un PDF"})
+    page.wait_for_selector("#aviso:not([hidden])")
+    assert not page.locator("#resultado").is_visible()
+    assert "PDF" in page.locator("#aviso").inner_text()
+    page.locator("#abrir-casos").click()
+    page.locator("#registro").set_input_files({"name":"p.json","mimeType":"application/json","buffer":b'{"caso":{}}'})
+    page.wait_for_selector("#error-caso:not([hidden])")
+    assert descargar(page,"#descargar-caso")["caso"]==despues["caso"]
+    page.locator("#abrir-recorrido").click()
+    assert page.locator("#demostracion-coherencia").is_visible()
+    page.locator("#soporte-v").check()
+    page.locator("#soporte-f").check()
+    assert "conflicto" in page.locator("#estado-logico").inner_text().lower()
+    page.locator("#soporte-v").uncheck()
+    page.locator("#soporte-f").uncheck()
+    assert "sin dato" in page.locator("#estado-logico").inner_text().lower()
+    page.locator("#otra-lectura").check()
+    page.locator('#salida-tiempo h3',has_text='tensión').wait_for()
+    page.locator('#fecha-hecho').fill('2025-06-30')
+    page.locator('#salida-tiempo h3',has_text='Aplicación').wait_for()
+    page.locator('#fecha-ausente').check()
+    page.locator('#salida-tiempo [data-estado="applicability_unknown"]').wait_for()
+    page.locator('#local-ver').click()
+    assert 'superados' in page.locator('#resultado-local').inner_text()
+    revisar(page,w,"control")
+    if w==1366:
+        page.locator("#abrir-casos").click()
+        page.locator("#nuevo-caso").click()
+        page.locator("#agregar-parte").click()
+        page.locator("#agregar-hecho").click()
+        page.locator("#tab-pruebas").click()
+        page.locator("#pruebas-pdf").set_input_files(str(www/"ejemplo.pdf"))
+        page.locator("[data-prueba]").wait_for()
+        assert page.locator("[data-prueba]").count()==1
+        real=descargar(page,"#descargar-caso")
+        doc=real["caso"]["pruebas"][0]
+        assert doc["sha256"]==datos["sha256"] and doc["admision"]=="pendiente"
+        assert len(real["caso"]["partes"])>=2 and not real["evaluacion"]["consecuencias"]
+        assert "base64" not in json.dumps(real)
+        page.locator("#abrir-pdf").click()
+        page.locator("#ejemplo").click()
+        page.locator("#resultado:not([hidden])").wait_for()
+        page.locator("#trasladar").click()
+        page.locator("[data-regla]").wait_for()
+        p=descargar(page,"#descargar-caso")
+        assert p["caso"]["reglas"][0]["revisada"] is False
+        assert p["revisiones"]["R1"]["origen"]["sha256"]==datos["sha256"]
+        assert not p["evaluacion"]["consecuencias"]
+        page.locator("#abrir-pdf").click()
+        page.locator("#trasladar").click()
+        assert page.locator("[data-regla]").count()==1
+        revisar(page,w,"regla")
+        page.locator("#tab-pruebas").click()
+        page.locator("[data-prueba] input[type=number]").fill("2")
+        assert descargar(page,"#descargar-caso")["caso"]["pruebas"][0]["pagina"] is None
+    assert not errores and not red,(errores,red)
+    print(w, "lector, expediente, mapa, cambios, voto y coherencia verificados", flush=True)
+
+
+with contextlib.ExitStack() as stack:
+    servicio=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Servidor,directory=str(www)))
+    threading.Thread(target=servicio.serve_forever,daemon=True).start()
+    stack.callback(servicio.server_close)
+    stack.callback(servicio.shutdown)
+    base=f"http://127.0.0.1:{servicio.server_port}/"
+    play=stack.enter_context(sync_playwright())
+    browser=play.chromium.launch(headless=True,channel=os.getenv("LEXLEAN_CHROME","chrome") or None)
+    stack.callback(browser.close)
+    for ancho in (1366,390,320):
+        page=browser.new_page(viewport={"width":ancho,"height":850},accept_downloads=True,reduced_motion="reduce")
+        try:
+            recorrido(page,base,ancho)
+        finally:
+            page.close()

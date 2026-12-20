@@ -85,6 +85,12 @@ export async function preparar(t,sha,numero) {
   return {id:'S'+numero,pagina:t.pagina,fin:t.fin,fragment,propuesta,borrador,recibo,avisos};
 }
 
+export function folioImpreso(texto) {
+  const inicial=texto.trimStart().split(/\r?\n/u,1)[0].trim();
+  const coincidencia=/^[-–—]\s*([1-9]\d{0,3})\s*[-–—]$/u.exec(inicial);
+  return coincidencia?Number(coincidencia[1]):null;
+}
+
 export async function convertir(pdf,sha,notificar,cancelada) {
   const paginas=[], vacias=[];
   let caracteres=0;
@@ -104,6 +110,7 @@ export async function convertir(pdf,sha,notificar,cancelada) {
   if(trozos.length>10000)throw Error('Se superó el límite de segmentos. Selecciona una parte del documento.');
   const salida={
     schema:'lexleanrd.documento/1',sha256:sha, paginas:pdf.numPages, sin_texto:vacias,
+    folios_impresos:paginas.map(folioImpreso),
     identificacion:procedencia(sha),
     origen:ORIGENES.get(sha)||'Documento local sin identificar',estado:'revisión',binding:false,admitted:false,proof_ref:null,
     alcance:'Exportación de lectura. La extracción puede omitir encabezados o columnas. Revise el PDF. Las reglas requieren revisión humana.',
