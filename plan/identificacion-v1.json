@@ -1,0 +1,75 @@
+{
+  "protocolo": "lexleanrd.identificacion/1",
+  "edicion": "2026-12-20",
+  "base": "b5994a0f710045e75fdd6445737947b59d3b289c",
+  "caracter": "Predicciones formuladas a partir de un ejemplo conocido. Ensayo de software exploratorio. No es un prerregistro externo ni un ensayo en litigios.",
+  "pregunta": "¿Basta conocer todas las consecuencias para reconstruir qué reglas se activaron?",
+  "modelo": {
+    "premisas": [
+      "Hechos binarios determinados. Universo finito de todas las combinaciones, sin restricciones de factibilidad.",
+      "Dos reglas con efectos opuestos para la misma clave. La primera permite y la segunda prohíbe. Se compara la prioridad de la segunda con el escenario sin preferencia.",
+      "Cada regla tiene una función booleana de activación. El espacio de todas las funciones es más amplio que el lenguaje de requisitos y excepciones del taller.",
+      "Se distinguen ausencia de efecto, permiso, prohibición y conflicto. La observación de la activación previa de ambas reglas es adicional."
+    ],
+    "datos": "Ejemplo sintético del aviso y la excepción. Se conoce de antemano la construcción candidata en que una regla subordinada añade un requisito.",
+    "variables": [
+      "A significa aviso probado",
+      "X significa excepción probada"
+    ],
+    "expresiones": {
+      "permiso_1": "A",
+      "permiso_2": "A y X",
+      "prohibicion": "A y no X",
+      "prioridad": "prohibición sobre permiso, si ambas reglas se activan"
+    },
+    "exclusiones": [
+      "Normas no revisadas, prueba controvertida o ausente, prioridad cíclica o pendiente, grupos de más de dos reglas, estados temporales o modales adicionales.",
+      "Comparación con personas, inferencias sobre el funcionamiento de tribunales, pretensiones de novedad histórica o de precisión jurídica."
+    ]
+  },
+  "hipotesis": [
+    {
+      "id": "H1",
+      "afirmacion": "Con prioridad de la prohibición, la igualdad de salidas en una fila equivale a idéntica activación de las dos prohibiciones y coincidencia de permisos donde esa prohibición está inactiva."
+    },
+    {
+      "id": "H2",
+      "afirmacion": "Sin preferencia, distinguir conflicto y ausencia de efecto permite recuperar los dos indicadores de activación de cada fila."
+    },
+    {
+      "id": "H3",
+      "afirmacion": "Para m filas, todas las funciones de activación producen 4^m pares. Con prioridad, las salidas observables forman 3^m tablas. Una tabla con k prohibiciones admite 2^k pares de activaciones. Sin prioridad, las salidas detalladas forman 4^m tablas."
+    },
+    {
+      "id": "H4",
+      "afirmacion": "Dos pares distintos con la misma salida completa tienen la misma distancia mínima a cada salida desde cualquier fila si comparten el mismo conjunto de inversiones posibles y el mismo coste."
+    },
+    {
+      "id": "H5",
+      "afirmacion": "En el ejemplo de dos hechos las consecuencias y sus mínimos coinciden aun si la motivación de una fila difiere. Al remover solo la preferencia, ese desacuerdo se vuelve visible en la salida."
+    }
+  ],
+  "ensayos": {
+    "hechos": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "filas": "m = 2^n",
+    "enumeracion": "Producto cartesiano de las funciones de verdad, con una posición por combinación de hechos. Cada par ordenado de permiso y prohibición aparece una vez. Agrupar por tabla resultante y comparar histogramas de multiplicidad. El caso sin variables sirve de control de una fila.",
+    "unidades": [
+      "Pares ordenados de funciones",
+      "Tablas de resultados distintas",
+      "Pares no ordenados de modelos diferentes que comparten tabla de salida"
+    ],
+    "controles": [
+      "Contrastar en Lean la equivalencia por fila, el caso de dos hechos y la invariancia del coste para cualquier conjunto común de cambios.",
+      "Verificar el ejemplo con el generador de expedientes y el comprobador de Lean del taller. Examinar todos los subconjuntos de cambios con la misma base y el mismo objetivo.",
+      "Alterar deliberadamente la identificación desde el solo resultado, la prioridad y el tratamiento de conflicto. Exigir rechazo o contraejemplo.",
+      "Comprobar la suma de multiplicidades y el histograma con un recuento distinto de la enumeración. Rechazar tablas de entrada incompletas."
+    ],
+    "fallo": "Publicar y marcar como refutada cualquier hipótesis que discrepe en una fila admisible. Diferenciar fallo de compilación, refutación por cálculo y datos insuficientes. Conservar el protocolo si se corrige la implementación.",
+    "cierre": "Una réplica requiere el mismo contrato, los comandos, el código y las huellas. La validez del modelo en derecho aplicado queda pendiente."
+  }
+}
