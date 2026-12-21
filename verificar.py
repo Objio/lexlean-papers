@@ -50,6 +50,24 @@ ARCHIVOS = {
            "ejemplos/derivacion/resultado.json",
            "plan/identificacion-v1.json", "formal/Identificacion.lean",
            "conjeturas/identificacion.py", "evidencia/identificacion.json",
+           "plan/procedencia-v1.json", "formal/Procedencia.lean",
+           "formal/NegativosProcedencia.lean", "formal/Suplemento.lean",
+           "formal/NegativosSuplemento.lean", "docs/revision.mjs",
+           "docs/revision-ui.mjs", "docs/revision.css",
+           "docs/base-revision.txt", "docs/censo.mjs",
+           "pruebas/revision.test.mjs", "pruebas/censo.test.mjs",
+           "pruebas/generar_revision.mjs", "pruebas/descarga_revision.py",
+           "pruebas/revision_navegador.py", "pruebas/procedencia.py",
+           "comprobar_revision.py", "ejemplos/revision/solicitud.json",
+           "conjeturas/procedencia.py", "evidencia/procedencia.json",
+           "metodo/procedencia.md", "docs/base-registro.txt",
+           "formal/Registro.lean", "pruebas/registro.py",
+           "formal/CanonicoBase.lean", "formal/CanonicoFibra.lean", "formal/Canonico.lean",
+           "pruebas/canonico.py",
+           "pruebas/contraste_procedencia.py", "pruebas/censo.mjs",
+           "pruebas/lote.mjs", "pruebas/replica_pdf.py",
+           "pruebas/tabla_procedencia.py", "evidencia/filas_procedencia.csv",
+           "evidencia/revision_pdf.json",
            "pruebas/identificacion.py", "pruebas/serie.py",
            "docs/conocimiento.json", "docs/indice.mjs",
            "docs/indice.css", "docs/desempate.css",
@@ -174,6 +192,12 @@ def completo(plan, filas):
     return True
 
 
+def ejecutable(nombre):
+    """Admite un comando del PATH o un binario indicado de forma explícita."""
+    ruta = shutil.which(nombre)
+    return str(Path(ruta).absolute()) if ruta else nombre
+
+
 def mandatos(lean):
     nodo = shutil.which("node") or "node"
     def node_test(x):
@@ -190,7 +214,12 @@ def mandatos(lean):
                PY+["pruebas/desempate.py",lean],node_test("desempate")],
         "B7": [node_test("segmentos"), node_test("lector"), node_test("disposiciones"),node_test("remisiones"),
                PY+["-m","unittest","pruebas.complemento"]],
-        "B8": [node_test("derivacion"), PY+["pruebas/instancia.py",lean],
+        "B8": [node_test("revision"), node_test("censo"),
+               PY+["-m","unittest","pruebas.contraste_procedencia","pruebas.tabla_procedencia"],
+               PY+["pruebas/procedencia.py",lean], PY+["pruebas/registro.py",lean],
+               PY+["pruebas/canonico.py",lean],
+               PY+["pruebas/descarga_revision.py",lean], PY+["pruebas/revision_navegador.py"],
+               node_test("derivacion"), PY+["pruebas/instancia.py",lean],
                PY+["pruebas/identificacion.py",lean], PY+["pruebas/edicion.py"],
                PY+["pruebas/serie.py"], PY+["pruebas/calibracion.py"],
                PY+["-m","unittest","discover","-s","pruebas/estadistica"],
@@ -278,6 +307,7 @@ def main():
     g.add_argument("--emitir",action="store_true",help="Guarda el resultado completo, también si hay fallos")
     g.add_argument("--comprobar",action="store_true",help="Repite y coteja con el resultado publicado")
     opciones = p.parse_args()
+    opciones.lean = ejecutable(opciones.lean)
     recibo = verificar(plan_esperado(),opciones)
     ruta = RAIZ / RECIBO
     if opciones.emitir:

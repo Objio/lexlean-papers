@@ -1,0 +1,149 @@
+{
+  "protocolo": "lexleanrd.procedencia/1",
+  "plan_sha256": "70c2406c819ec6c403b094769e8013bd94cd78a0ceefe48653a41d9f228df52b",
+  "perfiles": 9,
+  "entradas": 240,
+  "resultados": {
+    "supported": 9,
+    "blocked": 129,
+    "open": 102
+  },
+  "objetivos": [
+    "fdcf751b48f538a86855445ad96f733e81f849c93104e1b6d394918b1d39ad8a",
+    "55696598acfacb83e3f1ea655ee7931fb88c3795fdd62d23e809bddc865dde32"
+  ],
+  "proyecciones": {
+    "G": {
+      "clases": 66,
+      "histograma": {
+        "1": 8,
+        "2": 24,
+        "4": 24,
+        "8": 9,
+        "16": 1
+      },
+      "errores_minimos": 174,
+      "abstenciones_minimas": 232,
+      "peor_ambiguedad": 16,
+      "bits": 4,
+      "particion_sha256": "32c17c5be39106875761d9f7acdd5a290a04de1bd00c136944f4fbf3377f036d"
+    },
+    "GP": {
+      "clases": 111,
+      "histograma": {
+        "1": 40,
+        "2": 48,
+        "4": 20,
+        "8": 3
+      },
+      "errores_minimos": 129,
+      "abstenciones_minimas": 200,
+      "peor_ambiguedad": 8,
+      "bits": 3,
+      "particion_sha256": "8fe95f1258efc00cc7b962c93b9a4daf54e8b378c28091620165086ac5d60d03"
+    },
+    "GM": {
+      "clases": 148,
+      "histograma": {
+        "1": 64,
+        "2": 80,
+        "4": 4
+      },
+      "errores_minimos": 92,
+      "abstenciones_minimas": 176,
+      "peor_ambiguedad": 4,
+      "bits": 2,
+      "particion_sha256": "9c7c6f6b77bef2c6cab6446f5a18a4375172fd358bb41cd2436d642acf2f6efe"
+    },
+    "GPM": {
+      "clases": 240,
+      "histograma": {
+        "1": 240
+      },
+      "errores_minimos": 0,
+      "abstenciones_minimas": 0,
+      "peor_ambiguedad": 1,
+      "bits": 0,
+      "particion_sha256": "03921c58b864f05fd869f11d3e50b57b03d665c4aa0f5e107c8f49326ef0e791"
+    }
+  },
+  "testigo_mayor": {
+    "perfiles": [
+      "26.2",
+      "74.3"
+    ],
+    "filas": 16,
+    "objetivos_sha256": "7b2cc794ccd7999d05054a537aae131738be4713bed38e5dece6c4bfa84464b9",
+    "indices_desde_cero": [
+      146,
+      147,
+      150,
+      151,
+      162,
+      163,
+      166,
+      167,
+      218,
+      219,
+      222,
+      223,
+      234,
+      235,
+      238,
+      239
+    ]
+  },
+  "para_activar": [
+    {
+      "rectificaciones": 0,
+      "datos_nuevos": 0,
+      "entradas": 9
+    },
+    {
+      "rectificaciones": 0,
+      "datos_nuevos": 1,
+      "entradas": 34
+    },
+    {
+      "rectificaciones": 0,
+      "datos_nuevos": 2,
+      "entradas": 44
+    },
+    {
+      "rectificaciones": 0,
+      "datos_nuevos": 3,
+      "entradas": 24
+    },
+    {
+      "rectificaciones": 1,
+      "datos_nuevos": 0,
+      "entradas": 17
+    },
+    {
+      "rectificaciones": 1,
+      "datos_nuevos": 1,
+      "entradas": 44
+    },
+    {
+      "rectificaciones": 1,
+      "datos_nuevos": 2,
+      "entradas": 36
+    },
+    {
+      "rectificaciones": 2,
+      "datos_nuevos": 0,
+      "entradas": 11
+    },
+    {
+      "rectificaciones": 2,
+      "datos_nuevos": 1,
+      "entradas": 18
+    },
+    {
+      "rectificaciones": 3,
+      "datos_nuevos": 0,
+      "entradas": 3
+    }
+  ],
+  "alcance": "Estudio de reconstrucción de entradas en dominios finitos. La identificación perfecta dentro del catálogo no prueba autenticidad, vigencia, interpretación ni decisión correcta. El navegador genera objetivos y se abstiene."
+}

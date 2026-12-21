@@ -582,6 +582,16 @@
           "titulo": "Respaldo y contradicción en Lean",
           "ruta": "formal/Nucleo.lean",
           "sha256": "6c241db16219ec13bb08d273a51e86a4e41442292974bf9a14b682b722b37454"
+        },
+        {
+          "titulo": "Distintas premisas, el mismo código",
+          "ruta": "metodo/procedencia.md",
+          "sha256": "917307d9ce39fb4a90d4eda35f9dcfe19f0c1694870201541caa73e37800aeb7"
+        },
+        {
+          "titulo": "Recuperación de lo declarado en Lean",
+          "ruta": "formal/Registro.lean",
+          "sha256": "61d44114e2647d38c7e932af5c75100a011282a82a2d95626a5e596845a8f40b"
         }
       ],
       "seguir": [
@@ -720,6 +730,26 @@
           "titulo": "Resultados de la instancia",
           "ruta": "ejemplos/derivacion/resultado.json",
           "sha256": "957f530f4e30c49769847d073059c940b09ee8a8482ecbf6e28f055097ff950c"
+        },
+        {
+          "titulo": "Distintas premisas, el mismo código",
+          "ruta": "metodo/procedencia.md",
+          "sha256": "917307d9ce39fb4a90d4eda35f9dcfe19f0c1694870201541caa73e37800aeb7"
+        },
+        {
+          "titulo": "Límites de la reconstrucción",
+          "ruta": "evidencia/procedencia.json",
+          "sha256": "a68d67d15f292df6e6c064ca7c09c2e52a262d0e0666115a0add32b11c6edd41"
+        },
+        {
+          "titulo": "Clases de entradas y abstención en Lean",
+          "ruta": "formal/Procedencia.lean",
+          "sha256": "da41097891a125b43f5691a97abf400ed38ea0c0fd4aa0c46aca7e8e4995787e"
+        },
+        {
+          "titulo": "Tamaño mínimo del alfabeto en Lean",
+          "ruta": "formal/Suplemento.lean",
+          "sha256": "31467a970358f480ff240cf933093d2b7c7345f9ec9712a5beb2e83884b1b118"
         }
       ],
       "seguir": [
@@ -761,6 +791,26 @@
           "titulo": "Pruebas y controles negativos",
           "ruta": "pruebas/identificacion.py",
           "sha256": "0b06abf898b4e09b2c1a5438c07606d40be73ae96ec4051af9dad34970ff38e3"
+        },
+        {
+          "titulo": "Distintas premisas, el mismo código",
+          "ruta": "metodo/procedencia.md",
+          "sha256": "917307d9ce39fb4a90d4eda35f9dcfe19f0c1694870201541caa73e37800aeb7"
+        },
+        {
+          "titulo": "Censo de los nueve perfiles",
+          "ruta": "evidencia/filas_procedencia.csv",
+          "sha256": "92aabd2928658fa581a015c492af0b0e49239063fcae51e9a736cf73c1d61155"
+        },
+        {
+          "titulo": "Pruebas de instancia sobre el PDF",
+          "ruta": "evidencia/revision_pdf.json",
+          "sha256": "7248ae4aeef62acf30d1f5e7e368f87c8d093a9b4bd642193dc8986cb193674e"
+        },
+        {
+          "titulo": "Verificar la descarga",
+          "ruta": "comprobar_revision.py",
+          "sha256": "ee6ea870a237a3b5a3e9ed4e09c19fef2f15c02c6355d20f1250ae9860f12946"
         }
       ],
       "seguir": [
@@ -886,9 +936,9 @@
           "sha256": "37a55d4f1062e424b084693074df349317284c23289558206916b285a9ef1edf"
         },
         {
-          "titulo": "Perfiles y multiplicidades",
-          "ruta": "evidencia/consejo.json",
-          "sha256": "bdcbf135ae143c966af50bff546eed148f2f87550c96f800a78326c102e3ad9b"
+          "titulo": "Recuperación de lo declarado en Lean",
+          "ruta": "formal/Registro.lean",
+          "sha256": "61d44114e2647d38c7e932af5c75100a011282a82a2d95626a5e596845a8f40b"
         },
         {
           "titulo": "Costes y acciones por grupo",

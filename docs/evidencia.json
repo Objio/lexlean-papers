@@ -12,8 +12,8 @@
       "criterio": "Rechazar etapas omitidas, ciclos, evidencias vacías, entradas alteradas y fallos heredados.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "e54c247d218f8cf5262b0d2ee1d3a528b34e4065b1aa3a382fc74f855fadd443",
-      "controles": 17
+      "sha256": "cee6a52326b5773a38263fe02b50cdfe387bf6553e3377b3197d25e02b553c02",
+      "controles": 20
     },
     {
       "id": "B1",
@@ -24,7 +24,7 @@
       "criterio": "Distinguir ausencia, respaldo, refutación y conflicto por clave. Bloquear la doble certificación y comprobar 3 falsedades.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "99b1b8c9d438284fdc80aa4eeebe57bdfd42dcc18f5477040d804a8711dafb02",
+      "sha256": "41e27da92491f4e584e2fccca6346f4a5a6818ac70527195b57231dfd523709f",
       "controles": 1
     },
     {
@@ -36,7 +36,7 @@
       "criterio": "Exigir habilitación, vigencia, supuesto y excepciones resueltas. Exhibir conflictos y probar con Lean cuándo se desplaza una regla.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "be7fb75e89b038340ae4da95a103ee42acfc0ce5d0fa2a8668c503fa3f3f8064",
+      "sha256": "91170907600b233a699e30715e2689a875c2199fb7e61a0ed4e2111975c20786",
       "controles": 8
     },
     {
@@ -48,7 +48,7 @@
       "criterio": "Reconocer exclusivamente anclas contrastadas. Aislar ediciones discordantes, texto truncado y localizadores ambiguos.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "5aed5e8c03e785549cd7ab66c130a5d2bd7c9d3510e83df62bc67b86b6da6944",
+      "sha256": "1f495062dc576b0c21d4d048496b3d999e8519b8c5e4c514e2fcfa401d3768fb",
       "controles": 18
     },
     {
@@ -61,7 +61,7 @@
       "criterio": "Distinguir aportación, admisibilidad, valoración y consecuencia. Conservar quién aportó la prueba y por qué se activa la regla.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "69a09641cbc1cae6b06693f799b6ef7f001840a54cd5ce7dca26483da96fb435",
+      "sha256": "ce8a89523a8ce795e40916aa925a650b6bcdbb60a010b0723045300577e8f177",
       "controles": 22
     },
     {
@@ -73,7 +73,7 @@
       "criterio": "Exhibir razones y buscar por cardinalidad con hipótesis explícitas. Detenerse ante agotamiento sin anunciar falsos mínimos.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "fc8df5aaf531396f1c11110d758fd1bf09d1105061cf9c12bacba4b6fde5ebf2",
+      "sha256": "3ad092f1fa2dcdc377585bba70a3fb8421aff860f84571fdf2e49e2b477594d1",
       "controles": 7
     },
     {
@@ -85,7 +85,7 @@
       "criterio": "Reproducir el recuento, sus fronteras y los controles negativos. Separar enumeración, extrapolación y demostración.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "32ceb51433c2668215788b4870dd8a827cad1e92704110efcea14232129540e4",
+      "sha256": "eecc640e3e56485b9c5894f23d52b9b64ed572f73dab9ddc4c6105e690c733bd",
       "controles": 29
     },
     {
@@ -97,7 +97,7 @@
       "criterio": "Segmentar páginas, distinguir una propuesta de una prueba y preservar procedencia en el intercambio.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "4526df1b3c7fe51898187e11afc3978223cac534f4d382072ff1e01d5a77fa10",
+      "sha256": "92477f7e64a7a832293ab04eac4ae4d46c3cfdea3f0f52cff095de25657497d6",
       "controles": 30
     },
     {
@@ -111,8 +111,8 @@
       "criterio": "Ejecutar el lector y los expedientes en un navegador real. Rechazar fugas de red, vistas obsoletas, errores de entrada e inconsistencias de exportación.",
       "estado": "verde",
       "bloqueada_por": [],
-      "sha256": "f9a11f7aa4a1d2742e02c59ea26d93de5c8be71cc160b7a53ff7008e6c06e949",
-      "controles": 43
+      "sha256": "1115bdd8d85e594fda596f1347799d7d2ed9fefcf42a42a8dda573b40949f431",
+      "controles": 63
     }
   ]
 }

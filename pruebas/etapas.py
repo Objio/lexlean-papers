@@ -15,6 +15,33 @@ class Controles(unittest.TestCase):
         self.plan = v.plan_esperado()
         self.ids = [s["id"] for s in self.plan["etapas"]]
 
+    def test_lean_por_nombre_y_ruta(self):
+        nombre = Path(sys.executable).name
+        encontrado = v.shutil.which(nombre)
+        if encontrado:
+            self.assertEqual(Path(v.ejecutable(nombre)).absolute(), Path(encontrado).absolute())
+        self.assertEqual(Path(v.ejecutable(sys.executable)), Path(sys.executable))
+        self.assertEqual(v.ejecutable('sin-ejecutable-lexlean-0901'), 'sin-ejecutable-lexlean-0901')
+
+    def test_censo_lean_cotejado_con_la_tabla(self):
+        nombres = ["formal/CanonicoBase.lean", "formal/CanonicoFibra.lean", "formal/Canonico.lean",
+                   "pruebas/canonico.py", "evidencia/filas_procedencia.csv"]
+        self.assertTrue(set(nombres) <= set(v.entradas("B8")))
+        self.assertTrue(any("pruebas/canonico.py" in cmd for cmd in v.mandatos("lean")["B8"]))
+
+    def test_reconstruccion_de_premisas_requiere_contraste_y_rechazos(self):
+        archivos=set(v.entradas("B8"))
+        self.assertTrue({"plan/procedencia-v1.json", "docs/revision.mjs", "docs/revision-ui.mjs",
+                         "docs/revision.css","docs/censo.mjs", "docs/base-revision.txt",
+                         "formal/Procedencia.lean","formal/NegativosProcedencia.lean",
+                         "formal/Suplemento.lean","formal/NegativosSuplemento.lean",
+                         "pruebas/generar_revision.mjs", "comprobar_revision.py", "ejemplos/revision/solicitud.json",
+                         "conjeturas/procedencia.py","evidencia/procedencia.json","metodo/procedencia.md"} <= archivos)
+        for prueba in ["pruebas/revision.test.mjs","pruebas/censo.test.mjs","pruebas/procedencia.py",
+                       "pruebas/descarga_revision.py","pruebas/revision_navegador.py"]:
+            self.assertIn(prueba,archivos)
+            self.assertTrue(any(prueba in c for c in v.mandatos("lean")["B8"]))
+
     def test_disposiciones_y_sus_criterios_estan_en_el_recibo(self):
         self.assertTrue({"plan/disposiciones-v1.json","docs/disposiciones.mjs",
                          "pruebas/disposiciones.test.mjs","pruebas/complemento.py",

@@ -8,6 +8,7 @@
 <meta name="description" content="Convierte un PDF en pasajes jurídicos trazables, explora sus reglas y pon a prueba las conclusiones. Laboratorio académico de LEXLEAN RD.">
 <link rel="icon" href="./signo.svg"><link rel="stylesheet" href="./estilo.css">
 <link rel="stylesheet" href="./casos.css"><link rel="stylesheet" href="./derivacion.css"><link rel="stylesheet" href="./recorrido.css"><link rel="stylesheet" href="./indice.css"><link rel="stylesheet" href="./desempate.css">
+<link rel="stylesheet" href="./revision.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -68,6 +69,7 @@
         <button type="button" class="texto" id="volver-disposicion" hidden></button>
         <h2 id="ref"></h2><span id="estado" class="sello"></span>
         <p id="razon"></p><div id="enlaces-disposicion"></div><blockquote id="extracto"></blockquote>
+        <button id="ensayar" class="btn" aria-haspopup="dialog" hidden>Probar condiciones y ver Lean →</button>
         <dl id="atributos"></dl>
         <details><summary>Ver el registro LexLeanRD</summary><pre id="json"></pre></details>
         <button class="linea" id="trasladar">Revisar en un expediente →</button>
@@ -231,5 +233,52 @@
   <div id="expediente" hidden></div>
 </section>
 </main>
+<dialog id="dialogo-revision" aria-labelledby="titulo-revision">
+  <div class="r-cabeza">
+    <div><div id="fuente-revision" class="rotulo"></div>
+      <h2 id="titulo-revision">¿Qué activa esta regla?</h2></div>
+    <button id="cerrar-revision" aria-label="Cerrar revisión" autofocus>×</button>
+  </div>
+  <div class="r-contenido">
+    <div class="r-entrada">
+      <div class="rotulo">Lectura propuesta</div>
+      <p id="lectura-revision"></p>
+      <details class="r-cita"><summary>Cotejar el pasaje</summary>
+        <blockquote id="pasaje-revision"></blockquote>
+        <a id="enlace-revision" target="_blank" rel="noopener">Ver en el original ↗</a>
+      </details>
+      <fieldset><legend>Premisas del ensayo</legend>
+        <div id="premisas-revision"></div>
+      </fieldset>
+      <p class="r-aclaracion">Cada respuesta es un supuesto. «Sin aportar» deja la premisa fuera de la solicitud. «Desconocido» deja constancia de la duda.</p>
+    </div>
+    <div class="r-lectura">
+      <section id="resultado-revision" role="status" aria-live="polite" aria-atomic="true">
+        <span id="valor-revision"></span><h3 id="conclusion-revision"></h3>
+        <ul id="razones-revision"></ul>
+      </section>
+      <section id="cambios-revision"></section>
+      <section id="coincidencias">
+        <strong id="cantidad-origenes"></strong>
+        <div><b id="titulo-origenes"></b><p id="ejemplo-origenes"></p></div>
+      </section>
+    </div>
+  </div>
+  <section class="r-verificacion">
+    <p id="error-revision" role="alert" hidden></p>
+    <details id="detalle-prueba"><summary>Ver los cinco objetivos Lean y la traza</summary>
+      <p>Los tres primeros comprueban la evaluación, la pila y la falta de autorización. Los dos siguientes reconstruyen la declaración y repiten el cálculo con los datos del registro. Verifica el archivo en Lean para comprobarlos.</p>
+      <pre id="texto-objetivos" tabindex="0"></pre>
+      <dl id="datos-revision"></dl>
+      <a href="https://github.com/Objio/lexlean-papers/blob/publicacion/metodo/procedencia.md" target="_blank" rel="noopener">Reproducir el ensayo y comprobar las descargas ↗</a>
+    </details>
+    <p class="r-limite"><strong>Sin decisión jurídica.</strong> Quedan pendientes la identidad del documento, el orden de las páginas, la vigencia, la aplicabilidad, la interpretación independiente y la prueba de la instancia.</p>
+    <div class="r-acciones" aria-label="Descargas">
+      <button id="recibo-revision" class="btn" disabled>Recibo JSON ↓</button>
+      <button id="lean-revision" class="linea" disabled>Archivo Lean ↓</button>
+      <button id="solicitud-revision" class="texto" disabled>Solicitud ↓</button>
+    </div>
+  </section>
+</dialog>
 <footer><div class="ancho"><p><strong>LEXLEAN RD</strong> · Prototipo de investigación</p><p>Resultados condicionales sujetos a revisión humana.</p><a href="https://github.com/Objio/lexlean-papers/blob/publicacion/AUTORIA.md" target="_blank" rel="noopener">Autoría y método ↗</a></div></footer>
 </body></html>

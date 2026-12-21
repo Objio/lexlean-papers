@@ -1,0 +1,15 @@
+{
+  "documento": {
+    "sha256": "bbaaf90ebad6bf2dfb23aa64fb8562bcd92460a7ddb2101a2da5edc310813b6b",
+    "pagina": 1,
+    "id": "S2"
+  },
+  "fragment": {
+    "norma": "CONSTITUCION-2024",
+    "localizador": "69.10",
+    "texto": "10) Las normas del debido proceso se aplicarán a toda clase de actuaciones judiciales y administrativas."
+  },
+  "facts": {
+    "actuacion_judicial_o_administrativa": true
+  }
+}

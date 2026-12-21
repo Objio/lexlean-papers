@@ -1,4 +1,5 @@
 import {archivoPDF, convertir} from './fuente.mjs';
+import {iniciarRevision} from './revision-ui.mjs';
 import {modeloVoto} from './segmentos.mjs';
 import {iniciarExpediente} from './expediente.mjs';
 import {iniciarRecorrido} from './recorrido.mjs';
@@ -34,6 +35,7 @@ function descargar(nombre,datos){
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 }
 const comunes={$,crear,texto,ver,lista,descargar};
+const revision=iniciarRevision(comunes);
 const expediente=iniciarExpediente(comunes);
 const recorrido=iniciarRecorrido(comunes);
 const desempate=iniciarDesempate(comunes,async ()=>{
@@ -43,10 +45,23 @@ const desempate=iniciarDesempate(comunes,async ()=>{
 });
 
 function vista(destino){
+  if(destino==='revision'){
+    vista('pdf');
+    if(segmento?.recibo?.status==='candidate')$('ensayar').click();
+    else if(!salida&&!documento&&$('progreso').hidden){
+      const turno=numero+1;
+      abrir(null,true).then(()=>{
+        if(numero===turno&&salida?.identificacion.clase==='extracto'&&
+          segmento?.fragment.localizador==='69.10'&&!$('pdf').hidden)$('ensayar').click();
+      });
+    }
+    return;
+  }
   const serie=destino==='biblioteca'||/^P[1-5]\.[1-7]$/.test(destino);
   const consejo=destino==='desempate';
   const id=serie?'recorrido':consejo?'voto':destino;
   if(!['pdf','voto','casos','recorrido'].includes(id))return;
+  if(id!=='pdf')revision.cerrar();
   for(const b of document.querySelectorAll('[data-vista]')){
     const activa=b.dataset.vista===id;
     b.setAttribute('aria-pressed',String(activa));
@@ -67,6 +82,7 @@ for(const b of document.querySelectorAll('[data-vista],[data-cambiar]')){
 let numero=0, pagina=1, paginaAncla=1, documento=null, salida=null, segmento=null, tarea=null, dibujando=0;
 let entradas=[],soloDisposiciones=false;
 function soltar(){
+  revision.limpiar();
   const previo=documento;
   numero++;
   dibujando++;
@@ -142,6 +158,7 @@ const razones={
 };
 const muestra=t=>t.length?t.join('\n'):'Sin identificar';
 function mostrar(s,salto=null){
+  revision.situar(salto?null:s,salida.sha256);
   segmento=s;
   paginaAncla=salto?.link.pagina??s.pagina;
   const enlaces=$('enlaces-disposicion'),regreso=$('volver-disposicion');

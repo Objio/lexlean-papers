@@ -1,0 +1,20 @@
+{
+  "protocolo": "lexleanrd.revision-documental/1",
+  "pdf_sha256": "0f4da013601cbb9dda0cd6ec7695611180ec0d1af51550041ed67875f56dcaa3",
+  "perfiles": 9,
+  "filas": 240,
+  "objetivos": 1200,
+  "grupos_antes_de_recuperar": 66,
+  "grupos_con_resguardo": 240,
+  "tabla_sha256": "92aabd2928658fa581a015c492af0b0e49239063fcae51e9a736cf73c1d61155",
+  "recibos_sha256": "216aba8d265f92762b9367180700314782dc27f6b95b2ce5da45978d2b2f5a41",
+  "resultados": {
+    "supported": 9,
+    "blocked": 129,
+    "open": 102
+  },
+  "decisiones": {
+    "abstain": 240
+  },
+  "limite": "Verifica supuestos hipotéticos y su representación en una edición concreta."
+}
