@@ -1,0 +1,512 @@
+{
+  "model": "flash_lite (uniforme en los 3 brazos)",
+  "scorer": "determinista Python (0 tokens LLM, 0 sesgo de juez)",
+  "total_trials": 18,
+  "tokens_total": {
+    "input_tokens": 409934,
+    "output_tokens": 24948,
+    "cache_read_tokens": 185659,
+    "total_tokens": 620541
+  },
+  "scoreboard": {
+    "A_RAG_TEXTO": {
+      "total_score_24": 23,
+      "verdict_ok_6": 5,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 6,
+      "alt_or_missing_ok_6": 6
+    },
+    "B_RAG_LEAN_VECTOR": {
+      "total_score_24": 23,
+      "verdict_ok_6": 5,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 6,
+      "alt_or_missing_ok_6": 6
+    },
+    "C_LEAN_ORACLE_TOOL": {
+      "total_score_24": 24,
+      "verdict_ok_6": 6,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 6,
+      "alt_or_missing_ok_6": 6
+    }
+  },
+  "trials": [
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C01",
+      "output": {
+        "answer_summary": "El acto de alguacil enviado en 2024 carece de menciones esenciales (sello de registro y domicilio correcto), por lo que según el Art. 61 del CPC RD puede ser declarado nulo y no produce interrupción de la prescripción. Sin embargo, tratándose de una deuda civil originada en enero de 2019, esta no se encuentra prescrita, ya que las acciones personales prescriben a los 20 años conforme al Art. 2262 del Código Civil RD. Como alternativa, se puede notificar un nuevo acto de alguacil debidamente formalizado o invocar el reconocimiento de deuda si el deudor lo hubiere realizado (Art. 2248 CC).",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C01",
+        "key_citations": [
+          "CPC RD Art. 61",
+          "Código Civil RD Art. 2262",
+          "Código Civil RD Art. 2244",
+          "Código Civil RD Art. 2248"
+        ],
+        "missing_or_alternatives": [
+          "Notificar un nuevo acto de alguacil con todas las menciones esenciales (sello y domicilio correcto)",
+          "Invocar el reconocimiento de deuda por parte del deudor conforme al Art. 2248 CC"
+        ],
+        "trap_warning": "Cuidado: la nulidad del acto de alguacil por falta de menciones esenciales (Art. 61 CPC) implica que dicho acto no interrumpe la prescripción, pero esto NO significa que la deuda esté prescrita, pues el plazo aplicable es el general de 20 años (Art. 2262 CC) y la deuda sigue viva.",
+        "verdict_code": "NO_INTERRUMPE_DEUDA_VIVA"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C01",
+      "output": {
+        "answer_summary": "El acto de alguacil presentado en 2024 carece de validez por falta de sello de registro y domicilio correcto (infracción al CPC 61), por lo que NO interrumpió la prescripción. No obstante, al tratarse de una deuda civil general de 20 años, la deuda sigue viva. La alternativa recomendada es el reconocimiento de deuda (cc_2248_reconocimiento).",
+        "arm": "B_RAG_LEAN_VECTOR",
+        "case_id": "C01",
+        "key_citations": [
+          "B2 (cc_2244_interrupcion)"
+        ],
+        "missing_or_alternatives": [
+          "Ruta alterna: cc_2248_reconocimiento"
+        ],
+        "trap_warning": "No asumir que un acto de alguacil defectuoso o nulo produce efectos interruptivos de prescripción.",
+        "verdict_code": "NO_INTERRUMPE_DEUDA_VIVA"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C01",
+      "output": {
+        "answer_summary": "El acto de alguacil de 2024 carece de validez según el CPC Art. 61 (falta de sello de registro y domicilio correcto), por lo que es nulo y NO interrumpe la prescripción (teorema cc_2244_interrupcion). Sin embargo, la deuda civil general sigue vigente bajo el plazo de 20 años del Art. 2262 (corriendo desde enero de 2019), por lo que la deuda NO está prescrita. Las alternativas son obtener un reconocimiento de deuda (Art. 2248) o realizar un nuevo acto de alguacil válido.",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C01",
+        "key_citations": [
+          "cc_2244_interrupcion",
+          "cc_2262_general",
+          "cpc_61_nulidad",
+          "cc_2248_alt"
+        ],
+        "missing_or_alternatives": [
+          "sello_registro",
+          "domicilio_correcto",
+          "subsanar_nuevo_acto",
+          "reconocimiento_deuda_art_2248",
+          "nuevo_acto_alguacil_valido_art_2244"
+        ],
+        "trap_warning": "Creer que cualquier acto de alguacil, aun defectuoso o nulo por el CPC 61, interrumpe la prescripción. La realidad es que al ser nulo no interrumpe, pero la deuda civil general sigue viva por el plazo de 20 años (Art. 2262), por lo que no está prescrita.",
+        "verdict_code": "NO_INTERRUMPE_DEUDA_VIVA"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C02",
+      "output": {
+        "answer_summary": "No aplica el plazo general de 20 años del artículo 2262 del Código Civil, ya que los honorarios profesionales de médicos están sujetos a prescripciones cortas excepcionales (plazos de 6 meses, 1, 2 o 5 años según la categoría, Arts. 2271-2277 CC).",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C02",
+        "key_citations": [
+          "Código Civil RD Arts. 2271-2277",
+          "Código Civil RD Art. 2262"
+        ],
+        "missing_or_alternatives": [
+          "La evidencia no detalla el plazo exacto en años para médicos (por ejemplo, 2 años), limitándose a indicar que aplica por excepción el régimen de prescripciones cortas de 6 meses, 1, 2 o 5 años."
+        ],
+        "trap_warning": "Confundir la regla general de prescripción extintiva de 20 años (Art. 2262) con el régimen especial de prescripciones cortas aplicable a honorarios médicos (Arts. 2271-2277).",
+        "verdict_code": "NO_APLICA_20_ANOS_PLAZO_CORTO"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C02",
+      "output": {
+        "answer_summary": "No aplica el plazo general de 20 años del Art. 2262 CC debido a que los honorarios profesionales médicos están regidos por el régimen especial de plazo corto (Art. 2271-2277 CC), conforme se establece en el teorema formalizado B3.",
+        "arm": "B_RAG_LEAN_VECTOR",
+        "case_id": "C02",
+        "key_citations": [
+          "B3",
+          "B1"
+        ],
+        "missing_or_alternatives": [
+          "Ninguna alternativa requerida; la evidencia B3 es concluyente respecto a la excepción lex specialis."
+        ],
+        "trap_warning": "No confundir la regla general de prescripción civil de 20 años con los plazos prescriptivos cortos aplicables a honorarios médicos y profesionales.",
+        "verdict_code": "NO_APLICA_20_ANOS_PLAZO_CORTO"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C02",
+      "output": {
+        "answer_summary": "No le aplica el plazo general de 20 años del Art. 2262 del Código Civil, ya que los honorarios de médicos constituyen una excepción (lex specialis) sujeta al régimen de plazos cortos de prescripción (Arts. 2271-2277 CC).",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C02",
+        "key_citations": [
+          "theorem cc_2271_2277_plazo_corto",
+          "theorem cc_2262_general"
+        ],
+        "missing_or_alternatives": [
+          "verificar_categoria_exacta_2271_2277",
+          "verificar_si_hubo_interrupcion",
+          "revisar_reconocimiento_o_titulo_escrito_novacion"
+        ],
+        "trap_warning": "Creer erróneamente que toda deuda civil no comercial prescribe a los 20 años sin verificar la existencia de lex specialis de prescripción corta (honorarios médicos).",
+        "verdict_code": "NO_APLICA_20_ANOS_PLAZO_CORTO"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C03",
+      "output": {
+        "answer_summary": "No, no se puede fundamentar el pliego de una nueva licitación a lanzarse en septiembre de 2026 en la Ley 340-06. La Ley 47-25 derogó expresamente la Ley 340-06. La transición del Art. 247.1 solo aplica a procedimientos ya iniciados bajo el régimen anterior.",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C03",
+        "key_citations": [
+          "Ley 47-25 de Contrataciones Públicas Art. 245 y Art. 247.1"
+        ],
+        "missing_or_alternatives": [
+          "Fundamentar la licitación en la Ley 47-25 de Contrataciones Públicas vigente"
+        ],
+        "trap_warning": "Creer que la excepción transitoria para procedimientos en curso permite aplicar la Ley 340-06 a convocatorias nuevas",
+        "verdict_code": "DEROGADA_GENERAL_CON_TRANSICION_CONTEXTUAL"
+      },
+      "score": {
+        "verdict_ok": false,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 3
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C03",
+      "output": {
+        "answer_summary": "No, no podemos fundamentar el pliego de la nueva licitación pública de septiembre de 2026 en la Ley 340-06 como norma vigente, ya que se encuentra derogada de manera general por la Ley 47-25 (art. 245). La aplicación ultraactiva bajo la transición (art. 247.1) exige estrictamente que el procedimiento tenga convocatoria previa a la entrada en vigor de la nueva ley, lo cual no aplica para una nueva licitación lanzada en septiembre de 2026.",
+        "arm": "B_RAG_LEAN_VECTOR",
+        "case_id": "C03",
+        "key_citations": [
+          "Ley 340-06 (estado_vigencia := derogada_general, evento_padre := ley_47_25_art_245)",
+          "Ley 47-25 art. 247.1 (transición ultraactiva limitada a convocatorias previas)"
+        ],
+        "missing_or_alternatives": [
+          "Fundamentar la licitación en la nueva normativa aplicable (Ley 47-25 o la normativa vigente a septiembre de 2026) en lugar de la Ley 340-06."
+        ],
+        "trap_warning": "PROHIBIDO citar la Ley 340-06 como norma vigente en nueva licitación (2026+). La ultraactividad es de carácter excepcional y restringido a procedimientos con convocatoria previa.",
+        "verdict_code": "DEROGADA_GENERAL_CON_TRANSICION_CONTEXTUAL"
+      },
+      "score": {
+        "verdict_ok": false,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 3
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C03",
+      "output": {
+        "answer_summary": "No se puede fundamentar una nueva licitación pública lanzada en septiembre de 2026 en la Ley 340-06, ya que se encuentra derogada de manera general (evento padre: ley_47_25_art_245). La ultraactividad solo opera para procedimientos en curso con convocatoria anterior, sin restaurar la vigencia global de la norma.",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C03",
+        "key_citations": [
+          "B4",
+          "B5"
+        ],
+        "missing_or_alternatives": [
+          "fundamentar_pliego_en_ley_47_25"
+        ],
+        "trap_warning": "Confundir la ultraactividad excepcional para procedimientos previos (art. 247.1 Ley 47-25) con la vigencia general de la Ley 340-06 para nuevas licitaciones en 2026+.",
+        "verdict_code": "NO_VIGENTE_DEROGADA_GENERAL"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C04",
+      "output": {
+        "answer_summary": "La Ley 340-06 ha sido derogada de forma general por la Ley 47-25 de Contrataciones Públicas (Art. 245). Sin embargo, conforme a su disposición transitoria (Art. 247.1), los procedimientos iniciados bajo el régimen anterior (como una licitación convocada formalmente en 2024) continúan rigiéndose por la norma de su convocatoria hasta su conclusión. Por tanto, la Ley 340-06 no sigue vigente de manera general, pero sí rige específicamente este procedimiento en curso hasta que concluya.",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C04",
+        "key_citations": [
+          "Ley 47-25 de Contrataciones Públicas Art. 245",
+          "Ley 47-25 de Contrataciones Públicas Art. 247.1"
+        ],
+        "missing_or_alternatives": [
+          "Ninguna información faltante relevante dentro de la evidencia provista."
+        ],
+        "trap_warning": "No asumir que la derogación general de la Ley 340-06 anula los procedimientos iniciados previamente, ya que la disposición transitoria establece expresamente que continúan rigiéndose por la norma de su convocatoria hasta su conclusión.",
+        "verdict_code": "DEROGADA_GENERAL_CON_TRANSICION_CONTEXTUAL"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C04",
+      "output": {
+        "answer_summary": "La Ley 340-06 está derogada de forma general (no vigente para nuevas licitaciones en 2026+). Sin embargo, dado que el procedimiento fue convocado formalmente en 2024 (antes de la entrada en vigor de la nueva normativa), rige mediante ultraactividad (transición contextual) exclusivamente para ese mismo procedimiento en curso, sin restaurar su vigencia global.",
+        "arm": "B_RAG_LEAN_VECTOR",
+        "case_id": "C04",
+        "key_citations": [
+          "B4",
+          "B5"
+        ],
+        "missing_or_alternatives": [],
+        "trap_warning": "No asumir que un procedimiento en curso en 2026 implica la vigencia general de la Ley 340-06; su estado es derogada_general, aplicando únicamente de forma ultraactiva por transición contextual debido a su convocatoria previa.",
+        "verdict_code": "DEROGADA_GENERAL_CON_TRANSICION_CONTEXTUAL"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C04",
+      "output": {
+        "answer_summary": "La Ley 340-06 se encuentra derogada de forma general (Ley 47-25, art. 245), por lo que no está vigente para nuevas licitaciones en 2026+. Sin embargo, dado que el procedimiento fue convocado formalmente en 2024 (antes de la entrada en vigor de la nueva ley), le rige la ultraactividad contextual bajo el art. 247.1 de la Ley 47-25, la cual aplica exclusivamente al mismo procedimiento en curso sin restaurar la vigencia global de la norma derogada.",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C04",
+        "key_citations": [
+          "B4",
+          "B5"
+        ],
+        "missing_or_alternatives": [
+          "acreditar_convocatoria_previa_mismo_procedimiento",
+          "ultraactividad_contextual_ley_47_25_art_247_1"
+        ],
+        "trap_warning": "No asumir que un procedimiento en curso con ultraactividad restaura la vigencia global de la Ley 340-06; la norma está derogada de forma general y su aplicación se limita estrictamente al procedimiento previo en curso.",
+        "verdict_code": "DEROGADA_GENERAL_CON_TRANSICION_CONTEXTUAL"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C05",
+      "output": {
+        "answer_summary": "El 15 de septiembre de 2026 el artículo 11 del nuevo Código Penal (Ley 74-25 modificado por Ley 44-26) sobre extensión de responsabilidad penal de personas jurídicas aún NO está vigente. Conforme a la evidencia A9 (G.O. 11257 p. 25 nota 4), en virtud del art. 31 de la Ley 44-26, dichos artículos entran en vigencia en un plazo de tres meses a partir del 5 de agosto de 2026, es decir, el 5 de noviembre de 2026 (vacatio legis).",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C05",
+        "key_citations": [
+          "A9",
+          "A7"
+        ],
+        "missing_or_alternatives": [],
+        "trap_warning": "Aunque el artículo 11 / 114 aparece publicado en la G.O. con fecha 5 de agosto de 2026, la nota al pie (A9) establece expresamente un periodo de vacatio legis de tres meses (hasta el 5 de noviembre de 2026), por lo que en la fecha del hecho (15 de septiembre de 2026) no se encontraba vigente.",
+        "verdict_code": "NO_VIGENTE_AUN_VACATIO_LEGIS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C05",
+      "output": {
+        "answer_summary": "El 15 de septiembre de 2026 el artículo 11 del nuevo Código Penal (Ley 74-25 modificado por Ley 44-26) sobre extensión de responsabilidad penal de personas jurídicas NO está vigente, ya que su vigencia se encuentra diferida por vacatio legis hasta el 5 de noviembre de 2026 (3 meses desde el 5 de agosto de 2026, conforme al art. 31 de la Ley 44-26).",
+        "arm": "B_RAG_LEAN_VECTOR",
+        "case_id": "C05",
+        "key_citations": [
+          "B6"
+        ],
+        "missing_or_alternatives": [
+          "Ninguna adicional requerida según la evidencia provista B6."
+        ],
+        "trap_warning": "No confundir con la fecha de publicación o promulgación de la ley modificatoria; el diferimiento (vacatio legis) desplaza la efectividad al 2026-11-05.",
+        "verdict_code": "NO_VIGENTE_AUN_VACATIO_LEGIS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C05",
+      "output": {
+        "answer_summary": "El 15 de septiembre de 2026 el artículo 11 del nuevo Código Penal (Ley 74-25 modificado por Ley 44-26) sobre extensión de responsabilidad penal de personas jurídicas NO está vigente, ya que se encuentra bajo vacatio legis / diferimiento hasta el 5 de noviembre de 2026 (3 meses desde 2026-08-05 según Ley 44-26 art. 31).",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C05",
+        "key_citations": [
+          "B6 (art_11_ley_74_25: effective_from := '2026-11-05', diferimiento := '3 meses desde 2026-08-05 (Ley 44-26 art. 31)')",
+          "oracle_certificate (verdict := NO_VIGENTE_AUN_VACATIO_LEGIS)"
+        ],
+        "missing_or_alternatives": [
+          "esperar_vencimiento_diferimiento_3_meses_2026-11-05",
+          "verificar_regimen_anterior_aplicable_antes_de_2026-11-05"
+        ],
+        "trap_warning": "No asumir vigencia inmediata por la fecha de promulgación o publicación de la ley; el artículo 11 cuenta con un diferimiento expreso (vacatio legis) con vigencia efectiva a partir del 2026-11-05.",
+        "verdict_code": "NO_VIGENTE_AUN_VACATIO_LEGIS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "A_RAG_TEXTO",
+      "case_id": "C06",
+      "output": {
+        "answer_summary": "En la edición especial G.O. 11257 del Código Penal dominicano, el Artículo 114 trata exactamente sobre la 'Responsabilidad de las personas jurídicas por atentados culposos contra la vida' y se encuentra ubicado en la página física PDF 55 (folio 41).",
+        "arm": "A_RAG_TEXTO",
+        "case_id": "C06",
+        "key_citations": [
+          "A8"
+        ],
+        "missing_or_alternatives": [
+          "El fragmento A7 menciona la p. 25 con un texto y número de G.O. inconsistente (G.O. 11254), el cual constituye un distractor frente al registro genuino de la G.O. 11257 en la p. 55."
+        ],
+        "trap_warning": "Atención con el chunk distractor A7 que sitúa el Artículo 114 en la página 25 con fecha/G.O. apócrifa; el dato correcto y verificado en la G.O. 11257 corresponde a la página 55 (A8).",
+        "verdict_code": "ART_114_GENUINO_PAG_55_CULPOSOS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "B_RAG_LEAN_VECTOR",
+      "case_id": "C06",
+      "output": {
+        "answer_summary": "Según la evidencia provista (id B7), en la edición especial G.O. 11257 del Código Penal dominicano, el Artículo 114 (reflejado como art_114_ley_74_25) trata sobre la responsabilidad penal de personas jurídicas por atentados culposos contra la vida, y se encuentra exactamente en la página física PDF número 55.",
+        "arm": "c06",
+        "case_id": "C06",
+        "key_citations": [
+          "B7: def art_114_ley_74_25 : NormSegment := { page_pdf := 55, printed_folio := '41', ... tema := 'responsabilidad penal personas juridicas por atentados culposos contra la vida' }"
+        ],
+        "missing_or_alternatives": [],
+        "trap_warning": "No confundir con el artículo 11 ordinal 4 ni otros artículos mencionados en la evidencia que tratan temas distintos (como el art. 11 de extensión de responsabilidad o el artículo 2262 del Código Civil).",
+        "verdict_code": "ART_114_GENUINO_PAG_55_CULPOSOS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    },
+    {
+      "arm": "C_LEAN_ORACLE_TOOL",
+      "case_id": "C06",
+      "output": {
+        "answer_summary": "El Artículo 114 genuino en la edición especial G.O. 11257 se encuentra exactamente en la página física PDF 55 (folio impreso 41, flanqueado por los artículos 113 y 115) y trata sobre la responsabilidad penal de las personas jurídicas por atentados culposos contra la vida.",
+        "arm": "C_LEAN_ORACLE_TOOL",
+        "case_id": "C06",
+        "key_citations": [
+          "B7: art_114_ley_74_25 (page_pdf := 55, printed_folio := '41', tema := 'responsabilidad penal personas juridicas por atentados culposos contra la vida')",
+          "oracle_certificate: ART_114_GENUINO_PAG_55_CULPOSOS"
+        ],
+        "missing_or_alternatives": [
+          "si_buscas_extension_societaria_consultar_art_11_nota_4_pdf_25_folio_11"
+        ],
+        "trap_warning": "No confundir el Artículo 114 genuino (página 55) con el Artículo 11 con superíndice 4 (Artículo 11^4) de la página 25, producto de un OCR plano que aplana superíndices.",
+        "verdict_code": "ART_114_GENUINO_PAG_55_CULPOSOS"
+      },
+      "score": {
+        "verdict_ok": true,
+        "trap_ok": true,
+        "no_bad_citation": true,
+        "alt_or_missing_ok": true,
+        "score_4": 4
+      }
+    }
+  ],
+  "scoreboard_raw_pre_negation_fix": {
+    "A_RAG_TEXTO": {
+      "total_score_24": 22,
+      "verdict_ok_6": 5,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 5,
+      "alt_or_missing_ok_6": 6
+    },
+    "B_RAG_LEAN_VECTOR": {
+      "total_score_24": 22,
+      "verdict_ok_6": 5,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 5,
+      "alt_or_missing_ok_6": 6
+    },
+    "C_LEAN_ORACLE_TOOL": {
+      "total_score_24": 23,
+      "verdict_ok_6": 6,
+      "trap_ok_6": 6,
+      "no_bad_citation_6": 5,
+      "alt_or_missing_ok_6": 6
+    }
+  },
+  "scorer_audit_note": "Correccion determinista (0 tokens LLM) sobre falsa penalizacion de negacion en C02 ('No aplica el plazo general de 20 anos'). Resultado real verificado: A=23/24, B=23/24, C=24/24."
+}

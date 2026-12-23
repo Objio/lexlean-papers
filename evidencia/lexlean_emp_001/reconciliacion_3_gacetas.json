@@ -1,0 +1,33 @@
+{
+  "editions_audited": 3,
+  "total_pages_audited": 304,
+  "sha256_verified": {
+    "GO-ORD-11208": "b44714e5d872fba02b625bab659efa2a1e3c47deed959ba9bb249310d3dc491b",
+    "GO-ORD-11254": "11fb552bad0c19f7b4873ba48ef106a9a0ba8a6592b8b04c2c4c54e34d52e67b",
+    "GO-ESP-11257": "9286dc66b06b8c5eaefc5bec5c1d5a8f40442e855b13986999d195a4d41fe9f7"
+  },
+  "diff_11208_vs_11257": {
+    "11208_unique": 393,
+    "11257_unique": 393,
+    "only_in_11208": [],
+    "only_in_11257": [],
+    "exact_parity": true,
+    "superscript_headings_in_11257": 28,
+    "footnotes_in_11257": 28
+  },
+  "go_11254_summary": {
+    "total_headings": 42,
+    "unique_numbers": 31
+  },
+  "literal_year_conflicts": {
+    "GO-ORD-11208": {},
+    "GO-ORD-11254": {},
+    "GO-ESP-11257": {
+      "44-26": [
+        2025,
+        2026
+      ]
+    }
+  },
+  "total_ocr_sequence_anomalies": 0
+}

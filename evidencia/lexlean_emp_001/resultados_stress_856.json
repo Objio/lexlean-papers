@@ -1,0 +1,233 @@
+{
+  "corpus_total_segments": 856,
+  "editions": {
+    "GO-ESP-11257": 421,
+    "GO-ORD-11208": 393,
+    "GO-ORD-11254": 42
+  },
+  "llm_tokens_used": 0,
+  "cost_usd": 0.0,
+  "real_numeric_collisions_found": [
+    {
+      "superscript_art": 8,
+      "footnote_ref": 1,
+      "sup_page_pdf": 22,
+      "colliding_real_art": 81,
+      "real_page_pdf": 43,
+      "real_title": "Artículo 81.- Beneficiarios de la rehabilitación. Toda persona física condenada obtendrá s"
+    },
+    {
+      "superscript_art": 9,
+      "footnote_ref": 2,
+      "sup_page_pdf": 24,
+      "colliding_real_art": 92,
+      "real_page_pdf": 48,
+      "real_title": "Artículo 92.- Homicidio agravado. El homicidio agravado será sancionado con treinta a cuar"
+    },
+    {
+      "superscript_art": 10,
+      "footnote_ref": 3,
+      "sup_page_pdf": 25,
+      "colliding_real_art": 103,
+      "real_page_pdf": 52,
+      "real_title": "Artículo 103.- Daños por sustancias químicas. Quien exponga o arroje a otra persona una"
+    },
+    {
+      "superscript_art": 11,
+      "footnote_ref": 4,
+      "sup_page_pdf": 25,
+      "colliding_real_art": 114,
+      "real_page_pdf": 55,
+      "real_title": "Artículo 114.- Responsabilidad de las personas jurídicas por atentados culposos contra la"
+    }
+  ],
+  "superscript_28_queries": {
+    "n_queries": 28,
+    "arm_a_flat_ocr": {
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "mrr": 0.0,
+      "miss_at_1": 28
+    },
+    "arm_b_normsegment_v1": {
+      "recall_at_1": 100.0,
+      "recall_at_3": 100.0,
+      "mrr": 1.0,
+      "miss_at_1": 0
+    },
+    "arm_a_misses_sample": [
+      {
+        "query": "Artículo 8 G.O. 11257",
+        "target": "11257:art:8",
+        "arm_a_top1": "11254:h:13:3",
+        "arm_b_top1": "11257:art:8"
+      },
+      {
+        "query": "Artículo 9 G.O. 11257",
+        "target": "11257:art:9",
+        "arm_a_top1": "11208:art:9",
+        "arm_b_top1": "11257:art:9"
+      },
+      {
+        "query": "Artículo 10 G.O. 11257",
+        "target": "11257:art:10",
+        "arm_a_top1": "11208:art:10",
+        "arm_b_top1": "11257:art:10"
+      },
+      {
+        "query": "Artículo 11 G.O. 11257",
+        "target": "11257:art:11",
+        "arm_a_top1": "11254:h:14:4",
+        "arm_b_top1": "11257:art:11"
+      },
+      {
+        "query": "Artículo 104 G.O. 11257",
+        "target": "11257:art:104",
+        "arm_a_top1": "11254:h:15:5",
+        "arm_b_top1": "11257:art:104"
+      },
+      {
+        "query": "Artículo 121 G.O. 11257",
+        "target": "11257:art:121",
+        "arm_a_top1": "11254:h:16:6",
+        "arm_b_top1": "11257:art:121"
+      },
+      {
+        "query": "Artículo 122 G.O. 11257",
+        "target": "11257:art:122",
+        "arm_a_top1": "11254:h:17:7",
+        "arm_b_top1": "11257:art:122"
+      },
+      {
+        "query": "Artículo 123 G.O. 11257",
+        "target": "11257:art:123",
+        "arm_a_top1": "11254:h:18:8",
+        "arm_b_top1": "11257:art:123"
+      },
+      {
+        "query": "Artículo 124 G.O. 11257",
+        "target": "11257:art:124",
+        "arm_a_top1": "11254:h:19:9",
+        "arm_b_top1": "11257:art:124"
+      },
+      {
+        "query": "Artículo 141 G.O. 11257",
+        "target": "11257:art:141",
+        "arm_a_top1": "11254:h:20:10",
+        "arm_b_top1": "11257:art:141"
+      }
+    ]
+  },
+  "collision_queries": {
+    "n_queries": 4,
+    "arm_a_flat_ocr": {
+      "recall_at_1": 25.0,
+      "recall_at_3": 100.0,
+      "mrr": 0.583,
+      "miss_at_1": 3
+    },
+    "arm_b_normsegment_v1": {
+      "recall_at_1": 100.0,
+      "recall_at_3": 100.0,
+      "mrr": 1.0,
+      "miss_at_1": 0
+    },
+    "arm_a_misses_sample": [
+      {
+        "query": "Artículo 81 G.O. 11257",
+        "target": "11257:art:81",
+        "arm_a_top1": "11257:art:8",
+        "arm_b_top1": "11257:art:81"
+      },
+      {
+        "query": "Artículo 92 G.O. 11257",
+        "target": "11257:art:92",
+        "arm_a_top1": "11257:art:9",
+        "arm_b_top1": "11257:art:92"
+      },
+      {
+        "query": "Artículo 103 G.O. 11257",
+        "target": "11257:art:103",
+        "arm_a_top1": "11257:art:10",
+        "arm_b_top1": "11257:art:103"
+      }
+    ]
+  },
+  "combined_queries": {
+    "n_queries": 32,
+    "arm_a_flat_ocr": {
+      "recall_at_1": 3.1,
+      "recall_at_3": 12.5,
+      "mrr": 0.073,
+      "miss_at_1": 31
+    },
+    "arm_b_normsegment_v1": {
+      "recall_at_1": 100.0,
+      "recall_at_3": 100.0,
+      "mrr": 1.0,
+      "miss_at_1": 0
+    },
+    "arm_a_misses_sample": [
+      {
+        "query": "Artículo 8 G.O. 11257",
+        "target": "11257:art:8",
+        "arm_a_top1": "11254:h:13:3",
+        "arm_b_top1": "11257:art:8"
+      },
+      {
+        "query": "Artículo 9 G.O. 11257",
+        "target": "11257:art:9",
+        "arm_a_top1": "11208:art:9",
+        "arm_b_top1": "11257:art:9"
+      },
+      {
+        "query": "Artículo 10 G.O. 11257",
+        "target": "11257:art:10",
+        "arm_a_top1": "11208:art:10",
+        "arm_b_top1": "11257:art:10"
+      },
+      {
+        "query": "Artículo 11 G.O. 11257",
+        "target": "11257:art:11",
+        "arm_a_top1": "11254:h:14:4",
+        "arm_b_top1": "11257:art:11"
+      },
+      {
+        "query": "Artículo 104 G.O. 11257",
+        "target": "11257:art:104",
+        "arm_a_top1": "11254:h:15:5",
+        "arm_b_top1": "11257:art:104"
+      },
+      {
+        "query": "Artículo 121 G.O. 11257",
+        "target": "11257:art:121",
+        "arm_a_top1": "11254:h:16:6",
+        "arm_b_top1": "11257:art:121"
+      },
+      {
+        "query": "Artículo 122 G.O. 11257",
+        "target": "11257:art:122",
+        "arm_a_top1": "11254:h:17:7",
+        "arm_b_top1": "11257:art:122"
+      },
+      {
+        "query": "Artículo 123 G.O. 11257",
+        "target": "11257:art:123",
+        "arm_a_top1": "11254:h:18:8",
+        "arm_b_top1": "11257:art:123"
+      },
+      {
+        "query": "Artículo 124 G.O. 11257",
+        "target": "11257:art:124",
+        "arm_a_top1": "11254:h:19:9",
+        "arm_b_top1": "11257:art:124"
+      },
+      {
+        "query": "Artículo 141 G.O. 11257",
+        "target": "11257:art:141",
+        "arm_a_top1": "11254:h:20:10",
+        "arm_b_top1": "11257:art:141"
+      }
+    ]
+  }
+}
