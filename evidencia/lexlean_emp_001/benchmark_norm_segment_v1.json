@@ -1,0 +1,17 @@
+{
+  "total_segments": 421,
+  "cuerpo_segments": 393,
+  "nota_pie_segments": 28,
+  "unique_segment_ids": 421,
+  "unique_cas_blobs": 421,
+  "cas_blob_bytes_total": 68097,
+  "verified_sha256_roundtrips": 421,
+  "lean_source_embedded_bytes": 81033,
+  "lean_source_pointer_only_bytes": 28282,
+  "lean_payload_reduction_pct": 65.1,
+  "json_embedded_bytes": 277136,
+  "json_pointer_only_bytes": 201038,
+  "json_payload_reduction_pct": 27.46,
+  "embedded_text_share_in_lean_pct": 84.04,
+  "pointer_text_share_in_lean_pct": 0.0
+}
