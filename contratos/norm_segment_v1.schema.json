@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://424ialabs.do/schemas/norm_segment_v1.json",
+  "title": "NormSegment v1",
+  "description": "Contrato canónico unificado (FRBR + vigencia materializada + roles disjuntos + puntero SHA-256) para resolver los 12 tickets de corpus/vigencia/extracción en LexLean y GPTLEGAL.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "instrumento_id",
+    "frbr_version",
+    "segment_id",
+    "role",
+    "page_pdf",
+    "sha256_ref",
+    "estado_vigencia",
+    "estado_origen",
+    "source_pdf_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "instrumento_id": { "type": "string", "minLength": 1 },
+    "frbr_version": { "type": "string", "minLength": 1 },
+    "segment_id": { "type": "string", "minLength": 1 },
+    "article_num": { "type": ["integer", "null"], "minimum": 1 },
+    "footnote_refs": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+    "role": {
+      "type": "string",
+      "enum": ["cuerpo", "nota_pie", "presentacion", "ratio", "proyecto"]
+    },
+    "page_pdf": { "type": "integer", "minimum": 1 },
+    "printed_folio": { "type": ["string", "null"] },
+    "sha256_ref": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "text_bytes": { "type": "integer", "minimum": 1 },
+    "estado_vigencia": {
+      "type": "string",
+      "enum": ["vigente", "derogada_general", "derogada_parcial", "modificada", "por_cotejar", "proyecto_no_vigente"]
+    },
+    "estado_origen": {
+      "type": "string",
+      "enum": ["directo", "heredado", "pendiente_cotejo"]
+    },
+    "evento_padre": { "type": ["string", "null"] },
+    "source_pdf_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "literal_date_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["law_ref", "years_literal"],
+        "properties": {
+          "law_ref": { "type": "string" },
+          "years_literal": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

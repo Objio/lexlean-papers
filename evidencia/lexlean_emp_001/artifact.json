@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "claim_id": "LEXLEAN-EMP-001",
+  "title": "Colisiones Numéricas por Superíndices Aplanados en OCR Jurídico Oficial y Rescate Mediante Contrato Tipado NormSegment v1",
+  "authors": [
+    "Gilberto Objío Subero",
+    "424 IA Labs"
+  ],
+  "created_at_utc": "2026-12-23T03:22:00Z",
+  "target_repo": "Objio/lexlean-papers",
+  "status": "READY_FOR_PUBLICATION_APPROVAL",
+  "sources_sha256": {
+    "GO-ESP-11257": {
+      "url": "https://consultoria.gov.do/api/document/3406136",
+      "bytes": 1734041,
+      "pages_pdf": 127,
+      "sha256": "9286dc66b06b8c5eaefc5bec5c1d5a8f40442e855b13986999d195a4d41fe9f7"
+    },
+    "GO-ORD-11208": {
+      "url": "https://www.consultoria.gov.do/uploads/1785357865134-934860885.pdf",
+      "bytes": 954750,
+      "pages_pdf": 118,
+      "sha256": "b44714e5d872fba02b625bab659efa2a1e3c47deed959ba9bb249310d3dc491b"
+    },
+    "GO-ORD-11254": {
+      "url": "https://www.consultoria.gov.do/api/document/3406123",
+      "bytes": 5378260,
+      "pages_pdf": 59,
+      "sha256": "11fb552bad0c19f7b4873ba48ef106a9a0ba8a6592b8b04c2c4c54e34d52e67b"
+    }
+  },
+  "repro_commands": [
+    "python -m unittest discover -s pruebas/emp001 -p 'test_*.py' -v",
+    "python pruebas/emp001/stress_856_real_gaceta.py",
+    "python pruebas/emp001/verify_artifact.py"
+  ],
+  "verified_metrics": {
+    "editions_parity": "393/393 exact parity (GO-ORD-11208 vs GO-ESP-11257)",
+    "superscript_headings_preserved_11257": 28,
+    "disjoint_footnotes_separated_11257": 28,
+    "original_text_notes_separated_11257": 26,
+    "literal_year_conflicts_preserved": {
+      "44-26": [
+        2025,
+        2026
+      ]
+    },
+    "real_numeric_collisions_found": [
+      "8^1/81",
+      "9^2/92",
+      "10^3/103",
+      "11^4/114"
+    ],
+    "cas_sha256_roundtrips": "421/421",
+    "lean_source_payload_reduction_pct": 65.1,
+    "embedded_text_share_in_lean_after_pct": 0.0,
+    "stress_n856_recall_at_1_flat_ocr_pct": 3.1,
+    "stress_n856_recall_at_1_normsegment_v1_pct": 100.0,
+    "stress_n856_mrr_flat_ocr": 0.073,
+    "stress_n856_mrr_normsegment_v1": 1.0,
+    "abc_verdict_accuracy": {
+      "A_RAG_TEXTO": "5/6",
+      "B_RAG_LEAN_VECTOR": "5/6",
+      "C_LEAN_ORACLE_TOOL": "6/6"
+    },
+    "repro_llm_tokens_required": 0,
+    "repro_cost_usd": 0.0
+  },
+  "limitations_disclosed": [
+    "Los round-trips SHA-256 prueban integridad de bytes, NO equivalencia semántica NL->FL (requiere adjudicación ciega humana).",
+    "El piloto A/B/C LLM usó N=6 casos con 7-9 fragmentos; el estrés N=856 mide recuperación determinista TF-IDF, no embeddings densos comerciales.",
+    "La vigencia jurídica materializada (p. ej. Ley 44-26 art. 31) permanece como metadato verificable separado del año impreso conflictivo (2025 vs 2026)."
+  ],
+  "optional_pdf_check_command": "python pruebas/emp001/verify_artifact.py --pdf-dir <dir_con_3_pdfs_oficiales>"
+}

@@ -1,0 +1,27 @@
+name: EMP-001 Verify
+
+on:
+  pull_request:
+    paths:
+      - 'contratos/norm_segment_v1.schema.json'
+      - 'evidencia/lexlean_emp_001/**'
+      - 'pruebas/emp001/**'
+      - '.github/workflows/emp001-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-emp001:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run portable EMP-001 unit tests
+        run: python -m unittest discover -s pruebas/emp001 -p "test_*.py" -v
+      - name: Verify artifact.json claims (0 tokens LLM)
+        run: python pruebas/emp001/verify_artifact.py
